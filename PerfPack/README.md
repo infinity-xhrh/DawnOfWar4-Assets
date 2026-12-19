@@ -2,6 +2,14 @@
 
 面向 Windows《战争黎明 IV》7153.120364 和本机 BepInEx 6 IL2CPP。三个插件合在一个 `CoopRender.dll` 中，分别用配置开关控制。多人游戏各台电脑可以使用不同的本地画质设置。
 
+## 下载与安装
+
+[完整优化包](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/assets-2026.12.19/CoopRender-7153.zip)　·　[仅下载 CoopRender.dll](https://raw.githubusercontent.com/infinity-xhrh/DawnOfWar4-Assets/main/PerfPack/dist/CoopRender.dll)　·　[仅下载 CoopVfx.dll](https://raw.githubusercontent.com/infinity-xhrh/DawnOfWar4-Assets/main/PerfPack/dist/CoopVfx.dll)　·　[校验值](dist/SHA256SUMS.txt)
+
+适用游戏版本 7153.120364，需先安装匹配的 BepInEx IL2CPP。退出游戏，检查 BepInEx/plugins 下有无同名 DLL。若需要更新，请先将已有文件备份到插件目录之外，再把 dist 中需要的文件放进 BepInEx/plugins/CoopKit。停用时退出游戏，把这两个文件移出插件目录即可。同一插件只保留一份。
+
+两个 DLL 均可选用。CoopRender 调整画质，CoopVfx 管理特效开销，默认设置见下文。实际帧率取决于硬件、分辨率和同屏单位数量。它们不调整出兵、资源或选牌逻辑，也不保证消除联机不同步。
+
 ## 三个开关
 
 配置位于游戏的 `BepInEx/config` 目录。初次加载会生成 `.cfg` 文件。在对应文件的 `[Render]` 下，把 `Enabled = true` 改成 `Enabled = false` 就能单独关闭该项。

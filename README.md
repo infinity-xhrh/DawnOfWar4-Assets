@@ -37,7 +37,7 @@
 
 ## 其他资料
 
-- [可选画面插件](PerfPack/)　分辨率、阴影、后期与特效开关，按本机性能选用。
+- [下载优化插件](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/assets-2026.12.19/CoopRender-7153.zip) · [单独下载 DLL 与安装说明](PerfPack/)　分辨率、阴影、后期与特效开关，按本机性能选用。
 - [历史版本](archive/)　早期失落高原与双烽前线 4v4 的原始设计。请留意各版本的游戏依赖。
 - [文件校验](CHECKSUMS.md)　复核下载文件和仓库中可编辑资产的 SHA-256。
 
