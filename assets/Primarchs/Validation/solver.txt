@@ -1,0 +1,13 @@
+G 38123v 48002t, two weights 2339, max bind error 2.67E-07, facing check 100.00%
+G 22361v 20804t, two weights 1360, max bind error 2.73E-07, facing check 100.00%
+G 12392v 8064t, two weights 740, max bind error 2.67E-07, facing check 100.00%
+G frames=308 hinge drift 3.48E-07, Y [-0.0019, 4.8950], total excursion=4.889
+S 35412v 44863t, two weights 5957, max bind error 2.67E-07, facing check 100.00%
+S 23652v 20539t, two weights 4589, max bind error 2.67E-07, facing check 100.00%
+S 15326v 8832t, two weights 3742, max bind error 2.67E-07, facing check 100.00%
+S frames=308 hinge drift 3.48E-07, Y [-0.0067, 4.9439], total excursion=4.870
+K 45279v 58283t, two weights 7255, max bind error 2.46E-07, facing check 100.00%
+K 27166v 24646t, two weights 5244, max bind error 2.46E-07, facing check 100.00%
+K 14686v 9582t, two weights 2368, max bind error 2.46E-07, facing check 100.00%
+K frames=308 hinge drift 4.77E-07, Y [-0.0071, 5.2561], total excursion=3.990
+PASS 37314785 checks

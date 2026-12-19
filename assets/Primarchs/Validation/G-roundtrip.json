@@ -1,0 +1,129 @@
+{
+  "Field": {
+    "file": "01-Roboute-Guilliman-Field.blend",
+    "sha256": "7c29fa69cdbd80c163c9b7cb4d4381829f332d896e9f28cc3723be0b71c13862",
+    "mesh_objects": 1,
+    "triangles": 48002,
+    "vertices": 38123,
+    "dual": 2339,
+    "max_weight_error": 2.9802322387695312e-08,
+    "bones": 19,
+    "used": 19,
+    "clips": {
+      "Idle": {
+        "samples": 73,
+        "first": 1,
+        "last": 73,
+        "hand_movement": 0.1522522333487469
+      },
+      "March": {
+        "samples": 33,
+        "first": 1,
+        "last": 33,
+        "hand_movement": 0.4296976958611609
+      },
+      "Strike": {
+        "samples": 57,
+        "first": 1,
+        "last": 57,
+        "hand_movement": 1.6613280232599423
+      },
+      "Exhibition": {
+        "samples": 145,
+        "first": 1,
+        "last": 145,
+        "hand_movement": 1.7447473978697168
+      }
+    }
+  },
+  "glb": {
+    "file": "01-Roboute-Guilliman.glb",
+    "sha256": "a36cb9341b3920f9ae55a17f95b6d4979ddfa6f8030b59784badf3c14b1f3f6c",
+    "mesh_objects": 1,
+    "triangles": 48002,
+    "vertices": 40465,
+    "dual": 2362,
+    "max_weight_error": 2.9802322387695312e-08,
+    "bones": 19,
+    "used": 19,
+    "clips": {
+      "Idle": {
+        "samples": 73,
+        "first": 1,
+        "last": 73,
+        "hand_movement": 0.15225187263422368,
+        "joint_error": 0.0001500844955444336,
+        "bounds_error": 5.960464477539062e-07
+      },
+      "March": {
+        "samples": 33,
+        "first": 1,
+        "last": 33,
+        "hand_movement": 0.4296978759685242,
+        "joint_error": 6.99162483215332e-05,
+        "bounds_error": 1.1920928955078125e-06
+      },
+      "Strike": {
+        "samples": 57,
+        "first": 1,
+        "last": 57,
+        "hand_movement": 1.661327903972385,
+        "joint_error": 9.575486183166504e-05,
+        "bounds_error": 9.5367431640625e-07
+      },
+      "Exhibition": {
+        "samples": 145,
+        "first": 1,
+        "last": 145,
+        "hand_movement": 1.7447478407716113,
+        "joint_error": 1.430511474609375e-06,
+        "bounds_error": 9.5367431640625e-07
+      }
+    }
+  },
+  "Workshop": {
+    "file": "01-Roboute-Guilliman-Workshop.blend",
+    "sha256": "6fa272568781dd6d9724ad055cc7115bf9fb355ddcc00585c90247500336ae39",
+    "mesh_objects": 24,
+    "triangles": 423260,
+    "vertices": 216794,
+    "dual": 16549,
+    "max_weight_error": 2.9802322387695312e-08,
+    "bones": 19,
+    "used": 19,
+    "clips": {
+      "Idle": {
+        "samples": 73,
+        "first": 1,
+        "last": 73,
+        "hand_movement": 0.1522522333487469,
+        "joint_error": 0.0,
+        "bounds_error": 0.006225109100341797
+      },
+      "March": {
+        "samples": 33,
+        "first": 1,
+        "last": 33,
+        "hand_movement": 0.4296976958611609,
+        "joint_error": 0.0,
+        "bounds_error": 0.0052032470703125
+      },
+      "Strike": {
+        "samples": 57,
+        "first": 1,
+        "last": 57,
+        "hand_movement": 1.6613280232599423,
+        "joint_error": 0.0,
+        "bounds_error": 0.006119132041931152
+      },
+      "Exhibition": {
+        "samples": 145,
+        "first": 1,
+        "last": 145,
+        "hand_movement": 1.7447473978697168,
+        "joint_error": 0.0,
+        "bounds_error": 0.008447408676147461
+      }
+    }
+  }
+}

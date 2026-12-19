@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>原体试兵场 · 动作检阅</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}body{--gold:#d6b57b;--dim:#675742;--ivory:#f2e8d0;--paper:#afad9e;--bar:#0a0f15;background-color:#0c1017;color:var(--ivory);font:14px/1.55 "Microsoft Yahei UI","PingFang SC","Noto Sans CJK SC",sans-serif}
+button,input,select{font:inherit;color:inherit;touch-action:manipulation}button,select{cursor:pointer;background:transparent;border:1px solid #615442;line-height:1.15;border-radius:1px;min-height:35px;padding:8px 14px;transition:background .14s,border .14s}select{background:#10161d;color:#d5c5a9}button:hover,select:hover,button:focus-visible,select:focus-visible{background:#30323a;border-color:var(--gold);outline:0}
+button[aria-pressed=true]{border-color:#dfba79;box-shadow:inset 0 0 0 2px #262320,inset 0 0 0 3px #775d3f;background:linear-gradient(180deg,#59432b80,#76532b55);color:#ffe5ac}
+main{margin:0 auto;max-width:2700px;position:relative;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+header,footer{position:relative;z-index:3;background:linear-gradient(120deg,#151b24,#090e14 58%,#151920);padding:14px clamp(12px,3vw,56px);display:flex;align-items:center;gap:20px;justify-content:space-between}
+header{border-bottom:1px solid #84704d;box-shadow:0 4px 24px #0006}
+header:after,footer:after{content:"";height:1px;position:absolute;left:0;right:0;background:#433d32;bottom:3px}
+.title{display:flex;align-items:center;gap:15px}h1,h2,p{margin:0}h1,h2{font-family:"STZhongsong","STSong","SimSun",serif;font-weight:600;letter-spacing:.13em}h1{font-size:clamp(18px,2.12vw,29px)}
+.crest{color:var(--gold);width:55px;height:46px}small,.latin{font:12px/1.4 Georgia,"Times New Roman",serif;letter-spacing:.22em;color:var(--gold)}.title small{display:block;font-family:inherit;letter-spacing:.32em;font-size:11px}.buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+nav button{display:flex;align-items:center;gap:9px;padding:12px 20px;min-height:46px;font-size:15px}
+nav b{font:15px Georgia,serif;color:var(--gold)}.stage{position:relative;min-height:0;isolation:isolate;background:radial-gradient(ellipse at 50% 60%,#30343d,#111823 80%)}canvas,#backup{position:absolute;inset:0;height:100%;width:100%;display:block;touch-action:none}#world{cursor:grab}#world:active{cursor:grabbing}#rig{pointer-events:none}#backup{object-fit:contain}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 50px #0007;z-index:1}
+.caption{position:absolute;z-index:2;left:clamp(14px,3vw,56px);top:5%;text-shadow:0 2px 5px #000;pointer-events:none}.caption:before{display:block;content:"";width:74px;height:2px;background:linear-gradient(90deg,#be9363 81%,transparent 81% 87%,#d4b772 87%);margin-bottom:14px}
+h2{font-size:clamp(19px,2.05vw,34px);margin:5px 0 4px}.caption p{color:#d7d1c5;letter-spacing:.08em;font-size:13px}.stats{position:absolute;top:5%;right:3vw;color:#d7c6a5;font-size:13px;text-align:right;font-variant-numeric:tabular-nums;pointer-events:none;text-shadow:0 1px 4px #000}.stats div{margin:4px 0;letter-spacing:.05em}
+.stagebar{display:flex;position:absolute;bottom:16px;right:3vw;left:3vw;justify-content:space-between;align-items:center;gap:10px;z-index:2;pointer-events:none;color:#b2b1aa;font-size:12px;text-shadow:0 2px 4px #000}
+.stagebar .buttons{pointer-events:auto;gap:4px}.stagebar button,.stagebar select{background-color:#080d14d9;color:#e7d9be;padding:8px 12px}.stagebar button[aria-pressed=true]{color:#ffdfa7;background-color:#372a1b}.stagebar span b{color:#cab075;font-weight:500}
+footer{display:block;border-top:1px solid #8f7852;padding-block:14px 18px;box-shadow:0 -3px 20px #0005}footer:after{bottom:auto;top:3px}
+.actions{display:flex;align-items:center;gap:12px;justify-content:space-between}.actions .buttons{gap:5px}.actions button{color:#e1d8c6;padding:9px 17px}
+input[type=range]{accent-color:var(--gold);width:100%;height:17px;cursor:pointer;min-width:48px}#timeline{display:flex;align-items:center;gap:11px;flex:1;padding:0 1.5vw}output{font:14px Consolas,monospace;color:#d5bc91;white-space:nowrap}button#play{border-color:var(--gold);width:78px}.sub{margin-top:8px;color:#aba99e;font-size:12px;display:flex;justify-content:space-between}
+#error{position:absolute;bottom:66px;padding:8px 16px;background:#0c1017ed;border-left:2px solid #ceb274;left:3vw;z-index:5}
+[hidden]{display:none!important}@media(max-width:1120px){nav button{padding:10px 13px;font-size:14px}.title .crest{width:38px}.title small{font-size:10px}.stagebar>span,.stats,.sub .key{display:none}.stagebar{justify-content:flex-end}.actions button{padding:8px 12px}.actions{gap:6px}.caption p{display:none}.caption{top:20px}.caption .latin{font-size:10px}.caption:before{margin-bottom:5px}}
+@media(max-width:800px){header{flex-flow:column;gap:8px;padding-block:10px}.title .crest,.title small{display:none}nav.buttons{display:grid;grid-template-columns:repeat(4,auto);gap:5px;max-width:100%}nav button{justify-content:center;white-space:nowrap;font-size:13px;min-height:34px;padding:9px 12px}
+.actions{display:grid;grid-template-columns:auto 1fr;gap:8px 5px}#timeline{padding:0}.actions .buttons{grid-column:span 2;justify-content:center}.actions .buttons button{font-size:13px}.actions>.buttons:last-child{grid-column:span 2}.sub{font-size:11px;justify-content:center}.stagebar{bottom:11px;justify-content:center}.stagebar button,.stagebar select{font-size:12px;padding:7px 9px}.caption{top:9px}.caption h2{font-size:18px}.caption:before{display:none}footer{padding-block:10px 11px}nav b{display:none}}
+@media(max-width:450px){nav button{padding:8px 7px;font-size:12px}.stagebar button,.stagebar select{padding:5px 6px}.actions button{padding:7px 10px}}
+@media(max-height:540px){.title,.sub,.caption,.stats{display:none}header{padding-block:7px;justify-content:center}footer{padding-block:8px}.stagebar{right:10px;left:10px;bottom:6px}.stagebar button,.stagebar select{min-height:24px;padding:5px}.actions{display:flex;flex-flow:row;flex-wrap:wrap}.actions .buttons{gap:3px;font-size:12px}.actions button,.actions select{font-size:12px;padding:5px 8px;min-height:28px}nav button{min-height:28px;padding:6px 11px}}
+</style></head>
+<body>
+<main>
+<header><div class="title">
+<svg class="crest" viewBox="0 0 72 60" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M36 3 50 22 36 55 22 22Z M36 10 44 23 36 43 28 23Z M36 11V43M21 19 2 11 12 25 26 31M25 32 8 28 17 37 28 38M51 19 70 11 60 25 46 31M47 32 64 28 55 37 44 38"/><path d="m36 17 4 6-4 9-4-9Z" fill="#cdab71"/></svg>
+<div><small>离线动作检阅</small><h1>原体试兵场</h1></div></div>
+<nav id="actors" class="buttons" aria-label="选择兵模"><button data-role="ALL" aria-pressed="true">三人同场</button><button data-role="G"><b>XIII</b>基里曼</button><button data-role="S"><b>IX</b>圣吉列斯</button><button data-role="K"><b>V</b>察合台可汗</button></nav>
+</header>
+<section class="stage" id="stage" aria-label="可旋转的兵模">
+<canvas id="world"></canvas><canvas id="rig"></canvas>
+<img id="backup" hidden alt="三位原体同框的离线三维渲染">
+<div class="caption"><div id="legion" class="latin"></div><h2 id="subject"></h2><p id="arms"></p></div>
+<div class="stats"><div id="triangles"></div><div id="joints"></div></div>
+<div class="stagebar"><span><b>拖动</b> 旋转　<b>滚轮</b> 缩放　<b>右键拖动</b> 平移　<b>双击</b> 复位</span><div class="buttons">
+<select id="detail" title="网格精度" aria-label="网格精度"><option value="0">近景网格</option><option value="1">中景网格</option><option value="2">远景网格</option></select>
+<button id="skeleton" aria-pressed="false">显示关节</button><button id="top" aria-pressed="false">战术俯视</button><button id="home">复位</button>
+</div></div>
+<div id="error" hidden></div>
+</section>
+<footer>
+<div class="actions">
+<div id="modes" class="buttons" aria-label="选择动作"><button data-mode="0">待机</button><button data-mode="1">行进</button><button data-mode="2">挥砍</button><button data-mode="3" aria-pressed="true">连贯演示</button></div>
+<button id="play" title="空格切换">暂停</button>
+<div id="timeline"><input type="range" id="time" min="0" max="144" value="0" step="0.05" aria-label="时间轴"><output id="code">000 / 144</output></div>
+<div class="buttons"><button id="prev" title="上一帧">‹ 帧</button><button id="next" title="下一帧">帧 ›</button>
+<select id="speed" aria-label="播放速率"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div></div>
+<div class="sub"><span id="note">插件模型与蒙皮权重　·　离线动作，游戏内沿用狮王动画</span><span class="key">0 至 3 切换兵模　·　空格暂停　·　方向键逐帧</span></div>
+</footer>
+</main>
+<script id="content" type="application/json">__CONTENT__</script>
+<script>__CODE__</script>
+</body></html>

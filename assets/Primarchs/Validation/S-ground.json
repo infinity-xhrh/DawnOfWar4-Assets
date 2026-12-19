@@ -1,0 +1,220 @@
+{
+  "note": "PT 1.3.0 / S. The only datum is local Y=0 at the actor root. This check does not sample slopes, objects or terrain. Local socket samples re-evaluated in C#. fps/stutter are offline resamplings of the same trace, not additional matches.",
+  "moving": "pace > 0.62 and root speed > 1.2 model units per second",
+  "qa1.2": {
+    "samples": 15264,
+    "moving": 2750,
+    "levels": [
+      {
+        "wingVertices": 7245,
+        "minHeight": -0.26858,
+        "belowRootPlane": 178,
+        "minWalking": 0.01658
+      },
+      {
+        "wingVertices": 5869,
+        "minHeight": -0.2337,
+        "belowRootPlane": 154,
+        "minWalking": 0.03213
+      },
+      {
+        "wingVertices": 4710,
+        "minHeight": -0.26002,
+        "belowRootPlane": 167,
+        "minWalking": 0.03047
+      }
+    ]
+  },
+  "replayed1.3": {
+    "samples": 15264,
+    "moving": 2750,
+    "levels": [
+      {
+        "wingVertices": 7245,
+        "minHeight": 0.18095,
+        "belowRootPlane": 0,
+        "minWalking": 0.25483
+      },
+      {
+        "wingVertices": 5869,
+        "minHeight": 0.20152,
+        "belowRootPlane": 0,
+        "minWalking": 0.2749
+      },
+      {
+        "wingVertices": 4710,
+        "minHeight": 0.19872,
+        "belowRootPlane": 0,
+        "minWalking": 0.27262
+      }
+    ]
+  },
+  "fps10": {
+    "samples": 5039,
+    "moving": 936,
+    "levels": [
+      {
+        "wingVertices": 7245,
+        "minHeight": 0.17723,
+        "belowRootPlane": 0,
+        "minWalking": 0.24835
+      },
+      {
+        "wingVertices": 5869,
+        "minHeight": 0.19785,
+        "belowRootPlane": 0,
+        "minWalking": 0.26814
+      },
+      {
+        "wingVertices": 4710,
+        "minHeight": 0.19498,
+        "belowRootPlane": 0,
+        "minWalking": 0.26585
+      }
+    ]
+  },
+  "fps15": {
+    "samples": 7558,
+    "moving": 1400,
+    "levels": [
+      {
+        "wingVertices": 7245,
+        "minHeight": 0.18025,
+        "belowRootPlane": 0,
+        "minWalking": 0.24699
+      },
+      {
+        "wingVertices": 5869,
+        "minHeight": 0.20086,
+        "belowRootPlane": 0,
+        "minWalking": 0.26701
+      },
+      {
+        "wingVertices": 4710,
+        "minHeight": 0.198,
+        "belowRootPlane": 0,
+        "minWalking": 0.26472
+      }
+    ]
+  },
+  "fps24": {
+    "samples": 12093,
+    "moving": 2219,
+    "levels": [
+      {
+        "wingVertices": 7245,
+        "minHeight": 0.18049,
+        "belowRootPlane": 0,
+        "minWalking": 0.25293
+      },
+      {
+        "wingVertices": 5869,
+        "minHeight": 0.20108,
+        "belowRootPlane": 0,
+        "minWalking": 0.27287
+      },
+      {
+        "wingVertices": 4710,
+        "minHeight": 0.19826,
+        "belowRootPlane": 0,
+        "minWalking": 0.27062
+      }
+    ]
+  },
+  "fps30": {
+    "samples": 15116,
+    "moving": 2772,
+    "levels": [
+      {
+        "wingVertices": 7245,
+        "minHeight": 0.18126,
+        "belowRootPlane": 0,
+        "minWalking": 0.25503
+      },
+      {
+        "wingVertices": 5869,
+        "minHeight": 0.20182,
+        "belowRootPlane": 0,
+        "minWalking": 0.2751
+      },
+      {
+        "wingVertices": 4710,
+        "minHeight": 0.19904,
+        "belowRootPlane": 0,
+        "minWalking": 0.27281
+      }
+    ]
+  },
+  "fps60": {
+    "samples": 30231,
+    "moving": 5503,
+    "levels": [
+      {
+        "wingVertices": 7245,
+        "minHeight": 0.18319,
+        "belowRootPlane": 0,
+        "minWalking": 0.25934
+      },
+      {
+        "wingVertices": 5869,
+        "minHeight": 0.20377,
+        "belowRootPlane": 0,
+        "minWalking": 0.27943
+      },
+      {
+        "wingVertices": 4710,
+        "minHeight": 0.20097,
+        "belowRootPlane": 0,
+        "minWalking": 0.27715
+      }
+    ]
+  },
+  "fps90": {
+    "samples": 45347,
+    "moving": 8235,
+    "levels": [
+      {
+        "wingVertices": 7245,
+        "minHeight": 0.18388,
+        "belowRootPlane": 0,
+        "minWalking": 0.26035
+      },
+      {
+        "wingVertices": 5869,
+        "minHeight": 0.20446,
+        "belowRootPlane": 0,
+        "minWalking": 0.28045
+      },
+      {
+        "wingVertices": 4710,
+        "minHeight": 0.20166,
+        "belowRootPlane": 0,
+        "minWalking": 0.27817
+      }
+    ]
+  },
+  "stutter": {
+    "samples": 13790,
+    "moving": 2488,
+    "levels": [
+      {
+        "wingVertices": 7245,
+        "minHeight": 0.17828,
+        "belowRootPlane": 0,
+        "minWalking": 0.241
+      },
+      {
+        "wingVertices": 5869,
+        "minHeight": 0.19885,
+        "belowRootPlane": 0,
+        "minWalking": 0.26083
+      },
+      {
+        "wingVertices": 4710,
+        "minHeight": 0.19607,
+        "belowRootPlane": 0,
+        "minWalking": 0.25864
+      }
+    ]
+  }
+}

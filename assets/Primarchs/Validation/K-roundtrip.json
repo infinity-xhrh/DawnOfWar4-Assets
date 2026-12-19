@@ -1,0 +1,129 @@
+{
+  "Field": {
+    "file": "03-Jaghatai-Khan-Field.blend",
+    "sha256": "4dd44421329029268dbd26a56f4579eb12b3e77810d3c1b4cc9a8553072286a7",
+    "mesh_objects": 1,
+    "triangles": 58283,
+    "vertices": 45279,
+    "dual": 7255,
+    "max_weight_error": 2.9802322387695312e-08,
+    "bones": 20,
+    "used": 20,
+    "clips": {
+      "Idle": {
+        "samples": 73,
+        "first": 1,
+        "last": 73,
+        "hand_movement": 0.154997628993823
+      },
+      "March": {
+        "samples": 33,
+        "first": 1,
+        "last": 33,
+        "hand_movement": 0.4407308824077642
+      },
+      "Strike": {
+        "samples": 57,
+        "first": 1,
+        "last": 57,
+        "hand_movement": 1.4914516308360026
+      },
+      "Exhibition": {
+        "samples": 145,
+        "first": 1,
+        "last": 145,
+        "hand_movement": 1.496680117166614
+      }
+    }
+  },
+  "glb": {
+    "file": "03-Jaghatai-Khan.glb",
+    "sha256": "927481607378d790f07049f6a01c93150b3a33bb9a81a9b1156abe0f465c3bd3",
+    "mesh_objects": 1,
+    "triangles": 58283,
+    "vertices": 47889,
+    "dual": 7339,
+    "max_weight_error": 2.9802322387695312e-08,
+    "bones": 20,
+    "used": 20,
+    "clips": {
+      "Idle": {
+        "samples": 73,
+        "first": 1,
+        "last": 73,
+        "hand_movement": 0.15499712043425604,
+        "joint_error": 0.00012433528900146484,
+        "bounds_error": 1.9073486328125e-06
+      },
+      "March": {
+        "samples": 33,
+        "first": 1,
+        "last": 33,
+        "hand_movement": 0.44073103601170277,
+        "joint_error": 6.99162483215332e-05,
+        "bounds_error": 9.5367431640625e-07
+      },
+      "Strike": {
+        "samples": 57,
+        "first": 1,
+        "last": 57,
+        "hand_movement": 1.4914517355340509,
+        "joint_error": 0.00012183189392089844,
+        "bounds_error": 2.384185791015625e-06
+      },
+      "Exhibition": {
+        "samples": 145,
+        "first": 1,
+        "last": 145,
+        "hand_movement": 1.4966804757932333,
+        "joint_error": 1.3113021850585938e-06,
+        "bounds_error": 1.430511474609375e-06
+      }
+    }
+  },
+  "Workshop": {
+    "file": "03-Jaghatai-Khan-Workshop.blend",
+    "sha256": "53251afa286407710d3ea6987ecd94d1f6ba66f1286001f7ebb6502f37840295",
+    "mesh_objects": 25,
+    "triangles": 443482,
+    "vertices": 227871,
+    "dual": 36047,
+    "max_weight_error": 2.9802322387695312e-08,
+    "bones": 20,
+    "used": 20,
+    "clips": {
+      "Idle": {
+        "samples": 73,
+        "first": 1,
+        "last": 73,
+        "hand_movement": 0.154997628993823,
+        "joint_error": 0.0,
+        "bounds_error": 0.010273933410644531
+      },
+      "March": {
+        "samples": 33,
+        "first": 1,
+        "last": 33,
+        "hand_movement": 0.4407308824077642,
+        "joint_error": 0.0,
+        "bounds_error": 0.0024356842041015625
+      },
+      "Strike": {
+        "samples": 57,
+        "first": 1,
+        "last": 57,
+        "hand_movement": 1.4914516308360026,
+        "joint_error": 0.0,
+        "bounds_error": 0.010549426078796387
+      },
+      "Exhibition": {
+        "samples": 145,
+        "first": 1,
+        "last": 145,
+        "hand_movement": 1.496680117166614,
+        "joint_error": 0.0,
+        "bounds_error": 0.006087779998779297
+      }
+    }
+  }
+}
