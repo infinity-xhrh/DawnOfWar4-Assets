@@ -1,0 +1,36 @@
+# 文件校验
+
+[下载页](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/tag/assets-2026.12.19)　·　[发行附件 SHA-256](releases/assets-2026.12.19/SHA256SUMS.txt)　·　[可编辑兵模 SHA-256](assets/Primarchs/SHA256SUMS.txt)
+
+四人联机包的文件名为 `OathGuard-4.0.4-Coop.zip`。房主套件内的 `誓约高原-四人联机.zip` 与该文件相同。默认联机码为 `OG4-3E92-9BAF-7CC4`。
+
+在下载目录打开 PowerShell，核对游戏安装包的完整性。
+
+~~~powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\OathGuard-4.0.4-Coop.zip'
+~~~
+
+预期结果为 `356f0a4ca30ca58de7ab89dbce0cfd75b3f70578b76a71624ba3f594d974287f`。
+
+## 批量检查
+
+把 SHA256SUMS.txt 和准备检查的文件放在同一目录，在该目录运行以下 PowerShell 命令。缺失的文件会标记为「未下载」。可以只下载需要的附件。
+
+~~~powershell
+Get-Content -LiteralPath '.\SHA256SUMS.txt' -Encoding UTF8 | ForEach-Object {
+    if ($_ -notmatch '^([0-9a-f]{64})  (.+)$') { throw '清单行格式无效' }
+    $expected = $Matches[1]
+    $file = $Matches[2]
+    if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
+        Write-Output "未下载  $file"
+    } elseif ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $expected) {
+        throw "校验未通过  $file"
+    } else {
+        Write-Output "通过  $file"
+    }
+}
+~~~
+
+仓库中的兵模目录和完整兵模压缩包内各有一份清单。请使用对应目录中的清单。发布副本已将 Blender 文件浏览器的初始本机目录改为相对路径，核对了六份工程的网格、骨架、材质和动作。早期本机原件的文件校验值会不同。
+
+游戏安装后还需运行「02 联机核对」，确认地图与插件一致。对局网络质量及额外模组不在该检查范围内。

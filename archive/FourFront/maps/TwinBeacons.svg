@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1640" height="1190" viewBox="0 0 1640 1190" role="img" aria-labelledby="title description">
+  <title id="title">双烽前线 / TWIN BEACONS · 4v4 战术设计图</title>
+  <desc id="description">基于疮痍之地的四人合作方案。东南侧 A 至 D 为真人总部，西北侧 E 至 H 为 AI 总部。双方以坐标负三十二、十二为中心旋转对称。两座征用烽塔分居中心西南和东北。图中三条路线及防线均为设计示意，实际通行情况须在游戏内确认。</desc>
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #e3eef3; }
+      .head { font-weight: 700; letter-spacing: 2px; }
+      .latin { font-family: "Bahnschrift", "Segoe UI", sans-serif; font-weight: 600; }
+      .num { font-family: "Consolas", "DejaVu Sans Mono", monospace; }
+      .label { font-size: 20px; font-weight: 600; }
+      .note { font-size: 17px; fill: #a0b6c5; }
+      .muted { fill: #90a8b8; }
+      .teamA { fill: #56e4ed; }
+      .teamB { fill: #ffb25e; }
+      .gold { fill: #ffeb9b; }
+      .rule { stroke: #334857; stroke-width: 1; }
+      .axis { font-size: 13px; fill: #829eaf; }
+      .hq { font-size: 25px; font-weight: 700; text-anchor: middle; }
+      .route { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .smallcaps { letter-spacing: 3px; font-size: 15px; }
+      .coord { font-size: 19px; fill: #c4d5df; }
+    </style>
+    <linearGradient id="canvas" x1="0" x2=".98" y1="0" y2=".9">
+      <stop stop-color="#0d1d29"/><stop offset="1" stop-color="#071019"/>
+    </linearGradient>
+    <linearGradient id="field" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#432d20"/><stop offset=".23" stop-color="#292426"/>
+      <stop offset=".46" stop-color="#10202c"/><stop offset=".54" stop-color="#10202c"/>
+      <stop offset=".76" stop-color="#0c2d38"/><stop offset="1" stop-color="#094152"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffb25e"/><stop offset=".5" stop-color="#e2eaeb"/><stop offset="1" stop-color="#56e4ed"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#ffe694" stop-opacity=".24"/><stop offset="1" stop-color="#ffe694" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="fine" patternUnits="userSpaceOnUse" width="20" height="20">
+      <path d="M0 20V0H20" fill="none" stroke="#9fb5c6" stroke-opacity=".12" stroke-width="1"/>
+    </pattern>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="100" height="100">
+      <path d="M0 100V0H100" fill="none" stroke="#a8c4d6" stroke-opacity=".24" stroke-width="1.2"/>
+      <path d="M-3 0H3M0-3V3 M97 0h6 M0 97v6 M100-3v6 M-3 100h6 M97 100h6 M100 97v6" stroke="#aac6d7" stroke-opacity=".48"/>
+    </pattern>
+    <pattern id="stripes" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)">
+      <path d="M0 0V8" stroke="#b2cad7" stroke-opacity=".3" stroke-width="2"/>
+    </pattern>
+    <clipPath id="bounds"><path d="M-424-440H404L420-424V404L404 420H-424L-440 404V-424Z"/></clipPath>
+    <g id="base" stroke="currentColor">
+      <path d="M0-27L23.38-13.5V13.5L0 27L-23.38 13.5V-13.5Z" stroke-width="7" stroke-opacity=".13" fill="#08151e"/>
+      <path d="M0-27L23.38-13.5V13.5L0 27L-23.38 13.5V-13.5Z" stroke-width="2.25" fill="currentColor" fill-opacity=".09"/>
+      <path d="M-13-15L0-22L13-15M-13 15L0 22L13 15" fill="none" stroke-width="1.4" opacity=".66"/>
+    </g>
+    <g id="arc" fill="none" stroke="currentColor">
+      <path d="M27-40A48.26 48.26 0 0 1 27 40" stroke-width="9" opacity=".17"/>
+      <path d="M27-40A48.26 48.26 0 0 1 27 40" stroke-width="3"/>
+      <path d="M25-37L30-44M25 37L30 44M41 0H55" stroke-width="2"/>
+    </g>
+    <g id="tower">
+      <circle r="63" fill="url(#halo)"/>
+      <circle r="36" stroke="#ffea98" stroke-width="1.1" stroke-dasharray="2 5" fill="none" opacity=".75"/>
+      <path d="M0-27L27 0L0 27L-27 0Z" fill="#2d302b" stroke="#ffe994" stroke-width="2.2"/>
+      <path d="M-8 10H8M-5 6L0-6L5 6M-10-13Q-17-6-10 1M10-13Q17-6 10 1" stroke="#ffeb9b" stroke-width="2.1" fill="none" stroke-linecap="round"/>
+      <circle cy="-6" r="3.2" fill="#ffeb9b"/>
+    </g>
+    <path id="outerLane" d="M-1 277C-51 237-54 146-110 90S-231 55-303 18"/>
+    <path id="middleLane" d="M182 226L-246-202"/>
+    <g id="lanes" class="route">
+      <use xlink:href="#outerLane"/>
+      <use xlink:href="#outerLane" transform="rotate(180 -32 12)"/>
+      <use xlink:href="#middleLane"/>
+    </g>
+    <path id="advance" d="M-5-7L2 0L-5 7M2-7L9 0L2 7" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/>
+    <g id="approach">
+      <use xlink:href="#advance" transform="translate(130 174) rotate(-135)"/>
+      <use xlink:href="#advance" transform="translate(-37 224) rotate(-113)"/>
+      <use xlink:href="#advance" transform="translate(178 -18) rotate(-171)"/>
+    </g>
+    <g id="ticks" stroke="#a4bdcc" stroke-width="1">
+      <path d="M0-160V-154M0 160V154M160 0H154M-160 0H-154"/>
+    </g>
+    <g id="logo" stroke-linecap="square" fill="none" stroke-width="4">
+      <path d="M-23 1L-10-12L3 1L-10 14Z M-10 1V-4" stroke="#56e4ed"/>
+      <path d="M-3-1L10-14L23-1L10 12Z M10-1V4" stroke="#ffb25e"/>
+    </g>
+  </defs>
+
+  <rect width="1640" height="1190" fill="url(#canvas)"/>
+  <path d="M64 111H1576" class="rule"/>
+  <use xlink:href="#logo" transform="translate(98 61) scale(1.43)"/>
+  <text x="159" y="79" class="head" font-size="49">双烽前线</text>
+  <text x="387" y="76" class="latin muted" font-size="26" letter-spacing="6">TWIN BEACONS</text>
+  <text x="1115" y="74" class="label muted">疮痍之地</text>
+  <path d="M1230 46V82" class="rule"/>
+  <text x="1261" y="74" class="head" font-size="23">战术设计图</text>
+  <g class="latin" font-size="51" text-anchor="middle">
+    <text x="1459" y="80" class="latin teamA">4</text>
+    <text x="1507" y="78" class="latin muted" font-size="32">v</text>
+    <text x="1553" y="80" class="latin teamB">4</text>
+  </g>
+
+  <!-- Map transform is uniform. +x to the right, +y down, bounds [-440,420] on both axes. -->
+  <g transform="translate(559 639) scale(1.125)">
+    <g clip-path="url(#bounds)">
+      <rect x="-440" y="-440" width="860" height="860" fill="url(#field)"/>
+      <rect x="-440" y="-440" width="860" height="860" fill="url(#fine)"/>
+      <rect x="-440" y="-440" width="860" height="860" fill="url(#grid)"/>
+      <path d="M-440-440H-98L-440-98Z M420 420H104L420 104Z" fill="url(#stripes)" opacity=".28"/>
+      <g fill="none" stroke="#95b6c5" stroke-width=".8" opacity=".34">
+        <circle cx="-32" cy="12" r="110.31" stroke-dasharray="2 5"/>
+        <circle cx="-32" cy="12" r="160"/>
+        <circle cx="-32" cy="12" r="240" stroke-dasharray="3 6"/>
+        <circle cx="-32" cy="12" r="344"/>
+      </g>
+      <g transform="translate(-32 12)" opacity=".7">
+        <use xlink:href="#ticks" transform="rotate(0)"/>
+        <use xlink:href="#ticks" transform="rotate(7.5)"/>
+        <use xlink:href="#ticks" transform="rotate(15)"/>
+        <use xlink:href="#ticks" transform="rotate(22.5)"/>
+        <use xlink:href="#ticks" transform="rotate(30)"/>
+        <use xlink:href="#ticks" transform="rotate(37.5)"/>
+        <use xlink:href="#ticks" transform="rotate(45)"/>
+        <use xlink:href="#ticks" transform="rotate(52.5)"/>
+        <use xlink:href="#ticks" transform="rotate(60)"/>
+        <use xlink:href="#ticks" transform="rotate(67.5)"/>
+        <use xlink:href="#ticks" transform="rotate(75)"/>
+        <use xlink:href="#ticks" transform="rotate(82.5)"/>
+      </g>
+      <use xlink:href="#lanes" stroke="#091722" stroke-width="46" opacity=".72"/>
+      <use xlink:href="#lanes" stroke="#7294a8" stroke-width="39" opacity=".15"/>
+      <use xlink:href="#lanes" stroke="#cfdfeb" stroke-width="1.75" stroke-dasharray="9 8" opacity=".76"/>
+      <use xlink:href="#approach" color="#56e4ed"/>
+      <use xlink:href="#approach" transform="rotate(180 -32 12)" color="#ffb25e"/>
+      <path d="M-110 90L46-66" fill="none" stroke="#f5e5ab" stroke-width="1.4" stroke-dasharray="3 5" opacity=".72"/>
+      <g transform="translate(-32 12)" fill="none" stroke="#d4e1ec">
+        <circle r="15" fill="#0b1925" stroke-width="1.3"/>
+        <path d="M0-22V-8M-22 0H-8M8 0H22M0 22V8" stroke-width="1.5"/>
+        <circle r="3" fill="#e9f0f6"/>
+      </g>
+      <g id="southwest-beacon" transform="translate(-110 90)">
+        <title>西南烽塔，征用点 (-110, 90)</title>
+        <use xlink:href="#tower"/>
+        <path d="M-25 25L-49 49H-135" fill="none" stroke="#f7dc81" opacity=".8"/>
+        <text x="-57" y="42" class="gold head" text-anchor="end" font-size="17">西南烽塔</text>
+      </g>
+      <g id="northeast-beacon" transform="translate(46 -66)">
+        <title>东北烽塔，征用点 (46, -66)</title>
+        <use xlink:href="#tower"/>
+        <path d="M25-25L49-49H135" fill="none" stroke="#f7dc81" opacity=".8"/>
+        <text x="57" y="-56" class="gold head" font-size="17">东北烽塔</text>
+      </g>
+
+      <!-- The arc at each site faces the rotational center. -->
+      <g id="hq-A" transform="translate(35 339)" color="#56e4ed">
+        <title>玩家总部 A (35, 339)</title>
+        <use xlink:href="#arc" transform="rotate(-101.58)"/>
+        <use xlink:href="#base"/><text y="9" class="latin hq teamA">A</text>
+      </g>
+      <g id="hq-B" transform="translate(194 292)" color="#56e4ed">
+        <title>玩家总部 B (194, 292)</title>
+        <use xlink:href="#arc" transform="rotate(-128.91)"/>
+        <use xlink:href="#base"/><text y="9" class="latin hq teamA">B</text>
+      </g>
+      <g id="hq-C" transform="translate(292 164)" color="#56e4ed">
+        <title>玩家总部 C (292, 164)</title>
+        <use xlink:href="#arc" transform="rotate(-154.87)"/>
+        <use xlink:href="#base"/><text y="9" class="latin hq teamA">C</text>
+      </g>
+      <g id="hq-D" transform="translate(298 29)" color="#56e4ed">
+        <title>玩家总部 D (298, 29)</title>
+        <use xlink:href="#arc" transform="rotate(-177.05)"/>
+        <use xlink:href="#base"/><text y="9" class="latin hq teamA">D</text>
+      </g>
+      <g id="hq-E" transform="translate(-99 -315)" color="#ffb25e">
+        <title>AI总部 E (-99, -315)</title>
+        <use xlink:href="#arc" transform="rotate(78.42)"/>
+        <use xlink:href="#base"/><text y="9" class="latin hq teamB">E</text>
+      </g>
+      <g id="hq-F" transform="translate(-258 -268)" color="#ffb25e">
+        <title>AI总部 F (-258, -268)</title>
+        <use xlink:href="#arc" transform="rotate(51.09)"/>
+        <use xlink:href="#base"/><text y="9" class="latin hq teamB">F</text>
+      </g>
+      <g id="hq-G" transform="translate(-356 -140)" color="#ffb25e">
+        <title>AI总部 G (-356, -140)</title>
+        <use xlink:href="#arc" transform="rotate(25.13)"/>
+        <use xlink:href="#base"/><text y="9" class="latin hq teamB">G</text>
+      </g>
+      <g id="hq-H" transform="translate(-362 -5)" color="#ffb25e">
+        <title>AI总部 H (-362, -5)</title>
+        <use xlink:href="#arc" transform="rotate(2.95)"/>
+        <use xlink:href="#base"/><text y="9" class="latin hq teamB">H</text>
+      </g>
+      <g transform="translate(-399 -375)">
+        <text class="latin teamB smallcaps">E / F / G / H</text>
+        <text y="33" font-size="24" class="head teamB">AI 阵地</text>
+        <path d="M0 51H82" stroke="#ffb25e" stroke-width="3"/>
+      </g>
+      <g transform="translate(383 341)" text-anchor="end">
+        <text class="latin teamA smallcaps">A / B / C / D</text>
+        <text y="33" font-size="24" class="head teamA">玩家阵地</text>
+        <path d="M0 51H-82" stroke="#56e4ed" stroke-width="3"/>
+      </g>
+      <g transform="translate(-400 347)">
+        <text y="-15" class="muted" font-size="15">100 坐标单位</text>
+        <path d="M0-6V6M50-4V4M100-6V6M0 0H100" stroke="#bbd0dd" stroke-width="2"/>
+      </g>
+      <g transform="translate(320 -365)">
+        <path d="M0 44V0H44M-4 38L0 44L4 38M38-4L44 0L38 4" stroke="#b9cdd9" stroke-width="1.8" fill="none"/>
+        <text x="51" y="5" class="latin muted" font-size="17">X</text>
+        <text x="-5" y="65" class="latin muted" font-size="17">Y</text>
+      </g>
+    </g>
+    <path d="M-424-440H404L420-424V404L404 420H-424L-440 404V-424Z" fill="none" stroke="#4d6879" stroke-width="1.5"/>
+    <path d="M-392-440H-424L-440-424V-392" fill="none" stroke="#ffb25e" stroke-width="3"/>
+    <path d="M372 420H404L420 404V372" fill="none" stroke="#56e4ed" stroke-width="3"/>
+    <g class="num" text-anchor="middle">
+      <text x="-400" y="-448" class="num axis">-400</text>
+      <text x="-300" y="-448" class="num axis">-300</text>
+      <text x="-200" y="-448" class="num axis">-200</text>
+      <text x="-100" y="-448" class="num axis">-100</text>
+      <text x="0" y="-448" class="num axis">0</text>
+      <text x="100" y="-448" class="num axis">100</text>
+      <text x="200" y="-448" class="num axis">200</text>
+      <text x="300" y="-448" class="num axis">300</text>
+      <text x="400" y="-448" class="num axis">400</text>
+    </g>
+    <g text-anchor="end">
+      <text x="-449" y="-396" class="num axis">-400</text>
+      <text x="-449" y="-296" class="num axis">-300</text>
+      <text x="-449" y="-196" class="num axis">-200</text>
+      <text x="-449" y="-96" class="num axis">-100</text>
+      <text x="-449" y="4" class="num axis">0</text>
+      <text x="-449" y="104" class="num axis">100</text>
+      <text x="-449" y="204" class="num axis">200</text>
+      <text x="-449" y="304" class="num axis">300</text>
+      <text x="-449" y="404" class="num axis">400</text>
+    </g>
+  </g>
+
+  <!-- Reference table. Distances are Euclidean in the supplied map coordinates. -->
+  <g transform="translate(1083 144)">
+    <path d="M0 0H493" class="rule"/>
+    <path d="M0 0H107" stroke="#56e4ed" stroke-width="3"/>
+    <text y="47" font-size="32" class="head">四人协作对抗四个 AI</text>
+    <text y="87" class="note">八座独立总部，双方绕中心旋转 180° 对位。</text>
+    <g transform="translate(0 119)">
+      <path d="M0 0H493V51H0Z" fill="#152a38"/>
+      <path d="M0 0H4V51H0" fill="#91acbd"/>
+      <text x="20" y="33" class="label">战场中心</text>
+      <text x="471" y="34" class="num" font-size="24" text-anchor="end">(-32, 12)</text>
+    </g>
+    <text x="0" y="216" class="teamA label">玩家总部</text>
+    <text x="184" y="216" class="teamB label">AI 总部</text>
+    <text x="493" y="216" text-anchor="end" class="note">距中心</text>
+    <path d="M0 234H493" class="rule"/>
+    <g transform="translate(0 266)">
+      <text x="0" y="8" font-size="23" class="latin teamA">A</text>
+      <text x="27" y="7" class="num coord">(35, 339)</text>
+      <text x="184" y="8" font-size="23" class="latin teamB">E</text>
+      <text x="212" y="7" class="num coord">(-99, -315)</text>
+      <text x="493" y="7" text-anchor="end" class="num coord">333.8</text>
+      <path d="M0 29H493" class="rule"/>
+    </g>
+    <g transform="translate(0 327)">
+      <text x="0" y="8" font-size="23" class="latin teamA">B</text>
+      <text x="27" y="7" class="num coord">(194, 292)</text>
+      <text x="184" y="8" font-size="23" class="latin teamB">F</text>
+      <text x="212" y="7" class="num coord">(-258, -268)</text>
+      <text x="493" y="7" text-anchor="end" class="num coord">359.8</text>
+      <path d="M0 29H493" class="rule"/>
+    </g>
+    <g transform="translate(0 388)">
+      <text x="0" y="8" font-size="23" class="latin teamA">C</text>
+      <text x="27" y="7" class="num coord">(292, 164)</text>
+      <text x="184" y="8" font-size="23" class="latin teamB">G</text>
+      <text x="212" y="7" class="num coord">(-356, -140)</text>
+      <text x="493" y="7" text-anchor="end" class="num coord">357.9</text>
+      <path d="M0 29H493" class="rule"/>
+    </g>
+    <g transform="translate(0 449)">
+      <text x="0" y="8" font-size="23" class="latin teamA">D</text>
+      <text x="27" y="7" class="num coord">(298, 29)</text>
+      <text x="184" y="8" font-size="23" class="latin teamB">H</text>
+      <text x="212" y="7" class="num coord">(-362, -5)</text>
+      <text x="493" y="7" text-anchor="end" class="num coord">330.4</text>
+      <path d="M0 29H493" class="rule"/>
+    </g>
+    <text y="508" class="note">每行两座总部到中心的直线距离相等。</text>
+    <text y="583" class="head" font-size="28">双烽争夺</text>
+    <text x="493" y="581" text-anchor="end" class="note">两处征用点距中心均为 110.3</text>
+    <path d="M0 606H493" class="rule"/>
+    <g transform="translate(0 644)">
+      <use xlink:href="#tower" transform="translate(24 0) scale(.68)"/>
+      <text x="66" y="7" class="gold label">西南烽塔</text>
+      <text x="493" y="7" text-anchor="end" class="num coord">(-110, 90)</text>
+    </g>
+    <g transform="translate(0 705)">
+      <use xlink:href="#tower" transform="translate(24 0) scale(.68)"/>
+      <text x="66" y="7" class="gold label">东北烽塔</text>
+      <text x="493" y="7" text-anchor="end" class="num coord">(46, -66)</text>
+    </g>
+    <path d="M0 744H493" class="rule"/>
+    <text y="793" class="head" font-size="28">进攻与防守</text>
+    <g transform="translate(0 843)">
+      <path d="M0 0H65" stroke="#e4f3fe" stroke-width="2" stroke-dasharray="6 6"/>
+      <use xlink:href="#advance" transform="translate(58 0)" color="#56e4ed"/>
+      <text x="91" y="6" font-size="19">中路直取中心，两翼各争一座烽塔。</text>
+    </g>
+    <g transform="translate(0 902)">
+      <path d="M6 7Q32-19 58 7" fill="none" stroke="#56e4ed" stroke-opacity=".2" stroke-width="10"/>
+      <path d="M6 7Q32-19 58 7" fill="none" stroke="#56e4ed" stroke-width="3"/>
+      <text x="91" y="6" font-size="19">总部前方的弧线标示建议防守方向。</text>
+    </g>
+    <path d="M0 966H493" class="rule"/>
+    <path d="M0 966H107" stroke="#ffb25e" stroke-width="3"/>
+  </g>
+
+  <text x="64" y="1160" class="note">沿用「疮痍之地」原版地形。图中仅示部署方案，路线通行性与基地可建性须在游戏内确认。</text>
+  <text x="1576" y="1160" text-anchor="end" class="latin smallcaps muted">FOURFRONT / 04 × 04</text>
+</svg>
