@@ -1,0 +1,10 @@
+# Preserve the exact bytes used by the map and model manifests.
+* -text
+*.blend binary
+*.glb binary
+*.p4m binary
+*.png binary
+*.jpeg binary
+*.jpg binary
+*.mp4 binary
+*.xlsx binary

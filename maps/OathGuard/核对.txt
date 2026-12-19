@@ -1,0 +1,5 @@
+﻿联机码　OG4-3E92-9BAF-7CC4
+游戏版本　7153.120364.2026-12-16T15-52-51
+SHA-256
+356f0a4ca30ca58de7ab89dbce0cfd75b3f70578b76a71624ba3f594d974287f  誓约高原-四人联机.zip
+f36caa1726ec0237b482d14c3a4d17bad34f7f8d801b4f3caa8de39bfa4ce230  OathGuard.dll
