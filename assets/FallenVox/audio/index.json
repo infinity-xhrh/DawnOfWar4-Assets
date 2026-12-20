@@ -1,0 +1,315 @@
+{
+  "sha": "610372d56bd4f770041eeccc1909f7b34beb24582b13f9d9461e599e5f49bc95",
+  "entries": [
+    {
+      "slot": 0,
+      "index": 0,
+      "ident": "序",
+      "title": "棱镜彼端",
+      "zh": "你们问我，堕落是从哪一步开始的。等一等。你们就要走到那一步了。",
+      "samples": 177831,
+      "seconds": 7.4096,
+      "sha256": "acad5a01dde54642638b6c5b4787cd79a8f9b4e5417fbb7c360d8ebab6b40f22"
+    },
+    {
+      "slot": 1,
+      "index": 1,
+      "ident": "01",
+      "title": "亡者归来",
+      "zh": "你以为自己埋葬了他们。可在这里，死亡不过是归途的第一步。",
+      "samples": 180111,
+      "seconds": 7.5046,
+      "sha256": "6deec28bde34ef2b82093b517f2e72ac19998dfccf9053c0b25cb46f66aed2fc"
+    },
+    {
+      "slot": 2,
+      "index": 2,
+      "ident": "02",
+      "title": "旧誓",
+      "zh": "你曾用圣油涂抹这些链锯剑。如今，它们渴求另一种膏油。",
+      "samples": 168334,
+      "seconds": 7.0139,
+      "sha256": "39df9c4b59d9bc82c28cf93a9a6706f27354e93b31fde44d0354d5e23a64f843"
+    },
+    {
+      "slot": 3,
+      "index": 3,
+      "ident": "03",
+      "title": "天鹰之翼",
+      "zh": "一颗子弹从左边来，另一颗从右边来。你站在它们共同的未来。",
+      "samples": 182590,
+      "seconds": 7.6079,
+      "sha256": "33b8d6750a46471da2a334a8bbd316cb295175ea93f36d90fed9e110cbbf4785"
+    },
+    {
+      "slot": 4,
+      "index": 4,
+      "ident": "04",
+      "title": "第四人",
+      "zh": "四个人，三道门。无论你选择守住哪一道，我都看见了同一个结局。",
+      "samples": 188789,
+      "seconds": 7.8662,
+      "sha256": "d2f309327d3d5f6570bb425b66ab023212b636447ba6cb5aca4fa350ed15c503"
+    },
+    {
+      "slot": 5,
+      "index": 5,
+      "ident": "05",
+      "title": "双墓启封",
+      "zh": "这王朝沉睡时，人类尚未仰望群星。如今，两座墓石在你左右苏醒。",
+      "samples": 227961,
+      "seconds": 9.4984,
+      "sha256": "4ba9620d30d91ed2df938daa334ec00c05eac9bbe0a168528cfddda54630675a"
+    },
+    {
+      "slot": 6,
+      "index": 6,
+      "ident": "06",
+      "title": "最后一句",
+      "zh": "你相信圣物能挡住刀刃。很好。把它戴在离心脏最近的地方。",
+      "samples": 170565,
+      "seconds": 7.1069,
+      "sha256": "fa661eda006a3bf00ee80c810bf530dea27a1ce83a266837d5fac5eef96514bd"
+    },
+    {
+      "slot": 7,
+      "index": 7,
+      "ident": "07",
+      "title": "名册",
+      "zh": "死亡印记已在你额前画下准星。别动，祝圣就快结束了。",
+      "samples": 203664,
+      "seconds": 8.486,
+      "sha256": "7f700e1c83097b353a02b16f0c4bf3716fa886ed656bd5547b9c8e3d82a6d304"
+    },
+    {
+      "slot": 8,
+      "index": 8,
+      "ident": "08",
+      "title": "逐猎",
+      "zh": "听，绿皮的引擎。只要还有一个敌人，它们的狂欢就永无尽头。",
+      "samples": 171929,
+      "seconds": 7.1637,
+      "sha256": "f319fcd3e441e72bed831076313003b13d6d8894088cf116da70ad0c6fc782ae"
+    },
+    {
+      "slot": 9,
+      "index": 9,
+      "ident": "09",
+      "title": "天降之火",
+      "zh": "你曾跪求天火，净化这片土地。抬头吧，虔诚的人。",
+      "samples": 164739,
+      "seconds": 6.8641,
+      "sha256": "b186c4dd6c9c3f8292d3d1991fac9303cf459ca73f5ad1f8849c15036de9b37c"
+    },
+    {
+      "slot": 10,
+      "index": 10,
+      "ident": "10",
+      "title": "三声丧钟",
+      "zh": "终有一日，火星的熔炉也会熄灭。这三台堡主骑士，只需比你多活片刻。",
+      "samples": 222300,
+      "seconds": 9.2625,
+      "sha256": "ff699ef4ee257225b0a35bb44cefacd679cc42940169cbd1d5060f867c9c242c"
+    },
+    {
+      "slot": 11,
+      "index": 11,
+      "ident": "11",
+      "title": "盾后之人",
+      "zh": "剑卫和巫妖卫士举起了盾。换一面旗，你就认不出自己的誓言了？",
+      "samples": 197714,
+      "seconds": 8.2381,
+      "sha256": "ce1e373d8eb47de1b1ea278e85f480e826c5dd79bcc15bb6496a0d9129637091"
+    },
+    {
+      "slot": 12,
+      "index": 12,
+      "ident": "12",
+      "title": "一息之间",
+      "zh": "第一声枪响，会使你庆幸自己还活着。第二声，你听不见。",
+      "samples": 162756,
+      "seconds": 6.7815,
+      "sha256": "baefaf2c1797c6a4a31e6bac0d916ea809ec1488cbe3284708aa571b0ce30b14"
+    },
+    {
+      "slot": 13,
+      "index": 13,
+      "ident": "13",
+      "title": "石棺先行",
+      "zh": "你许他们以永生。我见到的，只有四座行走的坟墓，和紧随其后的处决者。",
+      "samples": 185317,
+      "seconds": 7.7215,
+      "sha256": "902f99633263007b6b797dd79258ecf5969ae4de57a30f948d2e3cba9db3e0f1"
+    },
+    {
+      "slot": 14,
+      "index": 14,
+      "ident": "14",
+      "title": "无穷之数",
+      "zh": "你们把殉道奉为至高的荣誉。今天，我会让这份荣誉，人人有份。",
+      "samples": 160896,
+      "seconds": 6.704,
+      "sha256": "59c87adeb6fcf5058a8dfec5cb31f500bb73998ca0f0674688365d8e9d4d83a0"
+    },
+    {
+      "slot": 15,
+      "index": 15,
+      "ident": "15",
+      "title": "格克的铁拳",
+      "zh": "绿皮梦见了它们的神。我赐那梦三副钢铁之躯。听，格克机甲的脚步。",
+      "samples": 230069,
+      "seconds": 9.5862,
+      "sha256": "f82e8062caf5b90680e51478f229b9e5dcd199bcacb748f670c30e011b7a43be"
+    },
+    {
+      "slot": 16,
+      "index": 16,
+      "ident": "16",
+      "title": "裂隙",
+      "zh": "祝福过的城门，祝福过的钢铁。看看哪一种祝福，能经受我的装甲洪流。",
+      "samples": 196102,
+      "seconds": 8.1709,
+      "sha256": "f05cc45d15fd6ac3ee92cd55029693e49b2fe0594d8a7cbc54894916443e20a1"
+    },
+    {
+      "slot": 17,
+      "index": 17,
+      "ident": "17",
+      "title": "回首",
+      "zh": "目视前方吧。你背甲上的每一道缝隙，我的骑手都了如指掌。",
+      "samples": 181474,
+      "seconds": 7.5614,
+      "sha256": "8333d76d3473ba33cb0b4fb4db728f8828031b21541ea5fc5809ffd5db3b7d5e"
+    },
+    {
+      "slot": 18,
+      "index": 18,
+      "ident": "18",
+      "title": "饥饿的星神",
+      "zh": "两座墓石，一块虚空龙的碎片。你憎恨他们奴役神明。你们的神，在王座上坐了多久？",
+      "samples": 261083,
+      "seconds": 10.8785,
+      "sha256": "a5f39904c02a4f05096f59d29a6a0a2042c70798419fa7f9ad93b38206a44fe7"
+    },
+    {
+      "slot": 19,
+      "index": 19,
+      "ident": "19",
+      "title": "四军归一",
+      "zh": "绿皮的神像，死灵的墓石，火星的神机，还有帝皇的战车。跪下吧，众神都到了。",
+      "samples": 264836,
+      "seconds": 11.0348,
+      "sha256": "e0c5a6f798097586e0c0420424d6057f81883dd35088e418f98ba0d63c7b5061"
+    },
+    {
+      "slot": 20,
+      "index": 20,
+      "ident": "20",
+      "title": "回应",
+      "zh": "你求帝皇遣一位圣子前来。我比他慷慨。三位。",
+      "samples": 209267,
+      "seconds": 8.7195,
+      "sha256": "6b436db427c82ac51e8d7b71727f83021a4220c87b03211b4780403bd1562f8e"
+    },
+    {
+      "slot": 21,
+      "index": 21,
+      "ident": "20左",
+      "title": "战术统御",
+      "zh": "基里曼曾用一部法典，为你们带来秩序。听，左翼的炮火，何等整齐。",
+      "samples": 189539,
+      "seconds": 7.8975,
+      "sha256": "db383990503a6158f26892a59e8867d4e67eddbd6a1d498998a431e0e1aec9c4"
+    },
+    {
+      "slot": 22,
+      "index": 23,
+      "ident": "20中",
+      "title": "帝皇之盾",
+      "zh": "狮王每向前一步，帝皇的庇护便离你更远。",
+      "samples": 165111,
+      "seconds": 6.8796,
+      "sha256": "4cafaf83e8a79166ea240ef2c55023448e3934bd9dea038fb0a8b90829a9f3c7"
+    },
+    {
+      "slot": 23,
+      "index": 22,
+      "ident": "20右",
+      "title": "赤红之翼",
+      "zh": "圣吉列斯来了。你说过，只要再见他一面，便死而无憾。",
+      "samples": 166746,
+      "seconds": 6.9478,
+      "sha256": "f1d1e0a5ec511f7d87423b7f6b6c8fff7ae4781446bff30bf447d26d4d91482a"
+    },
+    {
+      "slot": 24,
+      "index": 24,
+      "ident": "左陨",
+      "title": "失序",
+      "zh": "你亲手合上了圣典。",
+      "samples": 98434,
+      "seconds": 4.1014,
+      "sha256": "6ef345b5ed9aa7b621bcbb9efd12cc037ed30432ce491dc5de88717aa750a3f1"
+    },
+    {
+      "slot": 25,
+      "index": 26,
+      "ident": "中陨",
+      "title": "盾碎",
+      "zh": "盾会碎。承诺，也一样。",
+      "samples": 119723,
+      "seconds": 4.9885,
+      "sha256": "6b2952cdef6420c66d68fff26129e229121795bb713e71a74c1230bdfc2b0c8c"
+    },
+    {
+      "slot": 26,
+      "index": 25,
+      "ident": "右陨",
+      "title": "折翼",
+      "zh": "天使又一次坠落了。这个声音，我记得。",
+      "samples": 118972,
+      "seconds": 4.9572,
+      "sha256": "da3f1bf604e86a63f0c966f85396d5b3058851996daa34d0a3d2e8bf7336b207"
+    },
+    {
+      "slot": 27,
+      "index": 27,
+      "ident": "备一",
+      "title": "改命",
+      "zh": "你换了一条路。它仍然通向这里。",
+      "samples": 0,
+      "seconds": 0.0,
+      "sha256": null
+    },
+    {
+      "slot": 28,
+      "index": 28,
+      "ident": "备二",
+      "title": "门外",
+      "zh": "祭坛已经备好。还缺一件祭品。",
+      "samples": 0,
+      "seconds": 0.0,
+      "sha256": null
+    },
+    {
+      "slot": 29,
+      "index": 29,
+      "ident": "备三",
+      "title": "死灰",
+      "zh": "这是我们曾一起守过的地方。你还记得吗？",
+      "samples": 0,
+      "seconds": 0.0,
+      "sha256": null
+    },
+    {
+      "slot": 30,
+      "index": 30,
+      "ident": "备四",
+      "title": "伏笔",
+      "zh": "城门外还有信徒，等着你为他们开门。",
+      "samples": 0,
+      "seconds": 0.0,
+      "sha256": null
+    }
+  ]
+}

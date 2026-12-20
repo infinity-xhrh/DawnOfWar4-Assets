@@ -1,5 +1,25 @@
 # 文件校验
 
+## 三原体围城 5.1.1
+
+[下载页](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/tag/trinity-5.1.1)　·　[8 项附件的 SHA-256](releases/trinity-5.1.1/SHA256SUMS.txt)　·　[地图及插件明细](maps/TrinityGuard/核对.txt)
+
+默认联机码为 **`TG5-2FDC-6E58-4C15`**。下面两个文件的内容相同。
+
+- 独立下载的 `TrinityGuard-5.1.1-Coop.zip`
+- 完整解压 `TrinityGuard-5.1.1-Host.zip` 后的 `三原体围城-四人联机.zip`
+
+~~~powershell
+Get-FileHash -LiteralPath '.\TrinityGuard-5.1.1-Coop.zip' -Algorithm SHA256
+~~~
+
+预期 SHA-256 为 `fbad55537919a3f9c8b4100262cc0b02ed2a1fa502872521a72664ace610a9ba`。
+
+发布页上的 `SHA256SUMS.txt` 涵盖全部 8 个下载文件。核对时使用该版本配套的清单。房主改表并打包后，全员以新包内的「联机版本.txt」和 02 核对结果为准。
+
+## 历史版本 · 四人守城 4.0.4
+
+
 [下载页](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/tag/assets-2026.12.19)　·　[发行附件 SHA-256](releases/assets-2026.12.19/SHA256SUMS.txt)　·　[可编辑兵模 SHA-256](assets/Primarchs/SHA256SUMS.txt)
 
 四人联机包的文件名为 `OathGuard-4.0.4-Coop.zip`。房主套件内的 `誓约高原-四人联机.zip` 与该文件相同。默认联机码为 `OG4-3E92-9BAF-7CC4`。

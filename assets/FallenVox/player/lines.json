@@ -1,0 +1,245 @@
+[
+  {
+    "n": 0,
+    "id": "序",
+    "title": "棱镜彼端",
+    "scene": "开场 · 黑暗中抬头",
+    "pick": "D",
+    "zh": "你们问我，堕落是从哪一步开始的。等一等。你们就要走到那一步了。",
+    "en": "You ask where my fall began. Wait. You're almost there."
+  },
+  {
+    "n": 1,
+    "id": "01",
+    "title": "亡者归来",
+    "scene": "首波 · 中路试探",
+    "pick": "A",
+    "zh": "你以为自己埋葬了他们。可在这里，死亡不过是归途的第一步。",
+    "en": "You thought you buried them. Here, death is merely the first step home."
+  },
+  {
+    "n": 2,
+    "id": "02",
+    "title": "旧誓",
+    "scene": "近战突击",
+    "pick": "B",
+    "zh": "你曾用圣油涂抹这些链锯剑。如今，它们渴求另一种膏油。",
+    "en": "You anointed these chainswords with sacred oil. Now they thirst for a different sacrament."
+  },
+  {
+    "n": 3,
+    "id": "03",
+    "title": "天鹰之翼",
+    "scene": "两翼交叉火力",
+    "pick": "A",
+    "zh": "一颗子弹从左边来，另一颗从右边来。你站在它们共同的未来。",
+    "en": "One shot from the left. Another from the right. You stand where their futures meet."
+  },
+  {
+    "n": 4,
+    "id": "04",
+    "title": "第四人",
+    "scene": "三路合围",
+    "pick": "A",
+    "zh": "四个人，三道门。无论你选择守住哪一道，我都看见了同一个结局。",
+    "en": "Four souls. Three gates. Whichever you choose to defend, I see the same ending."
+  },
+  {
+    "n": 5,
+    "id": "05",
+    "title": "双墓启封",
+    "scene": "太空死灵 · 左右各一座墓石",
+    "pick": "O",
+    "zh": "这王朝沉睡时，人类尚未仰望群星。如今，两座墓石在你左右苏醒。",
+    "en": "When this dynasty slept, mankind had yet to gaze upon the stars. Now a Monolith stirs on each flank."
+  },
+  {
+    "n": 6,
+    "id": "06",
+    "title": "最后一句",
+    "scene": "近战冲门",
+    "pick": "B",
+    "zh": "你相信圣物能挡住刀刃。很好。把它戴在离心脏最近的地方。",
+    "en": "You trust a relic to turn aside a blade. Good. Wear it close to your heart."
+  },
+  {
+    "n": 7,
+    "id": "07",
+    "title": "名册",
+    "scene": "左路死亡印记 · 右路狙击",
+    "pick": "B",
+    "zh": "死亡印记已在你额前画下准星。别动，祝圣就快结束了。",
+    "en": "The Deathmarks have traced their crosshairs on your brow. Be still. Your consecration is almost complete."
+  },
+  {
+    "n": 8,
+    "id": "08",
+    "title": "逐猎",
+    "scene": "欧克蛮人 · 骑手与死亡直升机",
+    "pick": "A",
+    "zh": "听，绿皮的引擎。只要还有一个敌人，它们的狂欢就永无尽头。",
+    "en": "Hear those Ork engines. As long as one enemy lives, their revels need never end."
+  },
+  {
+    "n": 9,
+    "id": "09",
+    "title": "天降之火",
+    "scene": "两侧掩护 · 中路炮击",
+    "pick": "O",
+    "zh": "你曾跪求天火，净化这片土地。抬头吧，虔诚的人。",
+    "en": "You begged for fire from the heavens to cleanse this land. Look up, faithful one."
+  },
+  {
+    "n": 10,
+    "id": "10",
+    "title": "三声丧钟",
+    "scene": "机械修会 · 三台堡主骑士，中、左、右依次入场",
+    "pick": "A",
+    "zh": "终有一日，火星的熔炉也会熄灭。这三台堡主骑士，只需比你多活片刻。",
+    "en": "One day the forges of Mars will go cold. These three Castellan Knights need only outlive you by moments."
+  },
+  {
+    "n": 11,
+    "id": "11",
+    "title": "盾后之人",
+    "scene": "剑卫与巫妖卫士并进",
+    "pick": "D",
+    "zh": "剑卫和巫妖卫士举起了盾。换一面旗，你就认不出自己的誓言了？",
+    "en": "Bladeguard and Lychguard raise their shields. Under another banner, can you still recognize your own oath?"
+  },
+  {
+    "n": 12,
+    "id": "12",
+    "title": "一息之间",
+    "scene": "左右两路狙击",
+    "pick": "A",
+    "zh": "第一声枪响，会使你庆幸自己还活着。第二声，你听不见。",
+    "en": "The first shot will make you grateful to be alive. You will never hear the second."
+  },
+  {
+    "n": 13,
+    "id": "13",
+    "title": "石棺先行",
+    "scene": "星际战士 · 四台救赎者无畏先行，三辆处决者坦克跟进",
+    "pick": "A",
+    "zh": "你许他们以永生。我见到的，只有四座行走的坟墓，和紧随其后的处决者。",
+    "en": "You promised them eternal life. I see four walking graves, and the Executioners that follow."
+  },
+  {
+    "n": 14,
+    "id": "14",
+    "title": "无穷之数",
+    "scene": "密集步兵 · 清杂",
+    "pick": "B",
+    "zh": "你们把殉道奉为至高的荣誉。今天，我会让这份荣誉，人人有份。",
+    "en": "You hold martyrdom to be the highest honour. Today there will be enough for everyone."
+  },
+  {
+    "n": 15,
+    "id": "15",
+    "title": "格克的铁拳",
+    "scene": "欧克蛮人 · 中路一台格克机甲，两翼随后各一台",
+    "pick": "O",
+    "zh": "绿皮梦见了它们的神。我赐那梦三副钢铁之躯。听，格克机甲的脚步。",
+    "en": "The Orks dreamt of their god. I gave that dream three bodies of iron. Hear the tread of the Gorkanauts."
+  },
+  {
+    "n": 16,
+    "id": "16",
+    "title": "裂隙",
+    "scene": "混编重甲楔阵",
+    "pick": "B",
+    "zh": "祝福过的城门，祝福过的钢铁。看看哪一种祝福，能经受我的装甲洪流。",
+    "en": "Blessed gates. Blessed steel. Let us see which blessing survives the weight of my armour."
+  },
+  {
+    "n": 17,
+    "id": "17",
+    "title": "回首",
+    "scene": "先驱摩托与高速突击",
+    "pick": "O",
+    "zh": "目视前方吧。你背甲上的每一道缝隙，我的骑手都了如指掌。",
+    "en": "Keep your gaze upon the road ahead. My riders know every seam in the back of your armour."
+  },
+  {
+    "n": 18,
+    "id": "18",
+    "title": "饥饿的星神",
+    "scene": "太空死灵 · 中路双墓石，右翼虚空龙碎片",
+    "pick": "D",
+    "zh": "两座墓石，一块虚空龙的碎片。你憎恨他们奴役神明。你们的神，在王座上坐了多久？",
+    "en": "Two Monoliths. A shard of the Void Dragon. You despise them for enslaving a god. How long has yours sat on that throne?"
+  },
+  {
+    "n": 19,
+    "id": "19",
+    "title": "四军归一",
+    "scene": "四族重装合围",
+    "pick": "B",
+    "zh": "绿皮的神像，死灵的墓石，火星的神机，还有帝皇的战车。跪下吧，众神都到了。",
+    "en": "Ork idols. Necron Monoliths. The god-machines of Mars. The Emperor’s tanks. Kneel. Your gods have assembled."
+  },
+  {
+    "n": 20,
+    "id": "20",
+    "title": "回应",
+    "scene": "终战 · 三原体出场前",
+    "pick": "B",
+    "zh": "你求帝皇遣一位圣子前来。我比他慷慨。三位。",
+    "en": "You begged the Emperor to send one of his sons. I am more generous. Three."
+  },
+  {
+    "n": 21,
+    "id": "20左",
+    "title": "战术统御",
+    "scene": "基里曼入场 · 左翼齐射",
+    "pick": "O",
+    "zh": "基里曼曾用一部法典，为你们带来秩序。听，左翼的炮火，何等整齐。",
+    "en": "Guilliman brought you order with his Codex. Hear that order now, in every gun upon your left."
+  },
+  {
+    "n": 22,
+    "id": "20右",
+    "title": "赤红之翼",
+    "scene": "圣吉列斯入场 · 右翼突进",
+    "pick": "C",
+    "zh": "圣吉列斯来了。你说过，只要再见他一面，便死而无憾。",
+    "en": "Sanguinius is here. You said one more glimpse, and you could die content."
+  },
+  {
+    "n": 23,
+    "id": "20中",
+    "title": "帝皇之盾",
+    "scene": "莱昂入场 · 中路举盾",
+    "pick": "A",
+    "zh": "狮王每向前一步，帝皇的庇护便离你更远。",
+    "en": "With every step the Lion takes, the Emperor’s protection slips further away."
+  },
+  {
+    "n": 24,
+    "id": "左陨",
+    "title": "失序",
+    "scene": "基里曼阵亡 · 左路军令解除",
+    "pick": "B",
+    "zh": "你亲手合上了圣典。",
+    "en": "You closed the Codex with your own hands."
+  },
+  {
+    "n": 25,
+    "id": "右陨",
+    "title": "折翼",
+    "scene": "圣吉列斯阵亡 · 右路军令解除",
+    "pick": "O",
+    "zh": "天使又一次坠落了。这个声音，我记得。",
+    "en": "The Angel falls again. I remember that sound."
+  },
+  {
+    "n": 26,
+    "id": "中陨",
+    "title": "盾碎",
+    "scene": "莱昂阵亡 · 中路军令解除",
+    "pick": "A",
+    "zh": "盾会碎。承诺，也一样。",
+    "en": "Shields break. So do promises."
+  }
+]

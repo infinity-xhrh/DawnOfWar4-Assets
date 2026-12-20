@@ -2,11 +2,30 @@
 
 《战争黎明 IV》玩家自制的合作地图、可动兵模和插件。正式四人守城与三原体试兵场各自独立。
 
-**[四人联机包](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/assets-2026.12.19/OathGuard-4.0.4-Coop.zip)**　·　[房主改表套件](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/assets-2026.12.19/OathGuard-4.0.4-Host.zip)　·　[可动兵模整包](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/assets-2026.12.19/Primarchs-Models.zip)　·　[独立试兵场](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/assets-2026.12.19/PrimarchAtelier-1.3.0.zip)　·　[全部下载与校验](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/tag/assets-2026.12.19)
+## 誓约高原 · 三原体围城 5.1.1
+
+四人合作防御　·　20 波　·　简体中文　·　英文配音　·　Steam Windows x64 `7153.120364`
+
+**[四人联机包](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/trinity-5.1.1/TrinityGuard-5.1.1-Coop.zip)**　·　[房主改表套件](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/trinity-5.1.1/TrinityGuard-5.1.1-Host.zip)　·　[离线逐波试听](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/trinity-5.1.1/FallenVox-5.1.1-Listen.html)　·　[5.1.1 全部下载](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/tag/trinity-5.1.1)
+
+和朋友直接玩，只需下载上面的联机包。四人退出游戏后完整解压，各运行 **01 安装或更新** 和 **02 联机核对**，确认联机码为 **`TG5-2FDC-6E58-4C15`**。房主创建私人大厅，按「防御」筛选，选择「誓约高原 · 三原体围城」。四人都放在队伍 1，进攻方由地图控制。
+
+![堕落阿斯塔特的动态通讯与逐句试听](maps/TrinityGuard/previews/Listening.png)
+
+守军有两分钟布防。前 19 波清场后各自选择誓约。三台堡主骑士、无畏与处决者、格克机甲、墓石和虚空龙分别考验不同防线。终战左翼为基里曼，右翼为圣吉列斯，中路是莱昂·艾尔庄森。三位均为 10 级，击倒原体可解除所在路线的军令。
+
+堕落阿斯塔特通过左侧动态头像、27 段英文语音和中文字幕预告进攻。语音内置，联机无需单独装声音包。[动态配音选段](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/trinity-5.1.1/FallenVox-5.1.1-Preview.mp4)　·　[完整连播 MP3](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/trinity-5.1.1/FallenVox-5.1.1-Full.mp3)　·　[分轨、台词和动画工程](assets/FallenVox/)
+
+[玩法与安装](maps/TrinityGuard/)　·　[20 波编辑表](maps/TrinityGuard/房主改表/四人防守-20波敌袭.xlsx)　·　[本机配音实测](maps/TrinityGuard/本机配音演练.md)　·　[插件源码](maps/TrinityGuard/source/)　·　[文件校验](CHECKSUMS.md)
+
+本版本已完成本机安装和单人通讯演练。尚未验证四台电脑联机同步或默认编组完整通关。旧版与新版请分别组房。
+
+## 历史版本 · 四人守城 4.0.4
+
+**[4.0.4 联机包](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/assets-2026.12.19/OathGuard-4.0.4-Coop.zip)**　·　[房主改表套件](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/assets-2026.12.19/OathGuard-4.0.4-Host.zip)　·　[可动兵模整包](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/assets-2026.12.19/Primarchs-Models.zip)　·　[独立试兵场](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/assets-2026.12.19/PrimarchAtelier-1.3.0.zip)　·　[4.0.4 下载与校验](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/tag/assets-2026.12.19)
 
 ![三位原体的可动兵模预览](assets/Primarchs/Previews/Three-Primarchs.png)
 
-## 和朋友玩「誓约高原」
 
 **Windows x64**　·　Steam `7153.120364`　·　Oath Guard `4.0.4`　·　联机码 **`OG4-3E92-9BAF-7CC4`**
 
@@ -41,6 +60,6 @@
 - [历史版本](archive/)　早期失落高原与双烽前线 4v4 的原始设计。请留意各版本的游戏依赖。
 - [文件校验](CHECKSUMS.md)　复核下载文件和仓库中可编辑资产的 SHA-256。
 
-本机已测试私人大厅配置、电脑队友对局、选牌与兵牌数值。狮王出场通过缩短前 19 波的演练验证。四台电脑同时联机、正式编组完整通关和跨机器性能增幅尚未验证。
+4.0.4 本机已测试私人大厅配置、电脑队友对局、选牌与兵牌数值。狮王出场通过缩短前 19 波的演练验证。四台电脑同时联机、正式编组完整通关和跨机器性能增幅尚未验证。
 
 这是非官方玩家项目。游戏本体、原版资源包和朋友提供的地图原件不在仓库中。第三方运行组件与依赖许可见相应发行包。
