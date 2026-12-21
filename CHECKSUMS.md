@@ -1,5 +1,16 @@
 # 文件校验
 
+## 2026-12-21 新增资产
+
+以下清单的路径相对各自所在目录，SHA-256 使用小写十六进制。它们核对的是本次提交到仓库的模型、插件安装文件及其配套源码；不是 GitHub Release 附件清单。
+
+- [毛哥机甲模型、预览与生成脚本](assets/Morkanaut/SHA256SUMS.txt)
+- [技霸炮小车模型、预览与生成脚本](assets/MekGunz/SHA256SUMS.txt)
+- [塔拉辛模型、预览与生成脚本](assets/Trazyn/SHA256SUMS.txt)
+- [OrkUnits 2.0.2 运行文件](plugins/OrkUnits/SHA256SUMS.txt)
+- [DoW4 Custom Maps 0.2.0 完整运行目录](plugins/DoW4CustomMaps/SHA256SUMS.txt)
+- [Solemnace 1.0.0 研究构建](plugins/Solemnace/SHA256SUMS.txt)
+
 ## 三原体围城 5.1.1
 
 [下载页](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/tag/trinity-5.1.1)　·　[8 项附件的 SHA-256](releases/trinity-5.1.1/SHA256SUMS.txt)　·　[地图及插件明细](maps/TrinityGuard/核对.txt)
