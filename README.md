@@ -2,6 +2,36 @@
 
 《战争黎明 IV》玩家自制的合作地图、可动兵模和插件。正式四人守城与三原体试兵场各自独立。
 
+## 新增资产 · 2026-12-21
+
+本次补传三组自制内容及对应插件：仅中路地图、毛哥机甲与技霸炮小车、塔拉辛雕塑。它们与下方已有的 5.1.1 / 4.0.4 发布并存；本次新增的是仓库文件，没有新建 GitHub Release。
+
+### 仅中路地图 · DoW4 Custom Maps 0.2.0
+
+| ![工厂突袭三种人数](maps/CustomMaps/previews/Factory-Middle.png) | ![钢铁熔炉仅中路多资源](maps/CustomMaps/previews/MiddleLane-Rich.png) | ![钢铁熔炉 V2](maps/CustomMaps/previews/MiddleLane-V2.png) |
+| --- | --- | --- |
+| 工厂突袭：2v2、3v3、4v4 | 钢铁熔炉：仅中路多资源，2v2、3v3 | 钢铁熔炉 V2：3v3、4v4 |
+
+三种布局共七张新预设：**工厂突袭**封闭三处道路，只能走中央工厂通道；**钢铁熔炉 · 多资源**和 **V2** 封闭四处侧路，只能经中央平台交战。预设保留或调整了资源点，使每家附近都有 3 个军备点、2 个电力点；V2 的 3v3 保留六人底图原有的 11 个军备点和 6 个电力点。连同插件自带的钢铁迷宫 4v4 和誓约高原 20 波，完整目录共注册 9 张地图。
+
+[地图说明、ID 与预览](maps/CustomMaps/README.md)　·　[插件完整安装目录](plugins/DoW4CustomMaps/dist/DoW4CustomMaps/)　·　[插件整理源码](plugins/DoW4CustomMaps/src/)
+
+### 毛哥机甲与技霸炮小车 · 联机兼容版 2.0.2
+
+| ![毛哥机甲 Ironjaw](assets/Morkanaut/previews/Morkanaut-Ironjaw.png) | ![技霸炮小车与炮手](assets/MekGunz/previews/MekGunz.png) |
+| --- | --- |
+| [毛哥机甲 · 可编辑模型](assets/Morkanaut/) | [技霸炮小车 · 可编辑模型](assets/MekGunz/) |
+
+毛哥机甲在绿皮总部生产，也可选中总部按 F8；技霸炮小车在绿皮废料场生产。`Unit Foundry`、`Mek Gunz` 与 `Coop Gate Compat` 已统一为 **2.0.2**，请三个文件夹整套更新，不要与旧的 RedMork / Morkanaut 同时启用。该版适用于本机 Steam `7153.120364`、BepInEx `6.0.0-be.793` 和 DoW4 Custom Maps `0.2.0`；誓约高原另需 Oath Guard `4.0.4`。
+
+[安装、单位与验证记录](plugins/OrkUnits/README.md)　·　[可复制到游戏的插件目录](plugins/OrkUnits/dist/)　·　[2.0.2 插件源码](plugins/OrkUnits/src/)
+
+### 塔拉辛 · 模型阶段稿
+
+![塔拉辛的 Blender 展示渲染](assets/Trazyn/previews/proof.png)
+
+`Solemnace 1.0.0` 是 Necron 兵种研究的插件原型，当前研究构建只做数据探查；塔拉辛目前是独立的 Blender 雕塑和渲染图，**尚未接入为游戏内可生产或可动单位**。模型工程与生成脚本在 [assets/Trazyn/](assets/Trazyn/)，对应插件及阶段说明在 [plugins/Solemnace/](plugins/Solemnace/)。
+
 ## 誓约高原 · 三原体围城 5.1.1
 
 四人合作防御　·　20 波　·　简体中文　·　英文配音　·　Steam Windows x64 `7153.120364`
