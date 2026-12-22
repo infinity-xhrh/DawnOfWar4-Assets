@@ -13,7 +13,7 @@ using KingArt.BattleLib.Factions;
 
 namespace PrimarchAtelier;
 
-[BepInPlugin("local.dow4.primarch.atelier","Primarch Atelier","1.3.0")]
+[BepInPlugin("local.dow4.primarch.atelier","Primarch Atelier","1.4.0")]
 [BepInProcess("DawnOfWar4.exe")]
 public sealed class Atelier : BasePlugin {
     internal const string Trial="Highlands_PrismSite_Custom_PrimarchTrial";
@@ -28,7 +28,7 @@ public sealed class Atelier : BasePlugin {
     private static Session? game;
     internal static Snapshot? Published;
     internal static Task<FigureData[]>? Content;
-    internal static bool Badges=true,Heraldry=true;
+    internal static bool Badges=true;
     private static FigureData[] ReadData(){
         var assembly=typeof(Atelier).Assembly;
         var data=new FigureData[3];
@@ -48,7 +48,6 @@ public sealed class Atelier : BasePlugin {
         }
         if(!Config.Bind("Trial","Enabled",true,"Active on the standalone PrimarchTrial scenario only.").Value)return;
         Badges=Config.Bind("Trial","Nameplates",true,"Display a small individual nameplate above each friendly Primarch.").Value;
-        Heraldry=Config.Bind("Trial","LionHeraldry",true,"Reuse the live Lion shield mesh as a bracer-sized heraldic plate.").Value;
         var h=new Harmony("local.dow4.primarch.atelier");
         try {
             h.Patch(AccessTools.Method(typeof(Battle),"ComputeTick"),postfix:new HarmonyMethod(typeof(Atelier),nameof(Tick)));
@@ -58,13 +57,16 @@ public sealed class Atelier : BasePlugin {
             var service=System.Reflection.Assembly.Load("Assembly-CSharp").GetType("KingArt.Application.ServiceGame",true)!;
             h.Patch(AccessTools.Method(camera,"OnLateUpdate"),postfix:new HarmonyMethod(typeof(Theatre),nameof(Theatre.Late)));
             h.Patch(AccessTools.Method(service,"LeaveBattle",Array.Empty<Type>()),prefix:new HarmonyMethod(typeof(Atelier),nameof(BeforeLeave)));
-            if(Badges){
+            {
                 try{
                     var result=service.Assembly.GetType("KingArt.UI.ViewModels.MatchResultViewModel",true)!;
                     var arrival=AccessTools.Method(result,"OnPayloadReceived")??AccessTools.Method(result,"Prepare");
                     if(arrival==null)throw new MissingMethodException("Match result presenter");
                     h.Patch(arrival,prefix:new HarmonyMethod(typeof(Names),nameof(Names.Results)));
                 }catch(Exception ex){Warn("PT1 result visibility unavailable. "+ex.Message);}
+            }
+            if(Config.Bind("Trial","Portraits",true,"Show portraits and names for the three friendly units in the trial.").Value){
+                try{TrialCards.Bind(h);}catch(Exception e){Warn("PT1 optional portraits unavailable. "+e.Message);}
             }
             Info("PT1 ready. Only "+Trial+" can request these fittings.");
         }catch(Exception ex){

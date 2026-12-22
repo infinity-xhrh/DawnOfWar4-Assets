@@ -4,34 +4,18 @@ from ornament import *
 from armour import hand
 ember=make('XIII | Embers','C03912',.26,.36,.37,.14,0)
 flame=make('XIII | Solar orange','FF770C',.18,.32,.84,.13,0)
-yellow=make('XIII | White hot blade','FFCE46',.16,.337,1.42,.13,0)
-fire=make('XIII | Flame core','FFEE9B',.16,.292,2.28,.21,0)
+yellow=make('XIII | White hot blade','FFA92A',.16,.337,1.42,.13,0)
+fire=make('XIII | Flame core','FFF2BD',.16,.292,2.28,.21,0)
 smoke=make('XIII | Blackened tips','491516',.27,.581)
 saber=make('V | Folded steel','667C8D',.7,.317,coat=.28)
-def plume(curve,widths,smoky=False):
- p=list(map(V,curve))
- for j,(m,ratio) in enumerate([(smoke if smoky else ember,1.),(ember if smoky else flame,.81),(flame if smoky else yellow,.562),(yellow if smoky else fire,.266)]):
-  if lite and j==3:break
-  c=[cat(p,i/(len(p)-1)*(1-.093*j))-X*(widths[i]*.15*j)for i in range(len(p))]
-  rr=[u*ratio for u in widths];rr[-1]=.091
-  # offset identical tongues on both faces to stay visible in a turntable
-  for s in ((1,)if j==0 else (-1,1)):
-   seq=[u+Y*(s*w*.22*j)for u,w in zip(c,widths)]
-   sweep(seq,rr,m,10,4,thin=.61,guide=X)
 def flaming_sword():
  profile([(33,11.81,4.38),(43,14.96,5.36),(73,15.14,5.16),(165,15.32,5.12),(342,14.24,5.09),(363,11.18,4.19),(391,.12,.09)],flame,n=8,k=2.67)
- bladepath([(0,0,34),(0,0,76),(0,0,307),(0,0,346),(0,0,394)],[14.31,16.52,16.31,15.23,.19],6.94,yellow,fire,X,2)
+ bladepath([(0,0,34),(0,0,76),(0,0,307),(0,0,346),(0,0,394)],[13.31,13.92,13.87,11.92,.19],6.41,yellow,fire,X,2)
  for s in (-1,1):
-  sweep([(0,s*6.68,48),(0,s*6.41,128),(0,s*6.77,224),(0,s*6.26,339),(0,s*1.32,383)],[2.57,2.,1.64,1.07,.09],fire,8,2)
-  sweep([(s*13,0,51),(s*16.37,0,138),(s*16.61,0,267),(s*15,0,352),(0,0,393)],[1.8,1.64,1.47,1.19,.08],yellow,8,2)
- for j,(z,h,w,k) in enumerate([(46,92,19,1.1),(84,89,26,1.18),(118,132,24,1.51),(149,87,20,1.47),(185,119,29,1.16),(213,80,21,1.36),(244,86,18,1.42),(269,72,16,1.21),(311,64,10,1.12)]):
-  y=-3 if j%2 else 3
-  plume([(6,y,z),(13+k*5,y+2,z+h*.264),(k*23,y+6,z+h*.48),(k*32,y+1,z+h*.689),(k*28,y-4,z+h*.83),(k*37,y+2,z+h)],[6,w*.76,w*.59,w*.355,w*.216,.05])
-  if j in (1,2,4,6):
-   plume([(23*k,y,z+h*.48),(32*k,y,z+h*.53),(44*k,y+1,z+h*.74),(49*k,y+1,z+h*.808)],[8.2,6.8,2.86,.051])
- for i in range(4):
-  a=63+i*71
-  plume([(-9,0,a),(-14,0,a+15),(-18,0,a+33),(-12,0,a+52)],[5.35,6.46,3.1,.032])
+  sweep([(0,s*6.68,48),(0,s*6.41,128),(0,s*6.77,224),(0,s*6.26,339),(0,s*1.32,383)],[3.27,3.13,2.61,1.43,.09],fire,8,2)
+  sweep([(s*12.9,0,51),(s*13.84,0,138),(s*13.9,0,267),(s*11.64,0,352),(0,0,393)],[1.8,1.64,1.47,1.19,.08],yellow,8,2)
+ from regalia import flame_tongues
+ flame_tongues()
  # little fastening channels disappear under the fire
  for s in (-1,1):
   for f in (-1,1):
@@ -43,6 +27,8 @@ def flaming_sword():
   jewel((s*26,-5,32),3.2,ruby)
  for f in (-1,1):relief_wings((0,7*f,32),.91,(0,0,180 if f>0 else 0),'bird')
 def angel_sword():
+ from regalia import lion_flight
+ lion_flight()
  # Local +Z goes from grip to blade point, downward across the body.
  bladepath([(0,0,32),(0,0,55),(1.6,0,165),(1.81,0,199),(0,0,231)],[10.77,10.22,8.7,8.44,.066],4.21,steel,silver,X,2)
  for f in (-1,1):
@@ -55,6 +41,8 @@ def angel_sword():
  jewel((0,-4.2,23),7.33,ruby)
  drip((0,4.1,25),6.3,ruby)
 def dao():
+ from regalia import dao_runes
+ dao_runes()
  points=[(0,0,30),(2,0,65),(13,0,115),(35,0,167),(63,0,212),(93,0,245),(127,0,267)]
  path=list(map(V,points));widths=[12.2,13.04,13.58,13.84,12.6,9.2,.095]
  bladepath(path,widths,4.688,saber,silver,X,6)
@@ -123,6 +111,8 @@ def dominion(p):
    pole((x,-62,z),(x,-62.8,z),6.94,ink,n=18)
    loop((x,-63,z),6.6,6.6,.71,steel,(90,0,0),n=21)
   cube((31,24,-19),(16,24,32),blue,2.77)
+  from regalia import oblique_crest
+  oblique_crest()
   # Slightly twisting feed ribbon made from separate links.
   path=list(map(V,[(25,0,-29),(31,-14,-53),(58,-4,-94),(48,17,-118),(17,37,-122),(-6,49,-94),(-13,54,-58),(-9,47,-23)]))
   sweep(path,8.21,carbon,11,3)
@@ -154,4 +144,19 @@ def scabbard(p):
   for j in range(4):
    a=cat(path,.21+j*.166)
    sweep([a-Y*10-Z*5-X*5,a-Y*12-Z*1,a-Y*11+Z*6+X*11],1.76,bright,7,3)
+  with frame(path[-1],align(path[-1]-path[-2],Z)):
+   profile([(-7,14.1,11),(-3,15.1,11.85),(6.7,14,9.75),(12,8.12,6.84),(15.7,.71,.58)],bronze,n=14)
+   band((0,0,2.2),15.1,3.61,bright,11.8,n=18)
+   for face in (-1,1):orb((0,10.61*face,3),(4.3,2.21,5.28),ruby,9)
   tassel((44,-8,-22),1.03,(0,-19,0),red)
+
+def plume(curve,widths,smoky=False):
+ p=list(map(V,curve))
+ for j,(m,ratio) in enumerate([(smoke if smoky else ember,1.),(ember if smoky else flame,.81),(flame if smoky else yellow,.562),(yellow if smoky else fire,.266)]):
+  if lite and j==3:break
+  c=[cat(p,i/(len(p)-1)*(1-.093*j))-X*(widths[i]*.15*j)for i in range(len(p))]
+  rr=[u*ratio for u in widths];rr[-1]=.091
+  # offset identical tongues on both faces to stay visible in a turntable
+  for s in ((1,)if j==0 else (-1,1)):
+   seq=[u+Y*(s*w*.22*j)for u,w in zip(c,widths)]
+   sweep(seq,rr,m,10,4,thin=.61,guide=X)

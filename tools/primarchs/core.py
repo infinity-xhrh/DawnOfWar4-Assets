@@ -19,6 +19,13 @@ scene.unit_settings.system='METRIC'
 scene.unit_settings.scale_length=.01
 scene.unit_settings.length_unit='MILLIMETERS'
 scene.render.engine='CYCLES';scene.cycles.device='CPU'
+if os.environ.get('ATELIER_OPTIX','1')=='1':
+ try:
+  pref=bpy.context.preferences.addons['cycles'].preferences
+  pref.compute_device_type='OPTIX';pref.refresh_devices()
+  for device in pref.devices:device.use=device.type=='OPTIX'
+  if any(d.use for d in pref.devices):scene.cycles.device='GPU'
+ except Exception as ex:print('CPU mode',ex)
 scene.cycles.samples=quality;scene.cycles.use_denoising=True
 scene.cycles.max_bounces=5;scene.cycles.diffuse_bounces=2;scene.cycles.glossy_bounces=3
 scene.cycles.use_adaptive_sampling=True;scene.cycles.adaptive_threshold=.03
@@ -29,7 +36,7 @@ scene.render.image_settings.color_mode='RGB'
 scene.render.image_settings.compression=20
 scene.render.film_transparent=False
 scene.view_settings.view_transform='AgX';scene.view_settings.look='AgX - Medium High Contrast'
-scene.view_settings.exposure=.15
+scene.view_settings.exposure=.02
 scene.world=bpy.data.worlds.new('Studio dusk');scene.world.use_nodes=True
 scene.world.node_tree.nodes['Background'].inputs[0].default_value=(.18,.20,.25,1)
 scene.world.node_tree.nodes['Background'].inputs[1].default_value=.45
@@ -92,30 +99,37 @@ def patina(m):
   n=node('ShaderNodeTexNoise',-1480,y)
   inp(n.inputs['Vector'],t);n.inputs['Scale'].default_value=s/m['domain'];n.inputs['Detail'].default_value=4.8;n.inputs['Roughness'].default_value=.7
   return n.outputs[0]
- wide=noise(8.6,700);fine=noise(132,-190)
+ wide=noise(10.3,700);fine=noise(164,-190)
  c=tuple(m.diffuse_color)
  def tone(x):return tuple(min(1,a*x)for a in c[:3])+(1,)
- worn=tint(tone(.18),tone(1.57),wide,-1200,620)
+ # Keep the deepest shadow colour in the gaps. Smooth, brighter edges read on a game camera.
+ mild=m.name.startswith(('Portrait','Tress','IX | Wh','IX | Ic','IX | Li'))
+ civil=m.metallic<.24 and 'blue' not in m.name
+ worn=tint(tone(.69 if mild else .38 if civil else .22),tone(1.295 if mild else 1.52),wide,-1200,620)
  edge=node('ShaderNodeNewGeometry',-1450,1190).outputs['Pointiness']
  power=mathn('SUBTRACT',edge,.5,-1180,1120)
- edgepatch=mathn('MULTIPLY',power,1.71,-1000,1140)
+ edgepatch=mathn('MULTIPLY',power,.94,-1000,1140)
  wear=mathn('ADD',fine,edgepatch,-845,1000)
  ramp=node('ShaderNodeValToRGB',-660,980)
- ramp.color_ramp.elements[0].position=.696;ramp.color_ramp.elements[1].position=.836
+ ramp.color_ramp.elements[0].position=.704;ramp.color_ramp.elements[1].position=.839
  inp(ramp.inputs[0],wear)
- amount=mathn('MULTIPLY',ramp.outputs[0],min(.65,m['grain']*2.8),-410,850)
+ amount=mathn('MULTIPLY',ramp.outputs[0],min(.41,m['grain']*1.73),-410,850)
  worn=tint(worn,rgb('E3D8BA'if m.metallic>.23 else'CEC6B3'),amount,-358,617)
- age=mathn('MULTIPLY',power,-2.6,-820,505)
+ edge_boost=mathn('MULTIPLY',power,.28 if mild else 1.9,-815,1282)
+ edge_boost=mathn('MAXIMUM',edge_boost,0,-550,1268)
+ edge_boost=mathn('MINIMUM',edge_boost,.28,-344,1299)
+ worn=tint(worn,tone(1.85),edge_boost,-121,1143)
+ age=mathn('MULTIPLY',power,-.51 if mild else -1.51,-820,505)
  inp(bs.inputs['Base Color'],tint(worn,tone(.12),age,-128,536))
  rough=mathn('MULTIPLY',fine,.21,-900,212);inp(bs.inputs['Roughness'],mathn('ADD',rough,max(.075,m.roughness-.105),-655,183))
- bump=node('ShaderNodeBump',-350,-198);bump.inputs['Strength'].default_value=m['grain'];bump.inputs['Distance'].default_value=.0039*m['domain']
+ bump=node('ShaderNodeBump',-350,-198);bump.inputs['Strength'].default_value=m['grain'];bump.inputs['Distance'].default_value=(.0019 if mild else .0033)*m['domain']
  inp(bump.inputs['Height'],fine);inp(bs.inputs['Normal'],bump.outputs[0])
-gold=make('01 | Emperor gold','DA9946',.81,.31,coat=.12)
-bright=make('02 | Polished gilt highlights','FFE1A0',.83,.242,coat=.21,grain=.074)
+gold=make('01 | Emperor gold','D6A251',.79,.342,coat=.12)
+bright=make('02 | Polished gilt highlights','FFE1AA',.79,.312,coat=.21,grain=.074)
 darkgold=make('03 | Burnt umber recess','724020',.74,.41)
 bras=make('04 | Aged brass','A26939',.72,.34)
-bronze=make('05 | Old copper relief','B56D47',.78,.348)
-ivory=make('06 | Warm bone enamel','F3E6C8',.14,.32,coat=.19)
+bronze=make('05 | Old copper relief','A96740',.755,.377)
+ivory=make('06 | Warm bone enamel','E7DFD0',.17,.427,coat=.19)
 gun=make('07 | Oil blued steel','38414F',.79,.338)
 carbon=make('08 | Articulation rubber','181721',.12,.545)
 steel=make('09 | Brushed steel','9BABB8',.82,.31)
@@ -129,16 +143,16 @@ velight=make('16 | Raised red folds','BA2835',.09,.52)
 wine=make('17 | Wine shadows','430F21',.12,.52)
 page=make('18 | Vellum','DBC69B',.025,.566)
 ochre=make('19 | Vellum shade','A68059',.14,.52)
-ruby=make('20 | Garnet','C80939',.34,.132,.08,.65,.0)
+ruby=make('20 | Garnet','BA0630',.31,.196,.11,.53,.0)
 pearl=make('21 | Reflection','FFEEDD',.28,.19,.26,.4,0)
 teal=make('22 | Chrysoprase','299993',.45,.203,.075,.44,.0)
 deepteal=make('23 | Dark jade','0A494C',.41,.26)
-blue=make('XIII | Macragge blue','1C4788',.41,.37,coat=.17)
-navy=make('XIII | Cobalt wash','0E2345',.39,.4,coat=.11)
+blue=make('XIII | Macragge blue','275890',.37,.391,coat=.17)
+navy=make('XIII | Cobalt wash','081D3C',.39,.4,coat=.11)
 azure=make('XIII | Azure edges','437FCE',.49,.31,coat=.25)
-sun=make('IX | Solar plate','CE8932',.746,.321,coat=.19)
-honey=make('IX | Rich gold glaze','956027',.695,.374)
-milk=make('V | Ivory white plate','E5E1D4',.32,.333,coat=.23)
+sun=make('IX | Solar plate','C79044',.718,.42,coat=.19)
+honey=make('IX | Rich gold glaze','75441E',.653,.419)
+milk=make('V | Ivory white plate','E3E5DC',.31,.389,coat=.23)
 slate=make('V | Iron grey lining','79797C',.37,.4)
 terra=make('Diorama | Old soil','53453C',.045,.899,grain=.54,domain=2)
 rock=make('Diorama | Slate','575865',.052,.793,grain=.56,domain=2.72)
@@ -149,10 +163,11 @@ obsidian=make('Diorama | Blackened plinth','1C191D',.27,.458,grain=.082)
 class Group:
  def __init__(self,name,center,axes,parent,rate):
   self.name=name;self.p=center;self.R=axes;self.parent=parent;self.rate=rate
-  self.v=[];self.f=[];self.mat=[];self.smooth=[];self.mats=[];self.map={}
+  self.v=[];self.vane=[];self.origin=-1.;self.f=[];self.mat=[];self.smooth=[];self.mats=[];self.map={}
  def add(self,pts,faces,m,smooth=True):
   if not len(pts)or not len(faces):return
   n=len(self.v)
+  self.vane.extend([self.origin]*len(pts))
   loc=self.R.transposed()@(g.position-self.p)
   r=self.R.transposed()@g.axis*g.scale
   self.v.extend([tuple(.01*(loc+r@V(p))) for p in pts])
@@ -171,6 +186,9 @@ class Group:
   for v in self.mats:mesh.materials.append(v)
   mesh.polygons.foreach_set('material_index',np.asarray(self.mat,dtype=np.int32))
   mesh.polygons.foreach_set('use_smooth',np.asarray(self.smooth,dtype=bool))
+  if ' wing ' in self.name and max(self.vane)>-.5:
+   wing=mesh.attributes.new(name='FeatherRoot',type='FLOAT',domain='POINT')
+   wing.data.foreach_set('value',np.asarray(self.vane,dtype=np.float32))
   mesh.update()
   if mesh.validate(verbose=False):note('repaired '+self.name)
   ob=bpy.data.objects.new(self.name,mesh);g.collection.objects.link(ob);ob.parent=self.parent

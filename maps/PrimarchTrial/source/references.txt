@@ -38,3 +38,8 @@ interop/UnityEngine.ImageConversionModule.dll
 interop/KingArt.GameConfig.Public.dll
 interop/Dow4.Gameplay.Buffs.Systems.dll
 interop/UnityEngine.InputModule.dll
+interop/KingArt.Ui.Public.dll
+interop/Dow4.Selection.Standalone.dll
+interop/Dow4.Data.Systems.Standalone.dll
+interop/Dow4.UI.KingArtUi.DataBindingItems.Standalone.dll
+interop/Dow4.UI.Interface.dll

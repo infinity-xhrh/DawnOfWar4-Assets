@@ -2,6 +2,16 @@
 
 《战争黎明 IV》玩家自制的合作地图、可动兵模和插件。正式四人守城与三原体试兵场各自独立。
 
+## 三位忠嗣 · 单人试兵场 1.4.0
+
+![基里曼、圣吉列斯和察合台可汗的兵牌画像](assets/Primarchs/Previews/三位原体-并排头像.png)
+
+基里曼用动力拳迎击，圣吉列斯收回左手以长剑格挡，可汗扶鞘低位接刀。插件只对独立四波地图的指定友军生效，敌方狮王仍持盾。四人二十波地图及其平衡保持原样。
+
+[试兵场源码与编译](maps/PrimarchTrial/) · [六个 Blender 工程和三个 GLB](assets/Primarchs/) · [生成三维检阅页](tools/primarchs/) · [九套攻击与技能方案](assets/Primarchs/三位原体-战斗方案.md)
+
+本分支提供自制资产和源码。预览使用 Python 生成单个离线网页，无需启动游戏。旧版发行包见下方历史记录。
+
 ## 新增资产 · 2026-12-21
 
 本次补传三组自制内容及对应插件：仅中路地图、毛哥机甲与技霸炮小车、塔拉辛雕塑。它们与下方已有的 5.1.1 / 4.0.4 发布并存；本次新增的是仓库文件，没有新建 GitHub Release。
@@ -52,7 +62,7 @@
 
 ## 历史版本 · 四人守城 4.0.4
 
-**[4.0.4 联机包](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/assets-2026.12.19/OathGuard-4.0.4-Coop.zip)**　·　[房主改表套件](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/assets-2026.12.19/OathGuard-4.0.4-Host.zip)　·　[可动兵模整包](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/assets-2026.12.19/Primarchs-Models.zip)　·　[独立试兵场](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/assets-2026.12.19/PrimarchAtelier-1.3.0.zip)　·　[4.0.4 下载与校验](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/tag/assets-2026.12.19)
+**[4.0.4 联机包](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/assets-2026.12.19/OathGuard-4.0.4-Coop.zip)**　·　[房主改表套件](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/assets-2026.12.19/OathGuard-4.0.4-Host.zip)　·　[旧版可动兵模整包](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/assets-2026.12.19/Primarchs-Models.zip)　·　[旧版试兵场 1.3.0](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/assets-2026.12.19/PrimarchAtelier-1.3.0.zip)　·　[4.0.4 下载与校验](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/tag/assets-2026.12.19)
 
 ![三位原体的可动兵模预览](assets/Primarchs/Previews/Three-Primarchs.png)
 
@@ -78,11 +88,11 @@
 | ![基里曼](assets/Primarchs/Previews/G-HQ-hero.png) | ![圣吉列斯](assets/Primarchs/Previews/S-HQ-hero.png) | ![察合台可汗](assets/Primarchs/Previews/K-HQ-hero.png) |
 | 19 个关节 | 27 个关节，含双翼 | 20 个关节 |
 
-每人都有 Blender 精细分件工程、战斗工程和通用 GLB。三人各含待机、行进、挥砍和连贯演示动作。[可动兵模整包](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/assets-2026.12.19/Primarchs-Models.zip) 另附视频和可离线旋转、逐帧检查的三维检阅页。
+每人都有 Blender 精细分件工程、战斗网格和通用 GLB。每份模型包含待机、行进、普攻草案、连贯演示、三套独立战斗方案和无盾迎击。离线展示共八段，实机采用实时姿态调整。
 
-[打开与编辑](assets/Primarchs/打开与编辑.md)　·　[独立试兵场](maps/PrimarchTrial/)　·　[建模脚本](tools/primarchs/)　·　[原体实战截图](maps/PrimarchTrial/previews/)
+[打开与编辑](assets/Primarchs/打开与编辑.md)　·　[独立试兵场](maps/PrimarchTrial/)　·　[建模脚本](tools/primarchs/)　·　[1.3 版实战截图](maps/PrimarchTrial/previews/)
 
-试兵场仅供单人检阅，沿用本地游戏内狮王的动作和战斗数值。三位原体均未加入正式守城奖励池。
+试兵场沿用本地狮王的基础控制器、战斗数值和技能。双臂调整、羽翼和披风给三位角色各自独立的动作表现。新方案仅作离线预览。
 
 ## 其他资料
 

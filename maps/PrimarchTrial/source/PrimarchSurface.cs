@@ -63,7 +63,15 @@ internal sealed class Wardrobe : IDisposable {
             return null;
         }
         string? chosen=null;
-        foreach(string id in new[]{"HDRP/Lit","HDRP/LitTessellation","HDRP/Unlit","Universal Render Pipeline/Lit","Universal Render Pipeline/Unlit"}){
+        // The game distinguishes opaque unit renderers from terrain decals via
+        // a separate draw queue. Use a private instance with our own swatches.
+        if(stock!=null&&stock.shader!=null&&stock.shader.isSupported&&
+           stock.shader.name=="DoW/Models"&&stock.HasProperty("_BaseColorMap")){
+            m=new Material(stock);chosen="_BaseColorMap";
+            foreach(string slot in new[]{"_NormalMap","_DetailMap","_ColorMask","_DecalMap"})
+                if(m.HasProperty(slot))m.SetTexture(slot,null!);
+        }
+        if(m==null)foreach(string id in new[]{"HDRP/Lit","HDRP/LitTessellation","HDRP/Unlit","Universal Render Pipeline/Lit","Universal Render Pipeline/Unlit"}){
             Shader s=Shader.Find(id);
             if(s==null||!s.isSupported)continue;
             m=new Material(s);chosen=Accept(m);
@@ -79,16 +87,27 @@ internal sealed class Wardrobe : IDisposable {
         if(m==null||chosen==null)throw new InvalidOperationException("No supported opaque HDRP surface. Stock model retained.");
         try{
             m.name="PT1 "+Data.Code+" enamel";
+            if(m.shader.name=="DoW/Models"){
+                foreach(var k in new[]{"_BaseColorMap","_MaskMap"})if(m.HasProperty(k)){
+                    m.SetTexture(k,Make(k=="_BaseColorMap"?0:1));
+                    m.SetTextureScale(k,new Vector2(1,1));m.SetTextureOffset(k,new Vector2(0,0));
+                }
+                if(m.HasProperty("_BaseColor"))m.SetColor("_BaseColor",Color.white);
+                m.renderQueue=2225;
+                return m;
+            }
             void F(string key,float value){if(m.HasProperty(key))m.SetFloat(key,value);}
             void Tint(string key,Color value){if(m.HasProperty(key))m.SetColor(key,value);}
             m.SetTexture(chosen,Make(0));m.SetTextureScale(chosen,new Vector2(1,1));m.SetTextureOffset(chosen,new Vector2(0,0));
             Tint("_BaseColor",Color.white);Tint("_Color",Color.white);Tint("_UnlitColor",Color.white);
             F("_AlphaCutoffEnable",0);F("_AlphaClip",0);F("_SurfaceType",0);F("_ZWrite",1);F("_Surface",0);
-            F("_Metallic",.51f);F("_Smoothness",.592f);F("_Glossiness",.586f);
+            // Reserve the same stencil bits as stock opaque units. Keep the native depth test.
+            // Only the new material is ever modified.
+            F("_Metallic",.415f);F("_Smoothness",.426f);F("_Glossiness",.426f);
             if(m.HasProperty("_MaskMap")){
                 m.SetTexture("_MaskMap",Make(1));m.EnableKeyword("_MASKMAP");
                 foreach(var field in new[]{"_MetallicRemap","_AORemap","_SmoothnessRemap"}){
-                    F(field+"Min",0);F(field+"Max",1);
+                    F(field+"Min",0);F(field+"Max",field=="_SmoothnessRemap"?.89f:1f);
                 }
             }
             // Use the scene's illumination and let the pigment carry the brightest
@@ -96,9 +115,9 @@ internal sealed class Wardrobe : IDisposable {
             m.DisableKeyword("_EMISSIVE_COLOR_MAP");
             Tint("_EmissiveColor",new Color(0f,0f,0f,1f));F("_UseEmissiveIntensity",0);
             F("_EmissiveIntensity",0);F("_EmissiveExposureWeight",1);
-            F("_StencilRefGBuffer",2);F("_StencilWriteMaskGBuffer",3);
-            F("_StencilRef",2);F("_StencilWriteMask",3);
-            m.renderQueue=2000;
+            F("_StencilRefGBuffer",10);F("_StencilWriteMaskGBuffer",15);
+            F("_StencilRef",0);F("_StencilWriteMask",6);
+            m.renderQueue=2225;
             return m;
         }catch{Coords.Destroy(m);throw;}
     }

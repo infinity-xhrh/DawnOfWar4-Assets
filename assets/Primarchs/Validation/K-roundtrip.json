@@ -1,11 +1,11 @@
 {
   "Field": {
     "file": "03-Jaghatai-Khan-Field.blend",
-    "sha256": "4dd44421329029268dbd26a56f4579eb12b3e77810d3c1b4cc9a8553072286a7",
+    "sha256": "d127b780552d7756e83d89361731d3629d7aa348c8363d0d824ea15951b19ad0",
     "mesh_objects": 1,
-    "triangles": 58283,
-    "vertices": 45279,
-    "dual": 7255,
+    "triangles": 60657,
+    "vertices": 47977,
+    "dual": 9026,
     "max_weight_error": 2.9802322387695312e-08,
     "bones": 20,
     "used": 20,
@@ -14,35 +14,59 @@
         "samples": 73,
         "first": 1,
         "last": 73,
-        "hand_movement": 0.154997628993823
+        "hand_movement": 0.15200654241576964
       },
       "March": {
         "samples": 33,
         "first": 1,
         "last": 33,
-        "hand_movement": 0.4407308824077642
+        "hand_movement": 0.447444603672921
       },
       "Strike": {
         "samples": 57,
         "first": 1,
         "last": 57,
-        "hand_movement": 1.4914516308360026
+        "hand_movement": 1.679950575450228
       },
       "Exhibition": {
         "samples": 145,
         "first": 1,
         "last": 145,
-        "hand_movement": 1.496680117166614
+        "hand_movement": 1.6356594953798147
+      },
+      "PatternA": {
+        "samples": 85,
+        "first": 1,
+        "last": 85,
+        "hand_movement": 1.6943496543021603
+      },
+      "PatternB": {
+        "samples": 85,
+        "first": 1,
+        "last": 85,
+        "hand_movement": 1.4341738213268675
+      },
+      "PatternC": {
+        "samples": 85,
+        "first": 1,
+        "last": 85,
+        "hand_movement": 1.815627884619522
+      },
+      "Intercept": {
+        "samples": 73,
+        "first": 1,
+        "last": 73,
+        "hand_movement": 1.2922991361722749
       }
     }
   },
   "glb": {
     "file": "03-Jaghatai-Khan.glb",
-    "sha256": "927481607378d790f07049f6a01c93150b3a33bb9a81a9b1156abe0f465c3bd3",
+    "sha256": "046508654a4d845f9d0272c6b7a3f54268e869dfb343ead1fb8158c72f0af7f9",
     "mesh_objects": 1,
-    "triangles": 58283,
-    "vertices": 47889,
-    "dual": 7339,
+    "triangles": 60657,
+    "vertices": 51121,
+    "dual": 9310,
     "max_weight_error": 2.9802322387695312e-08,
     "bones": 20,
     "used": 20,
@@ -51,43 +75,75 @@
         "samples": 73,
         "first": 1,
         "last": 73,
-        "hand_movement": 0.15499712043425604,
-        "joint_error": 0.00012433528900146484,
-        "bounds_error": 1.9073486328125e-06
+        "hand_movement": 0.15200654241576964,
+        "joint_error": 9.298324584960938e-05,
+        "bounds_error": 1.430511474609375e-06
       },
       "March": {
         "samples": 33,
         "first": 1,
         "last": 33,
-        "hand_movement": 0.44073103601170277,
-        "joint_error": 6.99162483215332e-05,
-        "bounds_error": 9.5367431640625e-07
+        "hand_movement": 0.4474444834223474,
+        "joint_error": 0.00011837482452392578,
+        "bounds_error": 1.1920928955078125e-06
       },
       "Strike": {
         "samples": 57,
         "first": 1,
         "last": 57,
-        "hand_movement": 1.4914517355340509,
-        "joint_error": 0.00012183189392089844,
-        "bounds_error": 2.384185791015625e-06
+        "hand_movement": 1.6799505513529764,
+        "joint_error": 9.560585021972656e-05,
+        "bounds_error": 1.1920928955078125e-06
       },
       "Exhibition": {
         "samples": 145,
         "first": 1,
         "last": 145,
-        "hand_movement": 1.4966804757932333,
-        "joint_error": 1.3113021850585938e-06,
+        "hand_movement": 1.635659813928315,
+        "joint_error": 1.1920928955078125e-06,
         "bounds_error": 1.430511474609375e-06
+      },
+      "PatternA": {
+        "samples": 85,
+        "first": 1,
+        "last": 85,
+        "hand_movement": 1.6943502002443647,
+        "joint_error": 1.8209218978881836e-05,
+        "bounds_error": 1.430511474609375e-06
+      },
+      "PatternB": {
+        "samples": 85,
+        "first": 1,
+        "last": 85,
+        "hand_movement": 1.4341743237686262,
+        "joint_error": 1.8209218978881836e-05,
+        "bounds_error": 1.1920928955078125e-06
+      },
+      "PatternC": {
+        "samples": 85,
+        "first": 1,
+        "last": 85,
+        "hand_movement": 1.8156284032059593,
+        "joint_error": 1.8209218978881836e-05,
+        "bounds_error": 1.1920928955078125e-06
+      },
+      "Intercept": {
+        "samples": 73,
+        "first": 1,
+        "last": 73,
+        "hand_movement": 1.2922997086036199,
+        "joint_error": 4.458427429199219e-05,
+        "bounds_error": 9.5367431640625e-07
       }
     }
   },
   "Workshop": {
     "file": "03-Jaghatai-Khan-Workshop.blend",
-    "sha256": "53251afa286407710d3ea6987ecd94d1f6ba66f1286001f7ebb6502f37840295",
+    "sha256": "1d5a3c42b368b75b686df1a6a3591e3ce47ebd10a0ab2a144d12147894402eec",
     "mesh_objects": 25,
-    "triangles": 443482,
-    "vertices": 227871,
-    "dual": 36047,
+    "triangles": 477630,
+    "vertices": 245205,
+    "dual": 45061,
     "max_weight_error": 2.9802322387695312e-08,
     "bones": 20,
     "used": 20,
@@ -96,33 +152,65 @@
         "samples": 73,
         "first": 1,
         "last": 73,
-        "hand_movement": 0.154997628993823,
+        "hand_movement": 0.15200654241576964,
         "joint_error": 0.0,
-        "bounds_error": 0.010273933410644531
+        "bounds_error": 0.0030782222747802734
       },
       "March": {
         "samples": 33,
         "first": 1,
         "last": 33,
-        "hand_movement": 0.4407308824077642,
+        "hand_movement": 0.447444603672921,
         "joint_error": 0.0,
-        "bounds_error": 0.0024356842041015625
+        "bounds_error": 0.006000995635986328
       },
       "Strike": {
         "samples": 57,
         "first": 1,
         "last": 57,
-        "hand_movement": 1.4914516308360026,
+        "hand_movement": 1.679950575450228,
         "joint_error": 0.0,
-        "bounds_error": 0.010549426078796387
+        "bounds_error": 0.0026471614837646484
       },
       "Exhibition": {
         "samples": 145,
         "first": 1,
         "last": 145,
-        "hand_movement": 1.496680117166614,
+        "hand_movement": 1.6356594953798147,
         "joint_error": 0.0,
-        "bounds_error": 0.006087779998779297
+        "bounds_error": 0.007406473159790039
+      },
+      "PatternA": {
+        "samples": 85,
+        "first": 1,
+        "last": 85,
+        "hand_movement": 1.6943496543021603,
+        "joint_error": 0.0,
+        "bounds_error": 0.003345966339111328
+      },
+      "PatternB": {
+        "samples": 85,
+        "first": 1,
+        "last": 85,
+        "hand_movement": 1.4341738213268675,
+        "joint_error": 0.0,
+        "bounds_error": 0.0026471614837646484
+      },
+      "PatternC": {
+        "samples": 85,
+        "first": 1,
+        "last": 85,
+        "hand_movement": 1.815627884619522,
+        "joint_error": 0.0,
+        "bounds_error": 0.0026471614837646484
+      },
+      "Intercept": {
+        "samples": 73,
+        "first": 1,
+        "last": 73,
+        "hand_movement": 1.2922991361722749,
+        "joint_error": 0.0,
+        "bounds_error": 0.009144783020019531
       }
     }
   }

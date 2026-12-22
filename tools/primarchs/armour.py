@@ -196,6 +196,9 @@ def hand(pos,orient,sc,m,reverse=False,openhand=False):
   if openhand:
    orb((0,0,0),(17,9.3,18),gun,n=20)
    orb((0,-4,0),(16.95,7.1,16.3),m,n=20)
+   for j in range(4):
+    x=(j-1.5)*6.28
+    sweep([(x,-11+abs(x)*.19,-1),(x*1.08,-10.37+abs(x)*.19,-8),(x*1.23,-8.21+abs(x)*.19,-13)],1.17,bright,7,1)
    for i in range(4):
     k=i-1.5;L=[22,27,29,26][i]
     a=V((k*6.77,-2,-9+.42*k*k));b=V((k*11,0,-12-.56*L));c=V((k*13,6,-10-L))
@@ -203,6 +206,8 @@ def hand(pos,orient,sc,m,reverse=False,openhand=False):
      pole(u,v,3.2,gun,2.78,n=10);pole(mix(u,v,.14),mix(u,v,.89),3.74,m,3.17,10,.68)
      orb(v,3.1,m,10)
     orb(a,(3.41,4.79,4.21),gold,10)
+   from regalia import angel_gauntlet
+   angel_gauntlet()
    sweep([(-12,0,5.9),(-20,-1,.4),(-26,2.5,-7.3),(-26,8,-11.4)],[5.48,4.7,4.1,2.32],m,10,2)
    return
   s=-1 if reverse else 1

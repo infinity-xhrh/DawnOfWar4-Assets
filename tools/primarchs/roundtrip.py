@@ -1,11 +1,11 @@
-"""Start with saved files. Check imported armatures and all four clips in Blender.
+"""Start with saved files. Check imported armatures and all eight clips in Blender.
 Never saves the imported objects back to the source files."""
 from pathlib import Path
 import sys,bpy,numpy as np,json,hashlib
 here=Path(__file__).resolve().parent
 root=here.parents[1];cache=root/'.build/primarchs';dest=root/'outputs/Primarchs'
 req=json.loads(sys.argv[-1]);report={}
-actframes={'Idle':73,'March':33,'Strike':57,'Exhibition':145}
+actframes={'Idle':73,'March':33,'Strike':57,'Exhibition':145,'PatternA':85,'PatternB':85,'PatternC':85,'Intercept':73}
 def note(a):print('ATELIER '+str(a),flush=True)
 def points(meshes):
  out=[]

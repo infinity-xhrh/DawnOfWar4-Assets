@@ -1,10 +1,10 @@
 """Swept feather vanes grouped for a two-joint flapping rig on each side."""
 from core import *
-white0=make('IX | White coverts','F7F3ED',.105,.426,grain=.079)
-white1=make('IX | Icy primary','D9E2EB',.17,.423,grain=.081)
-white2=make('IX | Lilac half-tone','AEB4C9',.16,.495,grain=.079)
-white3=make('IX | Muted feather shade','868299',.14,.567,grain=.12)
-spine=make('IX | Feather spines','FFF9E9',.185,.383,grain=.051)
+white0=make('IX | White coverts','EDE8E0',.021,.683,grain=.079)
+white1=make('IX | Icy primary','BFC8DC',.015,.725,grain=.081)
+white2=make('IX | Lilac half-tone','939EB8',.029,.731,grain=.079)
+white3=make('IX | Muted feather shade','706D86',.037,.766,grain=.12)
+spine=make('IX | Feather spines','E3E0D9',.061,.564,grain=.051)
 barb=make('IX | Cold barbs','B2B7C7',.15,.479,grain=.051)
 # Values follow the two visible wing arcs independently. Secondary rows are
 # built both ventrally and dorsally, with arched and tapered overlapping vanes.
@@ -20,16 +20,19 @@ def feather(a,b,w,bend,col,layer,sg,j):
  W=w*rand(.94,1.03)
  def pos(u,k=0,d=0):
   n=Y.cross(mix(control-a,b-control,u)).normalized()
-  width=W*(.39+.61*max(0,sin(pi*(.052+.786*u)))**.66)*(.998-.96*u**(8.88 if layer==0 else 12.2))
+  width=W*(.39+.61*max(0,sin(pi*(.058+.889*u)))**.66)*(.998-.96*u**(5.2 if layer==0 else 5.8))
   if layer==0 and j<5:width*=1-.213*u
   elif layer==0:width*=1+.12*u
-  if layer>=2:width*=1+.18*u
-  down=.22*W*k*k
+  if layer>=2:
+   width*=1+.154*u+.29*max(0.,sin(pi*max(0.,(u-.52)/.48)))
+  elif layer==1:
+   width*=1+.186*sin(pi*max(0.,(u-.48)/.52))
+  down=.174*W*k*k+.035*W*k*sin(u*7+j*.713)
   return point(u)+n*(k*width)+Y*(down+d*min(1.3+W*.085,width*.7))
  pts=[];ribs=[];N=detail((19 if layer==0 else (12 if layer==1 else 9)),5)
  notch=(j*7+4)%(N//2)+N//2-2
  cross=[(-1.,0),(-.76,-.6),(-.31,-.81),(0,-1.),(.4,-.81),(.79,-.51),(1.,0),(.64,.6),(0,.812),(-.64,.6)]
- if lite:cross=[(-1.,0),(0,-1.),(1.,0),(0,.814)]
+ if lite and layer>=2:cross=[(-1.,0),(0,-1.),(1.,0),(0,.814)]
  for k in range(N+1):
   u=k/N
   rows=[]
@@ -38,17 +41,21 @@ def feather(a,b,w,bend,col,layer,sg,j):
    if layer==0 and k==notch+3 and x*sg<-.94:x*=.78
    rows.append(pos(u,x,d))
   pts.append(rows)
- stitch(pts,col,bands=lambda k,i:barb if not lite and k<.36*N and i in (0,5) else col)
+ def barbcolor(k,i):
+  if i in (0,5,9) and len(cross)>4 and k<N*.77:return white2 if layer>0 else white3
+  if i in (2,3,7,8) and k>N*.41 and len(cross)>4:return white0 if col!=white2 else white1
+  return col
+ stitch(pts,col,bands=barbcolor)
  # Quill and tapered diagonal grooves are physical relief, not a flat texture.
  if not lite or layer==0:
   for face in ((-1,1) if layer==0 and not lite else (-1 if sg==1 else 1,)):
-   us=np.linspace(.018,.985,11 if micro else 6)
-   sweep([pos(u,0,face*.99)for u in us],[(.97-u*.913)*min(1.6,W*.096)+.075 for u in us],spine if layer<2 else white0,6,1)
+   us=np.linspace(.018,.964,18 if micro else 7)
+   sweep([pos(u,0,face*.99)for u in us],[(.97-u*.898)*min(1.71,W*.102)+.098 for u in us],spine if layer<2 else white0,6,1)
  if micro and layer<2:
   for z in range(1,15 if layer==0 else 8):
    u=z/(17 if layer==0 else 10.1)
    for d in (-1,1):
-    e=.106 if layer==0 else .162
+    e=.091 if layer==0 else .144
     q=[pos(u,d*.075,-.91),pos(u+e*.39,d*.51,-.79),pos(min(.967,u+e),d*.946,-.25)]
     sweep(q,[.24,.57 if layer==0 else .351,.053],white2 if z%2 else spine,4,1)
 def arc(s,t):

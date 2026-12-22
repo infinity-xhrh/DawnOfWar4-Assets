@@ -9,8 +9,10 @@ def summarize(log):
  problems=[];info={k:set()for k in ROLES}
  for line in log:
   if 'PT1 ' not in line and 'Primarch Atelier' not in line:continue
-  if 'Loading [Primarch Atelier' in line:loaded=True
-  if 'PT1 ready.' in line:
+  if 'Loading [Primarch Atelier' in line:
+   loaded=True
+   if '1.4.0' not in line:loaded=False
+  if 'PT1 ready.' in line and loaded:
    ready=loaded=True
    ended=entered=partial=allbound=False
    info={k:set()for k in ROLES};problems=[]
@@ -27,7 +29,9 @@ def summarize(log):
   code,s=match.groups()
   if 'mounts 11/11' in s:info[code].add('mounted')
   if s.startswith('visible.'):info[code].add('ready')
-  if 'linked original shield' in s:info[code].add('shield')
+  if 'free offhand' in s:info[code].add('free')
+  if 'blade light' in s:info[code].add('light')
+  if 'linked original shield' in s:info[code].add('legacy')
   if 'rendered with live joint motion' in s:info[code].add('motion')
  return dict(loaded=loaded,ready=ready,entered=entered,ended=ended,actors=info,problems=problems,partial=partial,allbound=allbound)
 def explain(r):
@@ -40,9 +44,9 @@ def explain(r):
   yield '已读取最近一场试兵记录。'+('该场次已结束。'if r['ended']else'日志中尚未记录离场。')
   for k,name in ROLES.items():
    got=r['actors'][k]
-   labels=[z for key,z in [('mounted','原版挂点 11/11'),('shield','盾徽'),('ready','显示已启用'),('motion','渲染器可见并有动作')]if key in got]
+   labels=[z for key,z in [('mounted','原版挂点 11/11'),('free','无盾动作已启用'),('light','刃光挂点已绑定'),('legacy','旧版带盾挂点'),('ready','显示已启用'),('motion','渲染器可见并有动作')]if key in got]
    yield f'{k}  {name}　'+('　'.join(labels)if labels else '尚未读取到绑定记录')
-  ok=r['allbound']and all({'mounted','ready','motion'}<=v for v in r['actors'].values())
+  ok=r['allbound']and all({'mounted','ready','motion','free'}<=v for v in r['actors'].values())
   if ok:yield '三人均有挂点、显示、运动记录。日志无法判断穿模、贴图颜色或每个攻击动作的效果。'
   else:yield '尚缺三人同场可见并有动作的完整记录。将镜头移到出生区域，让三人走几步，再执行一次检查。'
  if r['problems']:

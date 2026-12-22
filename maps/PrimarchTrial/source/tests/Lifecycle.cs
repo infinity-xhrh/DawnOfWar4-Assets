@@ -94,9 +94,11 @@ internal static class Lifecycle {
     static void Visual(int role,int quality) {
         int id=42+role;var data=all[role];var geo=Host(data.Code).GetComponent<SkinnedMeshRenderer>();
         Assert(Part(id,"main").forceRenderingOff&&Part(id,"shield").forceRenderingOff,"missing mount");
-        Assert(Part(id,"sword").forceRenderingOff==(role==2),"sword visibility");
+        Assert(Part(id,"sword").forceRenderingOff==(role!=0),"sword visibility");
         var filter=Host(data.Code).GetComponentInChildren<MeshFilter>(true);
-        Assert(filter.sharedMesh==Part(id,"shield").GetComponent<MeshFilter>().sharedMesh,"broken shield link");
+        if(role==1)Assert(filter!=null&&filter.sharedMesh==Part(id,"sword").GetComponent<MeshFilter>().sharedMesh,"retargeted blade core");
+        else Assert(filter==null,"unexpected shield or blade proxy");
+        Assert(!Host(data.Code).GetComponentsInChildren<MeshFilter>(true).Any(x=>x.sharedMesh==Part(id,"shield").GetComponent<MeshFilter>().sharedMesh),"shield on unarmed actor");
         var mesh=geo.sharedMesh;
         Assert(mesh.vertexCount==data.Levels[quality].Vertices.Length,"LOD");
         Assert(geo.bones.Length==mesh.bindposes.Length&&geo.bones.Length==data.Bones.Length,"skin bone count");
@@ -114,7 +116,17 @@ internal static class Lifecycle {
     static void ExternalAssets(string pc){
         // Verify the shipped DLL's embedded streams against the mesh pack in the authoring workspace.
         var real=Assembly.LoadFrom(Path.Combine(pc,"out","PrimarchAtelier.dll"));
-        Assert(real.GetManifestResourceNames().Length==3,"unexpected embedded content");
+        Assert(real.GetManifestResourceNames().Length==9,"unexpected embedded content");
+        foreach(char subject in Atelier.Roles)foreach(string kind in new[]{"card","panel"}){
+            var key=$"Atelier.{subject}.{kind}.png";
+            using var deployed=real.GetManifestResourceStream(key)??throw new IOException(key);
+            using var reference=typeof(Lifecycle).Assembly.GetManifestResourceStream(key)??throw new IOException(key);
+            using var buf=new MemoryStream();deployed.CopyTo(buf);
+            var bytes=buf.ToArray();
+            Assert(bytes.Length>32&&bytes.Length<1500000&&bytes.Take(8).SequenceEqual(new byte[]{137,80,78,71,13,10,26,10}),"invalid PNG stream");
+            using var expected=new MemoryStream();reference.CopyTo(expected);
+            Assert(expected.ToArray().SequenceEqual(bytes),"portrait mismatch");
+        }
         all=new FigureData[3];
         for(int i=0;i<3;i++){
             char c=Atelier.Roles[i];
@@ -131,6 +143,9 @@ internal static class Lifecycle {
             using var b=new BinaryReader(File.OpenRead(Path.Combine(pc,c+".pose")));
             Assert(a.ReadInt32()==b.ReadInt32(),"frame count");
             var obj=models[42+role].transform;var geo=Host(c).GetComponent<SkinnedMeshRenderer>();
+            var instances=(Body[])typeof(Theatre).GetField("bodies",Private)!.GetValue(null)!;
+            var actual=(RigSolver)typeof(Body).GetField("rig",BindingFlags.NonPublic|BindingFlags.Instance)!.GetValue(instances[role])!;
+            int varied=0;
             for(int t=0;t<89;t++){
                 a.ReadSingle();a.ReadSingle();a.ReadSingle();
                 var anchors=new V[data.Bones.Length];
@@ -146,11 +161,78 @@ internal static class Lifecycle {
                 obj.localRotation=UQ.From(Q.CreateFromAxisAngle(V.UnitY,t*.022f));
                 Late();
                 for(int i=0;i<data.Bones.Length;i++)if(data.Bones[i].Native||data.Bones[i].Name.EndsWith("_JNT")){
-                    Assert(V.Distance(geo.bones[i].localPosition.AsN,anchors[i])<.002f,"pose mapping");
+                    var joint=data.Bones[i];var pos=geo.bones[i].localPosition.AsN;
+                    if(joint.Native)Assert(V.Distance(obj.Find(joint.Name)!.localPosition.AsN,anchors[i])<.002f,"overwrote native socket");
+                    Assert(V.Distance(pos,actual.Pose[i].P)<.0002f,"joint transfer "+joint.Name);
+                    if(joint.Name.Contains("knee")||joint.Name.Contains("ankle")||joint.Name.Contains("leg")||joint.Name=="root_JNT"||
+                       (c=='G'&&joint.Name.StartsWith("R_"))||(c=='G'&&joint.Name=="att_R_hand"))
+                        Assert(V.Distance(pos,anchors[i])<.002f,"changed native stride or XIII blade "+joint.Name);
+                    Assert(float.IsFinite(pos.Length())&&V.Distance(pos,anchors[i])<2.35f,"unbounded arm adjustment");
+                    if(joint.Name=="att_L_hand"&&V.Distance(pos,anchors[i])>.035f)varied++;
                 }
                 Assert(Shown()==3,"lost actor on move");
             }
+            if(c!='G')Assert(varied>35,"left hand followed shield instead of unarmed posture");
         }
+    }
+    static void LightOwnership(){
+        SetMap(Atelier.Trial);
+        var src=models[44].transform.Find("att_R_hand")!;
+        var t=Child(src,"PowerWeapon_Sword_Primarch(Clone)").transform;
+        var other=Child(src,"PowerWeapon_ThunderHammer_Base(Clone)").transform;
+        var outsider=Child(models[311].transform.Find("att_R_hand")!,"PowerWeapon_Sword_Primarch(Clone)").transform;
+        t.localPosition=new U3(.05f,.16f,-.03f);
+        var init=t.localPosition;var initQ=t.localRotation;
+        var handle=src.localRotation;
+        Play(4);Late();
+        Assert(Math.Abs(Q.Dot(t.localRotation.Data,initQ.Data))<.995f,"curved power arc unchanged");
+        Assert(Math.Abs(Q.Dot(src.localRotation.Data,handle.Data))>.9999f,"blade arc stole the socket");
+        Assert(Math.Abs(Q.Dot(outsider.localRotation.Data,initQ.Data))>.9999f&&Math.Abs(Q.Dot(other.localRotation.Data,initQ.Data))>.9999f,"unrelated light moved");
+        entities.Obscured.Add(44);Late();
+        Assert((t.localPosition-init).magnitude<.00001f&&Math.Abs(Q.Dot(t.localRotation.Data,initQ.Data))>.9999f,"fog left light displaced");
+        entities.Obscured.Clear();for(int j=0;j<12;j++)Late();
+        Assert(Math.Abs(Q.Dot(t.localRotation.Data,initQ.Data))<.995f,"arc did not return");
+        End();
+        Assert((t.localPosition-init).magnitude<.00001f&&Math.Abs(Q.Dot(t.localRotation.Data,initQ.Data))>.9999f,"returned light rotated");
+    }
+    static void CheckRoster(){
+        TrialCards.Reset();
+        var holder=Atelier.Published;bool wasLeaving=Atelier.Leaving;
+        var temp=new Snapshot(13,new[]{new Identity(411,6),new Identity(412,7),new Identity(418,11)});
+        Atelier.Published=temp;
+        Assert(TrialCards.Find(temp,2,411)==-1&&TrialCards.Find(temp,1,411)==0&&TrialCards.Find(temp,1,7)==1&&TrialCards.Find(temp,1,11)==2&&TrialCards.Find(temp,1,-1)==-1,"roster identity");
+        var root=new GameObject("RosterTest",typeof(RectTransform));
+        var slot=new KingArt.UI.DataBindingItems.InGameHud.UnitCardViewModel{EntityId=411,RectTransform=(RectTransform)root.transform};
+        var bar=new KingArt.UI.DataBindingItems.InGameHud.UnitCardModuleViewModel();
+        bar.UnitUnGroups.Units.Add(slot);
+        Atelier.Leaving=true;TrialCards.Bar(bar);
+        Assert(!root.GetComponentsInChildren<UI.RawImage>(true).Any(),"roster visible while leaving");
+        Atelier.Leaving=false;
+        var entry=new KingArt.UI.DataBindingItems.InGameHud.SelectedEntityContextMenuViewModel();
+        var info=entry.InfoCardModule;
+        var target=new GameObject("SelectTest",typeof(RectTransform));
+        var display=target.AddComponent<UI.RawImage>();
+        var binding=new Assets.Code.UI.com.kingart.dow.ui.MVVM.ContextMenuAnimatedPortraitBinding{TargetImage=display};
+        TrialCards.Portrait(binding);
+        foreach(int u in new[]{411,418,412,11,411}){
+            int n=TrialCards.Find(temp,1,u);
+            slot.EntityId=info._mainSelectionEntityId=u;Time.unscaledTime+=1;
+            TrialCards.Bar(bar);TrialCards.Detail(entry);
+            var icon=root.GetComponentsInChildren<UI.RawImage>(true).Single(x=>x.gameObject.activeSelf);
+            Assert(!icon.raycastTarget&&icon.texture.name=="Atelier."+Atelier.Roles[n]+".card.png","recycled icon");
+            var bounds=icon.rectTransform;
+            Assert(bounds.anchorMin.x<.05f&&bounds.anchorMax.y>.89f&&bounds.anchorMin.y>.26f&&bounds.anchorMax.x<.97f,"strip seams");
+            var detail=target.GetComponentsInChildren<UI.RawImage>(true).Where(z=>z!=display&&z.gameObject.activeInHierarchy).ToArray();
+            Assert(detail.Length==2&&detail.All(z=>!z.raycastTarget),"dossier hit test");
+            Assert(detail.Single(z=>z.gameObject.name=="PT1 | Dossier").texture.name=="Atelier."+Atelier.Roles[n]+".panel.png","wrong portrait");
+            Assert(info.EntityRole.Length<13&&info.EntityRole.StartsWith(new[]{"XIII ","IX ","V "}[n]),"legion text overflow");
+            Assert(info.EntityName==new[]{"罗伯特·基里曼","圣吉列斯","察合台可汗"}[n],"wrong selected name");
+        }
+        slot.BattleSlotId=2;info._battleSlotId=2;Time.unscaledTime+=1;TrialCards.Bar(bar);TrialCards.Detail(entry);
+        Assert(!target.GetComponentsInChildren<UI.RawImage>(true).Any(z=>z!=display&&z.gameObject.activeInHierarchy),"enemy dossier");
+        UnityEngine.Object.Destroy(target);
+        Assert(!root.GetComponentsInChildren<UI.RawImage>(true).Any(x=>x.gameObject.activeSelf),"opponent portrait");
+        TrialCards.Reset();Atelier.Published=holder;Atelier.Leaving=wasLeaving;UnityEngine.Object.Destroy(root);
     }
     static void Main(string[] args){
         ExternalAssets(args[0]);
@@ -198,6 +280,7 @@ internal static class Lifecycle {
         SetMap(Atelier.Trial);Play(4);Assert(Shown()==3,"reentry");leaving.Invoke(null,null);Play(8);Late();
         Assert(Shown()==0&&Atelier.Published==null&&Normal(42),"late camera after leave");dispose.Invoke(null,null);Late();
         SetMap(Guarded);Play(1);Assert(Shown()==0&&Normal(42),"formal map after trial");End();
+        LightOwnership();CheckRoster();
         Console.WriteLine($"PASS {checks} assertions / {FakeLog.messages.Count} events. Adapters only. No live game process controlled.");
     }
 }

@@ -8,7 +8,7 @@ from fittings import U,C,J,raw,sidecodes,BONE
 from combat import bind_record
 import struct
 FPS=24
-SHOTS={'Idle':72,'March':32,'Strike':56,'Exhibition':144}
+SHOTS={'Idle':72,'March':32,'Strike':56,'Exhibition':144,'PatternA':84,'PatternB':84,'PatternC':84}
 def ease(low,high,x):
  t=sat((x-low)/(high-low));return t*t*(3-2*t)
 def between(v,w):
@@ -40,6 +40,7 @@ def envelope(mode,u):
  return x,x*.51,0.,0.
 def sample(c,mode,u):
  t,phase,move,at=envelope(mode,u)
+ if mode=='Exhibition':at=0.
  breath=sin(tau*u*(2 if mode=='Exhibition'else 1))
  turn=sin(tau*u)
  inhale=cos(tau*u)
@@ -50,15 +51,15 @@ def sample(c,mode,u):
  # Both legs are solved by two-link IK with a planted phase and a toe lift.
  pose={}
  root=J['root_JNT']+V((.018*turn+.043*cos(phase)*move,-.039-.173*lunge,
-                    -.078+.019*breath-.043*load-.074*cut-.071*move-.037*cos(phase*2)*move))
+                    -.102+.016*breath-.043*load-.074*cut-.071*move-.037*cos(phase*2)*move))
  rootD=rot((2+2*move,1.2*turn+2.2*move*sin(phase),-3+3*turn+11*swingBack+5*sin(phase)*move))
  pose['root_JNT']=(root,rootD)
  for i,q,label in sidecodes:
   leg,knee,ankle=[J[q+'_'+v+'_JNT']for v in ('leg','knee','ankle')]
   h=root+rootD@(leg-J['root_JNT'])
   play=phase+pi*(i>0)
-  x=i*(.437-.136*move+.041*cut)
-  y=ankle.y+i*(.246-.019*(c=='S'))*(1-move)+.484*cos(play)*move-.275*lunge*(i<0)
+  x=i*({'G':.486,'S':.392,'K':.521}[c]-.136*move+.035*cut)
+  y=ankle.y+i*({'G':.25,'S':.223,'K':.314}[c])*(1-move)+.484*cos(play)*move-.275*lunge*(i<0)
   z=ankle.z+(.274*max(0,sin(play))**1.56)*move+(.175*sin(pi*lunge))*(i<0)
   kn,ft=reach(h,V((x,y,z)),(leg,knee),ankle,(i*.37,-1.,0))
   D=orient(ankle-knee,ft-kn,axis(Z,i*(14-6*move)+1.7*turn))
@@ -71,8 +72,8 @@ def sample(c,mode,u):
  head=spine+R@(J['head_JNT']-J['spline03_JNT'])
  pose['head_JNT']=(head,rot((4+2.66*inhale+6*cut,-2*turn+3*swingBack,yaw*.281+7*turn+7*cut)))
  # Sync the crossguard, fingers and sword. Separate guards share a single socket.
- rest_offset={'G':(-.363,-.723,-.228),'S':(-.36,-.649,.272),'K':(-.36,-.536,.392)}
- rest_tip={'G':(-.24,-.348,.911),'K':(.05,-.409,.946),'S':(.421,-.57,-.77)}
+ rest_offset={'G':(-.446,-.693,-.196),'S':(-.36,-.649,.272),'K':(-.459,-.468,.375)}
+ rest_tip={'G':(-.24,-.348,.911),'K':(.05,-.409,.946),'S':(.346,-.633,-.773)}
  for i,q,label in sidecodes:
   isR=i<0
   arm,el,h,cap=[J[q+'_'+name+'_JNT']for name in ('arm','elbow','hand','shoulderpauldron')]
@@ -84,7 +85,7 @@ def sample(c,mode,u):
                (.445,V((-.306,-.651,.545))),(.562,V((.269,-.838,-.158))),(.673,V((.49,-.593,-.427))),
                (.771,V((.18,-.532,-.581))),(.964,s),(1,s)])
   else:
-   s=V({'G':(.265,-.779,-.262),'K':(.265,-.583,-.527),'S':(.393,-.477,-.566)}[c])
+   s=V({'G':(.253,-.766,-.34),'K':(.265,-.583,-.527),'S':(.393,-.477,-.566)}[c])
    off=s+V((.04*inhale+.141*load,-.295*f-.06*load+.351*cut,.038*inhale+.223*load-.139*cut))
   e,w=reach(origin,origin+R@off,(arm,el),h,R@V((.572*i,.32,-.949)))
   upper=orient(el-arm,e-origin,R);fore=orient(h-el,w-e,R)
@@ -117,7 +118,17 @@ def write_inputs(c):
   f.write(struct.pack('<I',total))
   for name,N in SHOTS.items():
    for i in range(N+1):
-    poses,v=sample(c,name,i/N)
+    if name.startswith('Pattern'):
+     from choreography import move
+     poses,v=move(c,name,i/N,sample)
+    elif name=='Strike' or (name=='Exhibition' and i>=93):
+     from choreography import move
+     if name=='Strike':poses,v=move(c,'PatternD',i/N,sample)
+     else:
+      def endguard(role,mode,u):return sample(role,'Exhibition',i/N)
+      poses,v=move(c,'PatternD',(i-93)/(N-93),endguard)
+     v=(i/FPS,v[1],v[2])
+    else:poses,v=sample(c,name,i/N)
     f.write(struct.pack('<3f',*v))
     for key in keys:
      p,D=poses[key]

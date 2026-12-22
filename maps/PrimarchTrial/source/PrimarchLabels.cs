@@ -11,6 +11,7 @@ internal static class Names {
     // The game retains the camera's last position under the outcome modal.
     // Turn off this overlay at the UI handoff, including when camera updates stop.
     internal static void Results(){
+        TrialCards.Stop();
         if(results||root==null)return;
         results=true;
         try{Hide();Atelier.Info("PT1 nameplates off for results.");}catch(Exception ex){Atelier.Warn("PT1 result overlay "+ex.Message);}

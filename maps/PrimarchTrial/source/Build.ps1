@@ -1,4 +1,4 @@
-﻿# Rebuild in a fresh scratch directory. This never deploys to BepInEx.
+# Rebuild in a fresh scratch directory. This never deploys to BepInEx.
 [CmdletBinding()]
 param(
  [Parameter(Mandatory=$true)][string]$Game,
@@ -45,12 +45,17 @@ $native=@(Get-Content -LiteralPath (Join-Path $PSScriptRoot 'references.txt') -E
  if ($_ -notmatch '^(core|interop)/[A-Za-z0-9_.-]+\.dll$') {throw 'Bad reference name.'}
  '-reference:"'+(Resolve-Path -LiteralPath (Join-Path $be $_)).Path+'"'
 })
-$plugin=@('PrimarchData','PrimarchPlugin','PrimarchStage','PrimarchSurface','PrimarchLabels')|ForEach-Object {'"'+(Join-Path $PSScriptRoot ($_+'.cs'))+'"'}
+$plugin=@('PrimarchData','PrimarchPlugin','PrimarchStage','PrimarchSurface','PrimarchLabels','PrimarchCards')|ForEach-Object {'"'+(Join-Path $PSScriptRoot ($_+'.cs'))+'"'}
 $embedded=@()
 foreach($id in 'G','S','K'){
  $asset=Join-Path $bin ($id+'.p4m')
  Copy-Item -LiteralPath (Join-Path $PSScriptRoot ('assets/'+$id+'.p4m')) -Destination $asset
  $embedded+='-resource:"'+$asset+'",Atelier.'+$id+'.p4m'
+ foreach($format in 'card','panel'){
+  $filename=$id+'.'+$format+'.png'
+  $art=Join-Path $PSScriptRoot ('assets/'+$filename)
+  $embedded+='-resource:"'+$art+'",Atelier.'+$filename
+ }
  if($Test){Copy-Item -LiteralPath (Join-Path $PSScriptRoot ('tests/'+$id+'.test')) -Destination $work}
 }
 function Invoke-AtelierCompiler([string]$UnitName,[string[]]$Sources,[switch]$Library) {

@@ -1,13 +1,19 @@
-G 38123v 48002t, two weights 2339, max bind error 2.67E-07, facing check 100.00%
-G 22361v 20804t, two weights 1360, max bind error 2.73E-07, facing check 100.00%
-G 12392v 8064t, two weights 740, max bind error 2.67E-07, facing check 100.00%
-G frames=308 hinge drift 3.48E-07, Y [-0.0019, 4.8950], total excursion=4.889
-S 35412v 44863t, two weights 5957, max bind error 2.67E-07, facing check 100.00%
-S 23652v 20539t, two weights 4589, max bind error 2.67E-07, facing check 100.00%
-S 15326v 8832t, two weights 3742, max bind error 2.67E-07, facing check 100.00%
-S frames=308 hinge drift 3.48E-07, Y [-0.0067, 4.9439], total excursion=4.870
-K 45279v 58283t, two weights 7255, max bind error 2.46E-07, facing check 100.00%
-K 27166v 24646t, two weights 5244, max bind error 2.46E-07, facing check 100.00%
-K 14686v 9582t, two weights 2368, max bind error 2.46E-07, facing check 100.00%
-K frames=308 hinge drift 4.77E-07, Y [-0.0071, 5.2561], total excursion=3.990
-PASS 37314785 checks
+G shieldless retarget verified in 36 held frames / 184 samples.
+G 42677v 53888t, two weights 1718, max bind error 2.73E-07, facing check 100.00%
+G 23431v 20158t, two weights 941, max bind error 2.67E-07, facing check 100.00%
+G 12546v 7380t, two weights 449, max bind error 2.67E-07, facing check 100.00%
+G frames=563 hinge drift 3.82E-07, Y [0.0032, 5.4032], total excursion=4.155
+S shieldless retarget verified in 36 held frames / 184 samples.
+S 45824v 57185t, two weights 12678, max bind error 2.92E-07, facing check 100.00%
+S 27497v 23301t, two weights 8329, max bind error 2.92E-07, facing check 100.00%
+S 17534v 9910t, two weights 5770, max bind error 2.68E-07, facing check 100.00%
+S frames=563 hinge drift 3.82E-07, Y [0.0031, 5.8687], total excursion=4.733
+K shieldless retarget verified in 36 held frames / 184 samples.
+K 47977v 60657t, two weights 9026, max bind error 2.46E-07, facing check 100.00%
+K 27354v 22953t, two weights 5625, max bind error 2.46E-07, facing check 100.00%
+K 14400v 8452t, two weights 2533, max bind error 2.46E-07, facing check 100.00%
+K frames=563 hinge drift 5E-07, Y [0.0032, 5.1838], total excursion=3.073
+PASS 77635392 checks
+PASS 1529491 assertions / 148 events. Adapters only. No live game process controlled.
+PASS real DoW4CustomMaps.Discover / 8 folder maps / 8 config objects / 原体试兵场 · 三位忠嗣 / Highlands_PrismSite_WaveDefense_01
+scriptingtemplates/basetemplates/hl_ps_pt_3h_bp_01.json

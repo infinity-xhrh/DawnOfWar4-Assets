@@ -27,12 +27,12 @@ internal sealed class Body : IDisposable {
     private readonly Transform?[] inputs;
     private readonly Transform[] joints;
     private readonly MeshRenderer? oldShield, oldBlade;
-    private GameObject? host,crest;
+    private GameObject? host,steel;
     private SkinnedMeshRenderer? skin;
-    private MeshFilter? badgeMesh;
-    private MeshRenderer? badgeSurface;
-    private bool hidden,visible,reported,observed,crestError,admitted;
-    private int detail=-1,updates,hand,head,forearm,knee;
+    private MeshFilter? bladeMesh;
+    private MeshRenderer? bladeSurface;
+    private bool hidden,visible,reported,observed,steelError;
+    private int detail=-1,updates,hand,head,knee;
     private float seconds,pace,action,excursion,sinceSample;
     private Vector3 prevWorld;
     private Frame prevHand,firstHand,firstKnee;
@@ -62,7 +62,7 @@ internal sealed class Body : IDisposable {
         int count=data.Bones.Length;
         joints=new Transform[count];inputs=new Transform?[count];
         hand=data.Index("att_R_hand");head=data.Index("head_JNT");
-        knee=data.Index("R_knee_JNT");forearm=data.Index("L_elbow_JNT");
+        knee=data.Index("R_knee_JNT");
         Transform t=model.transform;
         if(t==null)throw new InvalidOperationException("Model has not loaded.");
         var lookup=new Dictionary<string,Transform>(StringComparer.Ordinal);
@@ -80,6 +80,7 @@ internal sealed class Body : IDisposable {
             inputs[i]=Find(b.Name);
             if(inputs[i]==null)throw new InvalidOperationException("Missing native socket "+b.Name);
         }
+        effector=Find("eff_R_hand");
         root=inputs[head]!.parent;
         if(root==null)throw new InvalidOperationException("No Lion pose root.");
         original=ComponentAt<SkinnedMeshRenderer>(root.Find("main"))??ComponentAt<SkinnedMeshRenderer>(Find("main"))
@@ -107,7 +108,7 @@ internal sealed class Body : IDisposable {
             prevWorld=root.position;
             prevHand=rig.Pose[hand];
             seconds=data.Code=='G'?.31f:data.Code=='S'?.82f:.61f;
-            Atelier.Info($"PT1 {data.Code} linked to {Id}, mounts 11/11, donor main={original.sharedMesh.name} sword={oldBlade.name} shield={oldShield.name}.");
+            Atelier.Info($"PT1 {data.Code} linked to {Id}, mounts 11/11, free offhand, donor main={original.sharedMesh.name} sword={oldBlade.name} shield={oldShield.name}.");
         }catch{Dispose();throw;}
     }
     private void ChooseDetail(){
@@ -118,14 +119,15 @@ internal sealed class Body : IDisposable {
         detail=n;
     }
     private void SetStock(bool remove){
+        if(!remove)ReleaseArc();
         if(hidden==remove)return;
         // No mutation of native mesh data, Transform, enabled state, colliders or shared materials.
         hidden=remove;
         if(original!=null)original.forceRenderingOff=remove;
         if(oldShield!=null)oldShield.forceRenderingOff=remove;
-        // Preserve the actual in-game steel under the flame and the angel's sword.
-        // The curved dao takes the place of the straight sword on the Khan alone.
-        if(rig.Data.Code=='K'&&oldBlade!=null)oldBlade.forceRenderingOff=remove;
+        // Guilliman uses the live blade under his flame. The other sword
+        // hands can move independently, so never leave a second sword in the air.
+        if(rig.Data.Code!='G'&&oldBlade!=null)oldBlade.forceRenderingOff=remove;
     }
     private void SetVisible(bool show){
         if(show==visible)return;
@@ -139,41 +141,89 @@ internal sealed class Body : IDisposable {
         }
         visible=show;
     }
-    private void Heraldry(){
-        if(!Atelier.Heraldry||crestError||oldShield==null)return;
+
+    // The controller creates its short-lived power-weapon object asynchronously.
+    // Only its local visual child may follow our right wrist. Never move the two
+    // game hand anchors, the weapon/collider, the source actor or the effect pool.
+    private Transform? lightObject,lightParent,effector;
+    private Vector3 lightRest;
+    private Quaternion lightRot;
+    private bool lightError,lightSeen;
+    private int lightSlots=-1;
+    private static bool PowerArc(string value) {
+        return value.StartsWith("PowerWeapon_Sword_Primarch",StringComparison.OrdinalIgnoreCase);
+    }
+    private void ReleaseArc() {
+        var t=lightObject;var p=lightParent;
+        lightObject=null;lightParent=null;lightSlots=-1;
+        if(t!=null&&p!=null&&t.parent==p)t.SetLocalPositionAndRotation(lightRest,lightRot);
+    }
+    private void GuideArc() {
+        if(coat.Data.Code=='G'||lightError)return;
         try{
-            // A live reference to the stock shield is used as a small left vambrace badge.
-            // It is neither extracted nor serialized. Refresh on the game's own LOD changes.
-            var f=oldShield.GetComponent<MeshFilter>();
+            var native=inputs[hand]!;
+            if(lightObject!=null&&(lightParent==null||lightObject.parent!=lightParent||!lightObject.gameObject.activeInHierarchy))
+                ReleaseArc();
+            if(lightObject==null){
+                if((updates&7)!=0)return;
+                int slots=native.childCount+(effector==null?0:effector.childCount)+(oldBlade==null?0:oldBlade.transform.childCount)+root.childCount;
+                if(slots==lightSlots&&updates%96!=0)return;
+                lightSlots=slots;
+                var tree=root.GetComponentsInChildren<Transform>(false);
+                for(int j=0;j<tree.Length;j++){
+                    var t=tree[j];if(t==null||!PowerArc(t.name)||!t.gameObject.activeInHierarchy)continue;
+                    var owner=t.parent;
+                    if(owner==null||!(owner==native||owner==effector||(oldBlade!=null&&owner==oldBlade.transform)))continue;
+                    lightObject=t;lightParent=owner;lightRest=t.localPosition;lightRot=t.localRotation;
+                    if(!lightSeen){Atelier.Info($"PT1 {coat.Data.Code} blade light {t.name} on {owner.name}.");lightSeen=true;}
+                    break;
+                }
+                if(lightObject==null)return;
+            }
+            var parent=lightParent!;var wrist=joints[hand];
+            var baseRot=Coords.Unity(rig.Data.Bones[hand].Axis);
+            var delta=wrist.rotation*Coords.Unity(rig.LightAxis)*baseRot*Quaternion.Inverse(native.rotation);
+            var goal=wrist.position+delta*(parent.TransformPoint(lightRest)-native.position);
+            var angle=Quaternion.Inverse(parent.rotation)*delta*parent.rotation*lightRot;
+            lightObject.SetLocalPositionAndRotation(parent.InverseTransformPoint(goal),angle);
+        }catch(Exception ex){
+            lightError=true;
+            try{ReleaseArc();}catch{lightObject=null;lightParent=null;}
+            Atelier.Warn("PT1 optional blade light "+ex.Message);
+        }
+    }
+    private void Steel(){
+        if(coat.Data.Code!='S'||steelError||oldBlade==null)return;
+        try{
+            // Reuse the local core mesh under Encarmine, following the retargeted
+            // right hand. A missing or pooled renderer simply leaves our blade.
+            var f=oldBlade.GetComponent<MeshFilter>();
             var src=f==null?null:f.sharedMesh;
-            var mat=oldShield.sharedMaterial;
+            var mat=oldBlade.sharedMaterial;
             if(src==null||mat==null){
-                if(crest!=null)crest.SetActive(false);return;
+                if(steel!=null)steel.SetActive(false);return;
             }
-            if(crest==null){
-                crest=new GameObject("PT1 | Lion heraldry");
-                crest.layer=original.gameObject.layer;crest.transform.SetParent(joints[forearm],false);
-                badgeMesh=crest.AddComponent<MeshFilter>();badgeSurface=crest.AddComponent<MeshRenderer>();
-                badgeSurface.renderingLayerMask=original.renderingLayerMask;
-                badgeSurface.shadowCastingMode=original.shadowCastingMode;
+            if(steel==null){
+                steel=new GameObject("PT1 | Encarmine steel");
+                steel.SetActive(false);steel.layer=original.gameObject.layer;
+                steel.transform.SetParent(joints[hand],false);
+                bladeMesh=steel.AddComponent<MeshFilter>();bladeSurface=steel.AddComponent<MeshRenderer>();
+                bladeSurface.renderingLayerMask=original.renderingLayerMask;
+                bladeSurface.shadowCastingMode=original.shadowCastingMode;
             }
-            if(badgeMesh!.sharedMesh==src&&badgeSurface!.sharedMaterial==mat&&crest.activeSelf)return;
-            var b=src.bounds;
-            float extent=MathF.Max(b.size.x,MathF.Max(b.size.y,b.size.z));
-            if(!(extent>.025f&&extent<26)){crest.SetActive(false);return;}
-            float size=(coat.Data.Code=='G'?.439f:coat.Data.Code=='K'?.394f:.323f)/extent;
-            var h=rig.Data.Bones[rig.Data.Index("att_L_hand")];
-            var q=Coords.Unity(h.Axis);
-            var contact=Coords.Unity((h.Bind-rig.Data.Bones[forearm].Bind)*.48f)+new Vector3(-.184f,0,.037f);
-            var local=crest.transform;
-            local.localScale=new Vector3(size,size,size);
-            local.SetLocalPositionAndRotation(contact-q*(b.center*size),q);
-            badgeMesh.sharedMesh=src;badgeSurface!.sharedMaterial=mat;
-            crest.SetActive(true);
-            if(!admitted){admitted=true;Atelier.Info($"PT1 {coat.Data.Code} linked original shield {src.name} to the left bracer.");}
+            if(bladeMesh!.sharedMesh==src&&bladeSurface!.sharedMaterial==mat&&steel.activeSelf)return;
+            var basis=Coords.Unity(rig.Data.Bones[hand].Axis);
+            var parent=inputs[hand]!;
+            var edge=oldBlade.transform;
+            Vector3 shift=parent.InverseTransformPoint(edge.position);
+            if(shift.magnitude>1f){steel.SetActive(false);return;}
+            steel.transform.localScale=edge.localScale;
+            steel.transform.SetLocalPositionAndRotation(basis*shift,basis*Quaternion.Inverse(parent.rotation)*edge.rotation);
+            bladeMesh.sharedMesh=src;bladeSurface!.sharedMaterial=mat;
+            steel.SetActive(true);
         }catch(Exception e){
-            crestError=true;
-            if(crest!=null)crest.SetActive(false);Atelier.Warn("PT1 optional heraldry "+e.Message);
+            steelError=true;
+            if(steel!=null)steel.SetActive(false);Atelier.Warn("PT1 optional steel core "+e.Message);
         }
     }
     internal void Refresh(EntityService entities,float dt){
@@ -211,14 +261,14 @@ internal sealed class Body : IDisposable {
             seconds+=dt;
         }
         prevWorld=world;
-        if(!rig.Solve(seconds,pace,action)){SetVisible(false);return;}
+        if(!rig.Unshielded(seconds,pace,action)||!rig.Solve(seconds,pace,action)){SetVisible(false);return;}
         ChooseDetail();
         host!.transform.SetPositionAndRotation(world,rootRot);host.transform.localScale=root.lossyScale;
         for(int i=0;i<joints.Length;i++){
             var p=rig.Pose[i];joints[i].SetLocalPositionAndRotation(Coords.Unity(p.P),Coords.Unity(p.D));
         }
-        if((updates&15)==0)Heraldry();
-        SetVisible(true);
+        if((updates&15)==0)Steel();
+        SetVisible(true);GuideArc();
         if(!reported){
             firstHand=rig.Pose[hand];firstKnee=rig.Pose[knee];
             reported=true;Atelier.Info($"PT1 {coat.Data.Code} visible. L{detail} {skin!.sharedMesh.vertexCount}v, native carrier {Id}.");
@@ -259,6 +309,7 @@ internal static class Theatre {
             try{material[i]?.Dispose();}catch{}
             material[i]=null;
         }
+        try{TrialCards.Reset();}catch{}
         try{Names.Destroy();}catch{}
         Atelier.Info("PT1 detached. Native renderers restored.");
     }

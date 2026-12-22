@@ -13,10 +13,57 @@ internal static class Probe {
     static void Put(BinaryWriter w,Frame p){
         w.Write(p.P.X);w.Write(p.P.Y);w.Write(p.P.Z);w.Write(p.D.X);w.Write(p.D.Y);w.Write(p.D.Z);w.Write(p.D.W);
     }
+    static void NoShield(FigureData data){
+        int hand=data.Index("att_L_hand"),sword=data.Index("att_R_hand");
+        int left=data.Index("L_elbow_JNT"),right=data.Index("R_elbow_JNT");
+        int anchor=data.Index("spline03_JNT");
+        int hip=data.Index("root_JNT");
+        var solver=new RigSolver(data);
+        Frame before=default;
+        int checks=0;
+        for(int i=0;i<184;i++){
+            var core=data.Bones[anchor].Bind;
+            float progress=i<22?0:i<37?(i-22)/15f:i<97?1f:i<106?(106-i)/9f:0f;
+            foreach(var b in data.Bones)if(b.Native)solver.Sample(data.Index(b.Name),b.Bind,b.Axis);
+            var chest=Q.CreateFromAxisAngle(V.UnitY,progress*.87f);
+            foreach(var j in new[]{anchor,hand,sword,left,right,data.Index("R_shoulderpauldron_JNT"),data.Index("L_shoulderpauldron_JNT")})
+                solver.Pose[j]=new Frame(core+V.Transform(data.Bones[j].Bind-core,chest),chest);
+            solver.Pose[hand]=new Frame(V.Lerp(data.Bones[hand].Bind,core+new V(-.12f,.16f,1.08f),progress),chest);
+            solver.Pose[sword]=new Frame(V.Lerp(data.Bones[sword].Bind,core+new V(.98f,-.06f,-.78f),progress),chest);
+            var main=solver.Pose[sword];var legs=solver.Pose[hip];
+            float t=i/60f;
+            Assert(solver.Unshielded(t,0,progress)&&solver.Solve(t,0,progress),"unarmed solver");
+            Frame next=solver.Pose[sword];
+            if(i>0&&data.Code!='G')Assert(MathF.Abs(Q.Dot(next.D,before.D))>.96f,"wrist snap");
+            before=next;
+            Assert(legs.Equals(solver.Pose[hip]),"shifted native root");
+            if(data.Code=='G')Assert(main.Equals(next),"flame lost live core");
+            if(i>57&&i<94){
+                Assert(solver.GuardWeight>.98f,"missed sustained lead");
+                V palm=solver.Pose[hand].P-core;
+                if(data.Code=='G')Assert(palm.Z>1.06f&&palm.Y>-.14f,"fist missed contact");
+                else {
+                    Assert(palm.Z<.49f&&palm.X<-.48f,"shieldless arm still leading");
+                    Assert(next.P.Z-core.Z>.51f,"blade did not cover torso");
+                    var blade=V.Transform(V.Transform(-V.UnitZ,data.Bones[sword].Axis),next.D);
+                    Assert(blade.Y>(data.Code=='S'?.42f:-.04f)&&blade.X<-.21f,"wrong parry direction");
+                }
+                int i0=data.Code=='G'?hand:sword;
+                Assert(V.Distance(solver.Skin(data.Bones[i0].Parent,data.Bones[i0].Bind),solver.Pose[i0].P)<.0008f,"gap below cuff");
+                checks++;
+            }
+        }
+        Assert(checks>=35&&solver.GuardWeight<.001f,"release");
+        solver.Reset();
+        Assert(solver.GuardWeight==0&&solver.DriveWeight==0,"pooled state");
+        Console.WriteLine($"{data.Code} shieldless retarget verified in {checks} held frames / 184 samples.");
+    }
+
     static void CheckAsset(string path,char code){
         string name=Path.Combine(path,"out",code+".p4m");
         using var input=File.OpenRead(name);
         var data=new FigureData(input,code);var rig=new RigSolver(data);
+        NoShield(data);
         foreach(var level in data.Levels){
             // At the actual game's attachment rest pose, skinning must be the identity.
             rig.Reset();

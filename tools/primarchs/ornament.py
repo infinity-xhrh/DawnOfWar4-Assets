@@ -101,11 +101,22 @@ def scrollplate(p,k,angle=0,txt='G'):
    v=to(t);path.append([v-Z*4.8-Y,v-Z*4.8+Y,v+Z*4.8+Y,v+Z*4.8-Y])
   stitch(path,page)
   for s in (-1,1):sweep([to(t)+Z*4.6*s-Y for t in np.linspace(0,1,15)],.51,bright,6,1)
-  # incised signs
-  for i in range(11):
-   c=to(.065+i*.087)-Y*1.14
-   if i%3!=1:sweep([c+Z*2.2-X*1.1,c-Z*2.3,c+X*1.32+Z*1.42],.33,leather,6,1)
-   else:sweep([c+Z*1.57+X,c+Z*1.9-X,c-Z*1.4-X,c-Z*1.7+X],.31,leather,5,2)
+  # Raised, curved capitals. Coordinates as centreline strokes in the vellum surface.
+  glyph={
+   'A':['00 24 40','12 32'],'C':['44 14 03 01 10 40'],'E':['44 04 00 40','02 32'],
+   'G':['44 14 03 01 10 40 42 22'],'I':['04 44','24 20','00 40'],'L':['04 00 40'],
+   'M':['00 04 22 44 40'],'R':['00 04 34 43 32 02','22 40'],
+   'T':['04 44','24 20'],'U':['04 01 10 30 41 44'],'V':['04 20 44'],'X':['04 40','00 44']}
+  word=txt if txt in ('ULTRAMAR','MACRAGGE','XIII') else 'XIII'
+  if word:
+   for i,ch in enumerate(word):
+    for stroke in glyph[ch]:
+     q=[]
+     for x,z in stroke.split():
+      t=.5+((i+.5-len(word)*.5)*4.85+(int(x)-2)*.825)/44.
+      q.append(to(t)-Y*1.38+Z*((int(z)-2)*1.27))
+     sweep(q,.359 if micro else (.433 if len(word)>4 else .49),carbon,7,1)
+  for t in (.025,.975):orb(to(t)-Y*1.18,1.02,bright,8)
 def furpath(pts,r,m=stone,light=ivory,seed=1):
  rng=random.Random(seed);seq=list(map(V,pts));n=max(3,int(sum((x-y).length for x,y in zip(seq,seq[1:]))/(r*.56)))
  sweep(seq,r*.848,m,10,3)

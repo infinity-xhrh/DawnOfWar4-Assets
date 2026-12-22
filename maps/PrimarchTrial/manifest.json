@@ -4,8 +4,8 @@
  "plugin": "PrimarchAtelier",
  "files": {
   "trial_map.py": "171ab822ca0cfab1c887ef52d81f00860efbe87a19aeba5fd8b4d96e3961829b",
-  "install.py": "fea1492d682439271609298a44e2dd3120be77eeaee7959da7a956f42162c27b",
-  "PrimarchAtelier.dll": "833511344d1a831237cc377ddc29ae467157e6ad310c85e6e6ad3e19c700510f"
+  "install.py": "132ffbccf3b8b5b0ae048b294607a2cea135cbdd9e801348af40d42a58287d65",
+  "PrimarchAtelier.dll": "8b87854b3e004ec0d3d54fccb128af1cfe045f2c9a099f9363f754f4b366df08"
  },
  "generated": {
   "battlefield.json": "f436d375d4777d72989b990bd20150894e77c182395ddff42340d7a63a45a38d",
@@ -13,5 +13,6 @@
   "meta.json": "1cb3bd8ee7a9b4d1cc9c82df213b9c30a5149355a75fdd3a5874f3fb4df549bd",
   "scenario.json": "da10b562c7c86971605b3f4a38f2d1da0d16dfe74706e78b6199804c1e5a8e97",
   "config/ScriptingTemplates/BaseTemplates/HL_PS_PT_3H_BP_01.json": "aef54b3db9c2b97cb8fae5107be26c07c84976de3c0b92360693c2ff1f99cf30"
- }
+ },
+ "release": "1.4.0"
 }

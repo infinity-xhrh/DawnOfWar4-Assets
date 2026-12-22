@@ -64,13 +64,13 @@ def body(c):
    side=-1 if '-1' in n else 1;id='R'if side<0 else 'L'
    bone=id+'_shoulderpauldron_JNT'
    p=J[id+'_arm_JNT']+X*(side*.019)+Z*.084
-   R=rot((7,-side*10,side*14));k*=.987
+   R=rot((5,-side*(12 if c=='G' else 8),side*(20 if c=='G'else 13)));k*={'G':1.048,'S':.957,'K':1.014}[c]
   elif n.startswith('Backpack'):
    p=V((0,.123,2.501));R=rot((-7,0,0))
   elif n.startswith('Back '):
    p=V((0,.152,2.502));R=rot((-5,0,0))
   elif n.startswith('Halo'):
-   p=V((0,.321,3.283));R=rot((4,0,0));k*=1.043
+   p=V((0,.295,3.236));R=rot((4,0,0));k*=.993
   elif n.startswith('Cinctorium'):
    p=V((-.016,-.32,1.853));bone='root_JNT';R=rot((-6,0,0))
   elif n.startswith('Belt'):
@@ -103,12 +103,12 @@ def skeleton_fit(c):
    ob['anchor']=p(name)if callable(p)else p
  for i,q,label in sidecodes:
   hip,knee,ank,a,e,h=[J[q+'_'+k+'_JNT']for k in ('leg','knee','ankle','arm','elbow','hand')]
-  scale={'G':.565,'S':.784,'K':.629}[c]
+  scale={'G':.614,'S':.793,'K':.669}[c]
   with frame(s=scale):
-   z={'G':.243,'K':.237,'S':.225}[c];feet=V((ank.x,ank.y,z))
+   z=scale*{'G':1.05,'K':.94,'S':.716}[c]*.414+.0024;feet=V((ank.x,ank.y,z))
    tag(lambda:leg(c,i,*[v*100/scale for v in (hip,knee,feet)],-i*5.8,0,0),
        lambda n:q+('_ankle_JNT'if n.startswith('Foot')else '_leg_JNT'if n.startswith('Thigh')else '_knee_JNT'))
-  scale=s*(1.192 if c=='G'and q=='L'else 1.04)
+  scale=s*(1.21 if c=='G'and q=='L'else 1.088)
   with frame(s=scale):
    tag(lambda:arm_sleeve(c,label,*[v*100/scale for v in (a,e,e.lerp(h,.84))],i*7),
        lambda n:q+('_arm_JNT'if 'joint'in n else '_elbow_JNT'))
@@ -117,7 +117,7 @@ def skeleton_fit(c):
     # The stock sword collider extends along local minus Z. Its crossguard runs along local X.
     A=C@raw['att_R_hand'].to_3x3()
     tip=A@-Z;u=A@X;mat=align(tip,u)
-    sw={'G':.538,'S':.907,'K':.735}[c]
+    sw={'G':.562,'S':.92,'K':.756}[c]
     tag(lambda:sword(c,O,tip,sw,mat),'att_R_hand')
    elif c=='G':
     with frame(s=.612):tag(lambda:dominion(O),'att_L_hand')
@@ -127,8 +127,8 @@ def skeleton_fit(c):
     g.collection.objects[-1]['anchor']='att_L_hand'
    else:
     with frame(O,(1,-2,51),.623):tag(lambda:scabbard(O),'att_L_hand')
- k={'G':.571,'S':.56,'K':.548}[c]
- tag(lambda:portrait(c,(J['head_JNT']+V((0,-.062,.118)))*100,(3,0,0),k,True),'head_JNT')
+ k={'G':.617,'S':.614,'K':.588}[c]
+ tag(lambda:portrait(c,(J['head_JNT']+V((0,-.087,.133)))*100,{'G':(0,-2,-7),'S':(6,8,9),'K':(1,1,-6)}[c],k,True),'head_JNT')
  bpy.context.view_layer.update()
  for ob in list(g.collection.objects):
   if ob.type=='MESH':
@@ -137,10 +137,12 @@ def skeleton_fit(c):
    if ob.name.partition('Figure.')[2].startswith(('Thigh ','Knee ','Foot ','Greave ')):
     origin=J[ob['anchor']].x
     for v in ob.data.vertices:
-     v.co.x=origin+(v.co.x-origin)*(.889 if c!='S'else .957)
+     v.co.x=origin+(v.co.x-origin)*(.927 if c!='S'else .954)
    if ob.name.partition('Figure.')[2].startswith('Cape'):
     for v in ob.data.vertices:
-     v.co.x*=.88;v.co.y+=.09*sat((2.6-v.co.z)/1.3)
+     drop=sat((2.76-v.co.z)/1.96)
+     v.co.x*=.915-.13*drop;v.co.y+=.28*drop
+     v.co.z-=.038*drop
    ob.matrix_world=Matrix.Identity(4);ob.data.update()
 def show(e,c,view,label=None):
  a={'front':0,'angle':-28,'left':-67,'right':81,'rear':180,'high':-26,'top':-16,'low':18,'edge':-46,'face':8,'hands':48,'game':-34,'side':106}

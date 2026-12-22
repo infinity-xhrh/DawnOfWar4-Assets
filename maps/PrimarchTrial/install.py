@@ -7,6 +7,8 @@ import os,sys,hashlib,json,shutil,tempfile,subprocess,argparse,string
 sys.dont_write_bytecode=True
 import trial_map as mapmaker
 VERSION='7153.120364'
+OLD='833511344d1a831237cc377ddc29ae467157e6ad310c85e6e6ad3e19c700510f'
+DLL='PrimarchAtelier.dll'
 NAME='PrimarchAtelier'
 HERE=Path(__file__).resolve().parent
 def insist(b,msg):
@@ -19,6 +21,7 @@ def sha(p):
 def saved(p):
  return json.loads(p.read_text('utf8'))
 def folder(p):
+ insist(not p.is_symlink(),'Unsafe link '+str(p))
  if not p.exists():return {}
  insist(p.is_dir()and not p.is_symlink(),'Unexpected directory type '+str(p))
  out={}
@@ -41,6 +44,7 @@ def locate(given):
 def live():
  if sys.platform!='win32':return False
  r=subprocess.run(['tasklist.exe','/FI','IMAGENAME eq DawnOfWar4.exe','/FO','CSV','/NH'],capture_output=True,creationflags=subprocess.CREATE_NO_WINDOW)
+ insist(r.returncode==0,'无法确认游戏进程状态，操作已停止。')
  return b'dawnofwar4.exe'in r.stdout.lower()
 def checked(p,under):
  root=under.resolve(strict=True)
@@ -60,6 +64,46 @@ def protected(root,maps,dirs):
   if p.is_file()and (p.is_relative_to(maps)or p.suffix.lower()in ('.dll','.json')):
    r[p.relative_to(root).as_posix()]=sha(p)
  return r
+def switch(exe,targets,expected,mode,b,maps,before):
+ # Only an exact 1.3.0 or 1.4.0 DLL in an otherwise empty, real directory qualifies.
+ plug,scenario=targets
+ insist(folder(scenario)==expected[1],'试兵地图与清单不一致，已保留现有文件。')
+ mapmaker.validate({k:saved(scenario/k) for k in expected[1]})
+ backups=checked(exe/'CoopKit-backups',exe)
+ backups.mkdir(exist_ok=True)
+ hold=checked(backups/('PrimarchTrial-1.3.0-'+OLD[:8]),backups)
+ hold.mkdir(exist_ok=True)
+ path=checked(plug/DLL,plug)
+ previous=checked(hold/DLL,hold)
+ legacy={DLL:OLD}
+ insist(folder(hold) in ({},legacy),'旧版备份目录包含其他内容，未覆盖。')
+ old,new=(legacy,expected[0]) if mode=='install' else (expected[0],legacy)
+ with tempfile.TemporaryDirectory(prefix='pt-update-',dir=str(exe))as temp:
+  stage=checked(Path(temp),exe)
+  if mode=='install':
+   if not previous.exists():
+    backup=stage/'verified-1.3.0'
+    shutil.copyfile(path,backup)
+    insist(sha(backup)==OLD,'待升级文件已改变，升级停止。')
+    insist(not previous.exists(),'备份已存在。')
+    backup.rename(previous)
+   src=HERE/DLL
+  else:src=previous
+  insist(previous.is_file()and folder(hold)==legacy,'未找到与本版匹配的 1.3.0 备份。')
+  candidate=stage/'next'
+  rollback=stage/'original'
+  shutil.copyfile(src,candidate)
+  shutil.copyfile(path,rollback)
+  insist(sha(candidate)==new[DLL] and sha(rollback)==old[DLL],'暂存文件未通过校验。')
+  insist(folder(plug)==old and folder(scenario)==expected[1] and protected(b,maps,targets)==before,'安装内容已变化，停止替换。')
+  os.replace(candidate,path)
+  try:
+   insist(folder(plug)==new and folder(scenario)==expected[1],'替换后校验失败。')
+   insist(protected(b,maps,targets)==before,'其他地图或插件发生变化。')
+  except Exception:
+   if path.is_file()and sha(path)==new[DLL]:os.replace(rollback,path)
+   raise
+ show(('已升级至 1.4.0，原版备份保存在 '+str(previous))if mode=='install' else '已还原 1.3.0，试兵地图保持原样。')
 def run(exe,mode,playing=None):
  man=own_manifest();b=exe/'BepInEx';plugins=checked(b/'plugins',b)
  maps=checked(plugins/'DoW4CustomMaps/maps',plugins)
@@ -68,15 +112,25 @@ def run(exe,mode,playing=None):
  expected=({'PrimarchAtelier.dll':man['files']['PrimarchAtelier.dll']},man['generated'])
  before=protected(b,maps,targets)
  if playing is None:playing=live()
+ insist(mode in ('install','check','remove','revert'),'未知操作。')
+ if mode!='check':insist(not playing,'请完全退出战争黎明 IV 后再操作。')
+ legacy=folder(plug)=={DLL:OLD}
+ if legacy and mode=='check':raise ValueError('已安装 1.3.0，请运行 02 升级。')
+ if legacy and mode=='revert':
+  insist(folder(scenario)==expected[1],'试兵地图与清单不一致。')
+  show('已处于 1.3.0。');return
  seen=[]
  for path,wanted in zip(targets,expected):
   state=path.exists()
-  if state:insist(folder(path)==wanted,'A different version or additional files exist. Kept untouched. '+str(path))
+  if state:insist((path==plug and legacy and mode=='install')or folder(path)==wanted,'A different version or additional files exist. Kept untouched. '+str(path))
   seen.append(state)
  if mode!='remove':
   insist((exe.parent/'version.txt').read_text('utf-8-sig').strip().startswith(VERSION+'.'),'Different game build. No changes made.')
   insist((plugins/'DoW4CustomMaps/DoW4CustomMaps.dll').is_file(),'DoW4 Custom Maps is required.')
   insist((b/'interop/KingArt.BattleLib.Public.dll').is_file(),'BepInEx IL2CPP interop has not been generated.')
+ if mode=='revert' or (mode=='install' and legacy):
+  insist(all(seen),'旧版组件不完整。请先检查试兵场文件。')
+  switch(exe,targets,expected,mode,b,maps,before);return
  if mode=='check':
   insist(all(seen),'The two components are not both installed')
  elif mode=='remove':
@@ -127,7 +181,7 @@ def run(exe,mode,playing=None):
  if playing:show('Dawn of War IV is open. Files are on disk and take effect at the next full restart.')
 def main():
  p=argparse.ArgumentParser()
- p.add_argument('mode',choices=('install','remove','check'),default='check',nargs='?')
+ p.add_argument('mode',choices=('install','remove','check','revert'),default='check',nargs='?')
  p.add_argument('--game',type=Path)
  args=p.parse_args()
  try:run(locate(args.game),args.mode)

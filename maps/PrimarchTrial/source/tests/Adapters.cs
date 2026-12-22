@@ -108,6 +108,8 @@ namespace UnityEngine {
     public class Transform:Component {
         public Transform parent=null!; // Mirrors the interop declaration. Runtime nulls are checked by the plug-in.
         public List<Transform> Children=new();
+        public int childCount=>Children.Count;
+        public Vector3 TransformPoint(Vector3 p)=>position+rotation*p;
         public Vector3 localPosition,localScale=new(1,1,1);
         public Quaternion localRotation=new(0,0,0,1);
         public Vector3 position=>parent==null?localPosition:parent.position+parent.rotation*localPosition;
@@ -119,7 +121,7 @@ namespace UnityEngine {
         public void SetLocalPositionAndRotation(Vector3 p,Quaternion q){localPosition=p;localRotation=q;}
         public Transform? Find(string key)=>Children.FirstOrDefault(t=>t.name==key);
     }
-    public class RectTransform:Transform{public Vector2 anchorMin,anchorMax,pivot,anchoredPosition,sizeDelta;}
+    public class RectTransform:Transform{public IntPtr Pointer=Next();private static int n;static IntPtr Next()=>new IntPtr(++n);public Rect rect=new Rect();public Vector2 anchorMin,anchorMax,pivot,anchoredPosition,sizeDelta;}
     public struct Bounds{public Vector3 center,size;public Bounds(Vector3 p,Vector3 s){center=p;size=s;}}
     public class Texture2D:Object{
         public Texture2D(int w,int h,TextureFormat f,bool m,bool l){}
@@ -143,7 +145,7 @@ namespace UnityEngine {
         public void SetTextureScale(string k,Vector2 a){}public void SetTextureOffset(string k,Vector2 a){}
         public int renderQueue;
     }
-    public enum FilterMode{Point}public enum TextureWrapMode{Clamp}public enum TextureFormat{RGBA32}
+    public enum FilterMode{Point,Bilinear}public enum TextureWrapMode{Clamp}public enum TextureFormat{RGBA32}
     public enum SkinQuality{Bone2}public enum RenderMode{ScreenSpaceOverlay}
     public enum HorizontalWrapMode{Overflow}public enum VerticalWrapMode{Overflow}public enum TextAnchor{MiddleCenter}
     public struct BoneWeight{public int m_BoneIndex0,m_BoneIndex1;public float m_Weight0,m_Weight1;}
@@ -184,6 +186,7 @@ namespace UnityEngine {
     public static class Screen{public static int width=1920,height=1080;}
 }
 namespace UnityEngine.UI{
+    public class RawImage:Graphic{public Texture2D texture=null!;public RectTransform rectTransform=>(RectTransform)transform;}
     public class Graphic:Component{public bool raycastTarget;public Color color;}
     public class Image:Graphic{}
     public class Text:Graphic{public string text="";public int fontSize;public TextAnchor alignment;public Font? font;
@@ -233,3 +236,34 @@ namespace KingArt.Entities{public class PuppetFactory{
     public static PuppetFactory Instance=new();public Assets.Code.Entities.EntityService EntityService=new();public Dow.Pool.ModelFactory _modelFactory=new();
 }}
 namespace KingArt.Cameras.RTS{public class RTSCamera {public Camera MainCamera=new();}}
+
+namespace UnityEngine {
+    public class Rect{public float width=81,height=145;}
+    public static class ImageConversion{
+        public static bool LoadImage(Texture2D t,Il2CppStructArray<byte> bytes)=>bytes.Length>20&&bytes[0]==137&&bytes[1]==80;
+    }
+}
+namespace KingArt.UI.DataBindingItems.InGameHud.InfoCard {
+    public class InfoCardViewModel{
+        public int _battleSlotId=1,_mainSelectionEntityId=0;
+        public EntityType _entityType=EntityType.Unit; public bool ShowInfoCard=true;
+        public string EntityName="",EntityRole="",EntityDescription="";
+    }
+}
+namespace Assets.Code.UI.com.kingart.dow.ui.MVVM {
+    public class ContextMenuAnimatedPortraitBinding {public UnityEngine.UI.RawImage TargetImage=null!;}
+}
+namespace KingArt.UI.DataBindingItems.InGameHud {
+    public class SelectedEntityContextMenuViewModel{public InfoCard.InfoCardViewModel InfoCardModule=new();}
+    public class UnitCardModuleViewModel{
+        public int _owningBattleSlot=1;
+        public UnitCardQuickSelectionViewModel UnitUnGroups=new();
+        public List<UnitCardQuickSelectionViewModel> UnitGroups=new();
+    }
+    public class UnitCardQuickSelectionViewModel {public List<UnitCardViewModel> Units=new();}
+    public class UnitCardViewModel{
+        public int EntityId=0,BattleSlotId=1;
+        public RectTransform RectTransform=null!;
+        public T? TryCast<T>()where T:class=>this as T;
+    }
+}

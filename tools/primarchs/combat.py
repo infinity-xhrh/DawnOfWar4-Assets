@@ -8,7 +8,7 @@ from mathutils.bvhtree import BVHTree
 out=work/'out';out.mkdir(exist_ok=True)
 def blend(a,b,x):
  x=sat((x-a)/(b-a));return x*x*(3-2*x)
-def weights(c,name,p,parent):
+def weights(c,name,p,parent,root=-1.):
  # Two-influence skinning. Armour remains rigid, cloth, chain, feather and
  # plume motion is smoothly attenuated at their roots.
  x,y,z=p;second=parent;amount=0.
@@ -16,7 +16,16 @@ def weights(c,name,p,parent):
   if parent in ('R_wing','L_wing'):
    elbow,carpal,tail=[parent[0]+'_'+k for k in ('elbow_wing','pinions','bladelets')]
    u=abs(x)+.081*(min(3.82,max(2.37,z))-2.57)
-   if 'fan 0'in name or ('fan 1'in name and u>.925):
+   if root>=0:
+    # Continuous across feather roots, rigid across each individual vane.
+    # The previous X-coordinate threshold split a single feather between two pivots.
+    if root<.152:
+     parent=carpal;second=tail;amount=blend(2.678,1.083,z)*(.9+.1*blend(.15,.065,root))
+    elif root<=.68:
+     parent=elbow;second=carpal;amount=1.-blend(.151,.677,root)
+    else:
+     second=elbow;amount=1.-blend(.677,.997,root)
+   elif 'fan 0'in name or ('fan 1'in name and u>.925):
     parent=carpal;second=tail;amount=blend(2.68,1.127,z)
    elif u>.607:
     parent=elbow;second=carpal;amount=blend(.607,.925,u)
@@ -61,7 +70,7 @@ def reduce(ob,c,factor):
 def prune(ob,level):
  # Far levels do not spend the budget on isolated bolt heads smaller than a pixel.
  bm=bmesh.new();bm.from_mesh(ob.data)
- limit=(.034 if level==1 else .086)
+ limit=(.038 if level==1 else .093)
  if 'hair' in ob.name or 'blade'in ob.name:limit*=.62
  remove=[]
  for v in bm.verts:
@@ -81,11 +90,15 @@ def prune(ob,level):
 def near(ob,c):
  f=ob['reduction']*1.06
  n=ob.name
- if 'wing ' in n:f*=1.44
- if 'hair' in n:f*=.91
- if 'Head · portrait'in n:f= .672
+ if 'wing ' in n:f*=1.39 if 'fan' in n else 1.13
+ if 'Backpack' in n:f*=1.228
+ if 'bracer' in n or 'pauldron joint' in n:f*=.86
+ if 'hair' in n:f*=1.161
+ if 'Head · portrait'in n:f=.506 if c=='K' else .794
  if 'blade' in n:f=.561
- if 'Cape' in n:f=.327
+ if 'Cape' in n:f=.357
+ if 'honour guard' in n:f=.82
+ if 'wing · mantle' in n:f=.402
  return min(.824,f)
 def armature(c,root,col):
  data=bpy.data.armatures.new(c+'.Rig')
@@ -104,8 +117,9 @@ def armature(c,root,col):
   if ob.type!='MESH':continue
   pa=ob['anchor'];name=ob.name.split('Figure.',1)[1]
   values=collections.defaultdict(list)
+  attr=ob.data.attributes.get('FeatherRoot')
   for v in ob.data.vertices:
-   a,b,r=weights(c,name,v.co,pa);values[(a,65535-r)].append(v.index)
+   a,b,r=weights(c,name,v.co,pa,attr.data[v.index].value if attr else -1.);values[(a,65535-r)].append(v.index)
    if r:values[(b,r)].append(v.index)
   for (bone,k),ids in values.items():
    group=ob.vertex_groups.get(bone)or ob.vertex_groups.new(name=bone)
@@ -138,7 +152,7 @@ def corners(obs,c,mats):
   me=ob.data;me.calc_loop_triangles()
   name=ob.name.split('Figure.',1)[1]
   slots=[pal[m]for m in me.materials]
-  used={};verts=me.vertices
+  used={};verts=me.vertices;attr=me.attributes.get('FeatherRoot')
   for t in me.loop_triangles:
    s=slots[t.material_index];indices=[]
    if t.area<=1.e-11:continue
@@ -155,7 +169,7 @@ def corners(obs,c,mats):
     ind=used.get(key,-1)
     if ind<0:
      p=v.co.copy()
-     a,b,w=weights(c,name,p,ob['anchor'])
+     a,b,w=weights(c,name,p,ob['anchor'],attr.data[j].value if attr else -1.)
      ind=len(points);used[key]=ind;points.append([p,n,ids[a],ids[b],w,s,0])
     indices.append(ind)
    tri.append(tuple(indices))
@@ -183,7 +197,19 @@ def shade(points,tri,count):
   t[6]=cache[idx]
 def write_lod(f,c,meshes,pal,level):
  pts,tris,parts=corners(meshes,c,pal)
- shade(pts,tris,11 if level==0 else 6)
+ shade(pts,tris,19 if level==0 else 8)
+ # Bake a restrained vertical glaze on contiguous surfaces. Keep armour readable
+ # at the mid LOD, with no frame-random or screen-dependent data.
+ for p in pts:
+  sw=pal[p[5]].name
+  v,n=p[0],p[1];ao=p[6]
+  if sw.startswith(('Tress','Portrait')):vital=.93+.07*max(n.z,0);p[6]=round(max(44,ao*vital))
+  elif 'IX | Icy' in sw or 'IX | White' in sw or 'IX | Lilac' in sw:
+   p[6]=min(255,round(max(79,ao*.90+4+19*sat((v.z-1.0)/2.1))))
+  elif sw.startswith('V | Silk'):
+   p[6]=round(max(30,min(255,ao*(.85+.106*max(0,n.z)+.032*sin(17*v.x+4*v.z)))))
+  elif pal[p[5]].metallic>.2:
+   p[6]=round(max(24,ao*(.932+.055*n.z+.012*sin(v.x*47.+v.z*25.+v.y*14.))))
  counts=collections.Counter(v[2] for v in pts)
  info=dict(lod=level,verts=len(pts),tri=len(tris),parts=parts,influences={k:counts[i] for i,k in enumerate(BONE)},
    dual=sum(0<v[4]<65535 for v in pts))
@@ -220,7 +246,7 @@ def bake(e,c,root,col):
     for ob in meshes:
      dup=ob.copy();dup.data=ob.data.copy();col.objects.link(dup)
      prune(dup,i)
-     reduce(dup,c,([1,.432,.186][i])*(1.33 if 'blade'in ob.name or 'wing 'in ob.name else 1))
+     reduce(dup,c,([1,.422,.177][i])*(1.22 if 'blade'in ob.name or 'wing 'in ob.name else (.69 if 'Head ·' in ob.name else 1)))
      obs.append(dup)
    meta['levels'].append(write_lod(f,c,obs,palette,i))
    if i:

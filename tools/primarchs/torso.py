@@ -22,6 +22,18 @@ def pack(code,p,angle):
    pole(q,tip,28.1,steel,24.43,n=27,edge=2.)
    for z,r,m in [(21,28.77,dec),(49,24.71,gun),(59,26.79,bright)]:pole(q+v*(z-2),q+v*(z+2),r,m,n=26,edge=.72)
    pole(tip,tip+v*1.4,22.88,carbon,n=26)
+   # Recess a vent between the outer heat fins. The metal tube is mostly
+   # hidden in top view, so also give each engine a readable shoulder cap.
+   with frame(q+v*38.5,align(v)):
+    for i in range(14):
+     a=tau*i/14.
+     with frame((26.8*cos(a),26.8*sin(a),0),(0,0,360*i/14)):
+      cube(O,(4.1,4.16,14.81),gun if i%2 else slate,.83)
+    for n in (-9.8,9.8):loop((0,0,n),28.5,28.5,1.61,dec,n=20)
+   with frame(q+V((0,32.5,3)),(-90,0,0)):
+    band(O,14.1,5,dec,14.1,n=18)
+    band((0,0,3.6),11.7,3.05,carbon,11.7,n=18)
+    for j in range(-2,3):cube((0,j*3.9,5.3),(20.2-2.1*abs(j),1.75,1.87),steel,.51)
    with frame(tip+v,align(v)):
     for k in range(-3,4):
      l=sqrt(20**2-(5*k)**2)
@@ -99,9 +111,16 @@ def pauldron(code,side,pos,rotation,sc=1):
    for s in (-1,1):
     curl(a,.72*s,2,.841,55,s,1.94,ivory)
     trimline(a,[(.83*s,-31),(.59*s,-27),(.34*s,-29),(0,-32)],1.23,bright)
-   with frame((0,-61,4),(3,0,0)):
-    omega((0,-2.,-3),1.68,(0,-9,0),ivory,darkgold)
-    scrollplate((1,-9.3,16.56),1.34,-13)
+   # A protected open U, set lower than the banner. The banner is a separate
+   # shell so its flat vellum and angled gold pegs survive edge collapse.
+   with piece('Shoulder '+str(side)+' · honour guard',rate=.72):
+    with frame((0,-63.41,1),(2,0,0)):
+     omega((0,-2.33,-6.88),1.49,(0,-5,0),ivory,darkgold)
+     scrollplate((0,-5.12,20.14),1.356,-11,'ULTRAMAR'if side>0 else'MACRAGGE')
+     for d in (-1,1):
+      with frame((d*26.28,0,19.77+d*4.86),(0,-11,0)):
+       pole((0,8,0),(0,-4,0),3.08,bronze,n=9)
+       orb((0,-4.87,0),2.16,bright,8)
    with frame((side*57,0,-4),(0,0,side*90)):
     relief_wings((0,-2,0),.891,(0,0,0),'bird',fold=18.5)
    with frame((0,60,1),(0,0,180)):
@@ -113,6 +132,16 @@ def pauldron(code,side,pos,rotation,sc=1):
   elif code=='S':
    for sg in (-1,1):
     curl(a,.557*sg,0,1.11,62,-sg,1.96,bright)
+   # Edge treatment must also read from the RTS top view. Rays converge
+   # around a single faceted ruby, leaving the lion mask clear below.
+   for d in (-1,1):
+    for j in range(4):
+     t=d*(.79+j*.416)
+     trimline(a,[(t,36),(t-d*.13,43),(t-d*.26,51),(t-d*.44,55)],1.55,darkgold,3,1.2)
+     trimline(a,[(t,36),(t-d*.13,43),(t-d*.26,51),(t-d*.44,55)],.93,bright,3,2.46)
+   with frame((-5*side,0,59)):
+    band(O,11,4.2,bronze,8,n=16)
+    orb((0,0,2.3),(7.83,8.54,5.6),ruby,12)
    with frame((0,-61,0)):
     if side>0:
      # Mask of the lion with layered mane, open mouth and sculpted teeth.
@@ -236,7 +265,15 @@ def cuirassG(pos):
     with frame((s*60,-1,-58-j*3.75),(0,0,s*72)):
      cube(O,(30,21,3.5),steel if j%3==1 else gun,.54)
   relief_wings((0,-60.77,7),1.349,None,'bird',gold,bright,16.3)
-  omega((0,-57,30.4),.786,(5,0,0),gold,darkgold)
+  omega((0,-57,30.4),.806,(5,0,0),bright,darkgold)
+  for s in (-1,1):
+   for j in range(4):
+    t=.24+j*.068
+    a=v(s*t,24+j*1.93,2.52)
+    b=v(s*(t+.108),28+j*2.61,3.45)
+    bladepath([a,(a+b)*.5-Y*.81,b],[.28,1.89,.043],.91,gold,bright,Z,steps=3)
+   path=[(s*9,-61,-6),(s*14,-61.44,-10),(s*21,-60.72,-14),(s*25,-59.37,-11)]
+   sweep(path,[.39,1.62,1.28,.057],bright,8,3)
   relic((45,-47,22),1.38,(-11,11,12),42)
 def torsoG():
  corset('G',(-5,12,401),-12,1.02)

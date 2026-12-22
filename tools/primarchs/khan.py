@@ -4,8 +4,8 @@ from heads import portrait
 from torso import *
 from weapons import *
 from diorama import disk,crag,slab,tuft,olive,straw,copperplate
-oxblood=make('V | Oxblood velvet lining','450D18',.06,.61,grain=.18)
-scarlet=make('V | Silk of Chogoris','AD182B',.095,.536,grain=.32)
+oxblood=make('V | Oxblood velvet lining','390D19',.009,.84,grain=.18)
+scarlet=make('V | Silk of Chogoris','801623',.006,.901,grain=.32)
 wolf=make('V | Wolf fur','797069',.04,.78,grain=.23)
 wolf2=make('V | Silver-tipped wolf fur','D4C9B6',.04,.62,grain=.32)
 sand=make('Scenery | Old ivory','C9A785',.25,.45,grain=.57)
@@ -26,17 +26,39 @@ def cape():
    else:
     x=(v-t)/(1-t)
     q=b.lerp(c,x);q+=V((41,-32,-14))*sin(pi*x);normal=V((.94,-.38,.13))
-   R=sin(v*tau*3.+u*.87)+.281*sin(v*tau*5.+u*1.32)+.17*sin(v*tau*9.-u*2)
+   R=sin(v*tau*3.+u*.87)+.53*sin(v*tau*7.7-.88*u)+.281*sin(v*tau*5.+u*1.32)+.17*sin(v*tau*9.-u*2)
    q+=V((.32,1.,.31))*R*(6.+18.*u)*sin(pi*v)**.41
-   q+=V((6.,3.,11.))*sin(2.3*pi*v+.77)*(u**2)
+   q+=V((6.,3.,11.))*sin(2.3*pi*v+.77)*(u**2)+V((-9,13,20))*sin(7*pi*v+1.73*u)*u*u
    return q+normal*side
-  U,W=(34,66)if micro else(17,32);rings=[]
+  U,W=(42,96)if micro else(25,63);rings=[]
   for i in range(U+1):
    u=i/U
    rings.append([P(u,j/W,1.56) for j in range(W+1)]+[P(u,j/W,-1.56) for j in reversed(range(W+1))])
-  stitch(rings,scarlet,bands=lambda i,j:scarlet if j<W else oxblood)
+  stitch(rings,scarlet,bands=lambda i,j:oxblood if j>=W or j<=round(W*.047) or j>=round(W*.925) or i>=U*.94 else scarlet)
+  # Twin lightning inlays will still read at RTS distance if a small
+  # thread disappears from the silk brocade under the silhouette.
   for sign in (-1,1):
-   for u,r,m in [(.998,3.57,darkgold),(.992,1.45,bright),(.968,3.3,gold),(.949,1.47,bright)]:
+   for u,v,sz in [(.653,.445,1.43),(.691,.182,.73)]:
+    coords=[(-.139,-.025),(-.009,.041),(-.017,-.011),(.114,.032)]
+    # Subdivide the lightning at the silk surface so its centre cannot
+    # disappear into the deep folds. The two borders follow the same path.
+    q=[];width=[]
+    for j in range(3):
+     for h in np.linspace(0.,1.,7,endpoint=False):
+      a,b=mix(V(coords[j]),V(coords[j+1]),h)
+      q.append(P(u+a*sz,v+b*sz,sign*3.18))
+      width.append(mix([.74,8.3,7.05,.44][j],[.74,8.3,7.05,.44][j+1],h))
+    q.append(P(u+coords[-1][0]*sz,v+coords[-1][1]*sz,sign*3.18));width.append(.24)
+    sweep(q,width,darkgold,8,1)
+    sweep([a+V((0.,sign*3.1,0.))for a in q],[t*.79 for t in width],ivory,8,1)
+   for t in (.866,.906):
+    sweep([P(t,v,sign*2.18) for v in np.linspace(.098,.671,46)],1.89,bronze,7,1)
+  # Broad backing seam for the gold meander and a pair of fine selvedges.
+  for sign in (-1,1):
+   for v in (.072,.831):
+    sweep([P(u,v,sign*2.58) for u in np.linspace(.17,.87,22)],2.15,oxblood,7,2)
+    sweep([P(u,v,sign*3.81) for u in np.linspace(.17,.87,22)],1.17,bronze,6,2)
+   for u,r,m in [(.998,3.57,darkgold),(.992,1.45,bright),(.968,4.42,gold),(.949,2.31,bright)]:
     sweep([P(u,v,sign*1.98)for v in np.linspace(0,1,53)],r,m,7,2)
    for u in [.876,.896]:
     sweep([P(u,v,sign*1.7)for v in np.linspace(.08,.732,39)],1.61,bronze,7,2)
@@ -49,6 +71,9 @@ def cape():
   with frame(P(.881,.907,3),(17,13,20)):
    streak(O,1.16,(0,-13,0),bright,carbon)
   for side in (1,-1):
+   for i in range(6):
+    pts=[P(.38+i*.068+x,.939+v,3.72*side) for x,v in [(0,0),(.019,-.018),(.039,-.004),(.019,.012),(0,0)]]
+    sweep(pts,1.32,bright,6,2)
    teethplate(P(.912,.32,4.7*side),24,(0,0,180 if side>0 else 0))
   p=P(.982,.70,0)
   loop(p,18,18,2.36,bright,(90,13,34),n=20)
@@ -59,6 +84,8 @@ def jacket():
   rows=[(-64,54,43),(-45,56,43),(-29,65,49),(-9,72,53),(18,74,55),(45,63,48),(60,43,36)]
   profile(rows,carbon,n=35,k=2.41)
   v=wrap(rows)
+  from regalia import gorget_v
+  gorget_v(v)
   for j in range(5):
    t=10.-14*j
    ringrow(v,t,2.1,bronze,.11)
@@ -93,7 +120,7 @@ def jacket():
  with piece('Aegis · fur and straps',rate=.177):
   for s in (-1,1):
    seq=[(-10+s*42,68,602),(-20+s*39,33,620),(-28+s*40,-15,612),(-42+s*48,-45,590),(-41+s*46,-51,557),(-33+s*49,-37,516),(-28+s*51,-22,488)]
-   seq=list(map(V,seq));furpath(seq[:4],9.79,wolf,wolf2,91)
+   seq=list(map(V,seq));furpath(seq[:4],12.91,wolf,wolf2,91)
    tip=[p-Y*10 for p in seq]
    sweep(tip,6.97,leather,10,6,.59,guide=X)
    for k in (-1,1):sweep([q+X*6*k-Y*2 for q in tip],1.63,bronze,7,4)

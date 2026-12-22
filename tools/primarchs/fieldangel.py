@@ -4,7 +4,20 @@ def tresses():
  from heads import locks,strand,laurel
  warm=(strand[0],strand[1],strand[2]);light=(strand[1],strand[7],strand[2])
  rng=random.Random(4731)
- orb((0,7,17),(26.8,32.7,28.7),strand[0],32)
+ orb((0,6.1,16.8),(26.8,32.7,28.7),strand[0],32)
+ # Overlapping locks cross the crown and curl back behind the temples.
+ # Keep the part over the centre of the laurels, no exposed scalp above it.
+ for i in range(-5,6):
+  t=i/5.0
+  x=t*11.4;z=abs(t)
+  p=[(x*.33,-25.8,24.1+z*1.4),(x*.62-1.3,-22.4,34.8+z*1.1),
+     (x-2.2,-13,42.6-3.2*z),(x+.62,0,46.65-1.9*z),
+     (x+3.7,12.5,46.9-2.1*z),(x+4.43,24.2,42.1-z),
+     (x+3.7,31.8,36.3),(x*.86,40,27.5)]
+  locks(p,[.19,2.13,2.44,2.36,2.65,2.93,2.46,.06],light if i in (-4,1,3)else warm,X,2,3)
+ for i in (-1,1):
+  locks([(i*1.9,-27,27),(i*7,-26,36),(i*15,-22,40),(i*22,-18,31),(i*25.6,-17,17),(i*24,-21,7),(i*22.94,-21.6,4.2)],
+        [.11,2.2,2.62,2.78,2.2,1.65,.056],warm,X,2,4)
  # Centre-parted hair brushed above a close laurel, then falling in loose
  # waves against the gorget. Follow the curve of the skull over the temples.
  for side in (-1,1):
