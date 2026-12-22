@@ -1,0 +1,3 @@
+d857a6e18b77dd9eae225cfee4e475735f4bcf1553dc65fe7dd9aa24c6259d1a  F2SelectAll-1.0.0.zip
+ec736abaca98ab0dff66d573cd2f34e2e0ed6af0c20fe00cc099d3343b2020ff  BepInEx/plugins/F2SelectAll/F2SelectAll.dll
+63a377009c3b982679b9428f1aae6062495a86475e3255411462c50dfee8bc31  使用说明.txt
