@@ -1,1 +1,4 @@
-3b85a8337706d4059ed12ca182bd74ab4dd5d6d6368ef5d4b1963083fddf4782  dist/BepInEx/plugins/Solemnace/Trazyn.dll
+f4f753fc1ab4999a3a9ff82b673090589be146d8abc6d825f48f2bd0e4545cb8  dist/BepInEx/plugins/Solemnace/bust.png
+9a48aeb7cc6803c4da87573e51ceb7347d64ded68f1906cf7ad6c395705176bf  dist/BepInEx/plugins/Solemnace/portrait.png
+8f21eedd09ab3b2e356bdab4d504e6468cc450dbdc1e0c7e2bd3b14c97f7300d  dist/BepInEx/plugins/Solemnace/Solemnace.mesh
+ed8ad042c37e4b9fb37ab9b220a49cba08d43c22770a205ce71db2d2b21e7ecc  dist/BepInEx/plugins/Solemnace/Trazyn.dll

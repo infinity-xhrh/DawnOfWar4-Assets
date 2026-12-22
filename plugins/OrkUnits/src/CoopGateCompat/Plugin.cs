@@ -10,10 +10,10 @@ using Cart=MekGunz.Plugin;
 
 namespace CoopGateCompat;
 
-[BepInPlugin("local.dow4.coopgate","Coop Gate Compat","2.0.2")]
+[BepInPlugin("local.dow4.coopgate","Coop Gate Compat","2.0.3")]
 [BepInProcess("DawnOfWar4.exe")]
-[BepInDependency("local.dow4.unitfoundry","2.0.2")]
-[BepInDependency("local.orks.mekgunz","2.0.2")]
+[BepInDependency("local.dow4.unitfoundry","2.0.3")]
+[BepInDependency("local.orks.mekgunz","2.0.3")]
 public sealed class Plugin:BasePlugin
 {
     static ManualLogSource log;
@@ -37,7 +37,7 @@ public sealed class Plugin:BasePlugin
             h.Patch(AccessTools.Method(typeof(ServiceGame),"CleanUp",Type.EmptyTypes),prefix:new HarmonyMethod(typeof(Plugin),nameof(End)));
             h.Patch(AccessTools.Method(typeof(Game),"UnloadBattle",Type.EmptyTypes),postfix:new HarmonyMethod(typeof(Plugin),nameof(End)));
             h.Patch(setup,prefix:new HarmonyMethod(typeof(Plugin),nameof(Prepare)){priority=Priority.High});
-            log.LogInfo($"Coop v2.0.2 ready | Game.SetupBattle | maps={Policy.Maps.Length}");
+            log.LogInfo($"Coop v2.0.3 ready | Game.SetupBattle | maps={Policy.Maps.Length}");
         }catch(Exception ex){log.LogError("Coop startup failed: "+ex);}
     }
 
@@ -54,7 +54,7 @@ public sealed class Plugin:BasePlugin
                 Mork.StartBattle(__instance);
                 Cart.StartBattle();
             },Cart.StopBattle,Mork.StopBattle);
-            if(lifecycle.Active)log.LogInfo("Coop v2.0.2 ACTIVE | Morkanaut + Mek Gunz | "+scene);
+            if(lifecycle.Active)log.LogInfo("Coop v2.0.3 ACTIVE | Morkanaut + Mek Gunz | "+scene);
         }catch(Exception e){
             log.LogError("Coop setup failed. Stop the match and compare logs. "+e);
             End();
@@ -64,7 +64,7 @@ public sealed class Plugin:BasePlugin
     static void End()
     {
         try{
-            if(lifecycle.Active)log.LogInfo("Coop v2.0.2 unloading both production options");
+            if(lifecycle.Active)log.LogInfo("Coop v2.0.3 unloading both production options");
             lifecycle.Stop(Cart.StopBattle,Mork.StopBattle);
         }catch(Exception e){log.LogError("Coop cleanup failed. Restart required. "+e);}
     }

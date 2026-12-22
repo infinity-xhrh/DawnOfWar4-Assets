@@ -1,4 +1,4 @@
 <Project Sdk="Microsoft.NET.Sdk">
  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
- <ItemGroup><Compile Include="../CoopGateCompat/Policy.cs;../CoopGateCompat/Pair.cs" /></ItemGroup>
+ <ItemGroup><Compile Include="../CoopGateCompat/Policy.cs;../CoopGateCompat/Pair.cs;../UnitFoundry/HullSurface.cs;../MekGunz/HullSurface.cs" /></ItemGroup>
 </Project>

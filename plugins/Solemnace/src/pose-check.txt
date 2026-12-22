@@ -1,0 +1,14 @@
+poses 932 duration 16.24639892578125
+grip separation 0.0
+shaft y min 0.082 frame 31 max 2.203 below zero 0
+shaft clearance Spine min 0.253 frame 620 max 0.901 below zero 0
+shaft clearance Mask min 0.645 frame 455 max 1.217 below zero 0
+shaft clearance Pelvis min 0.250 frame 606 max 0.924 below zero 0
+shaft clearance Tibia1 min 0.122 frame 582 max 1.278 below zero 0
+shaft clearance Tibia-1 min 0.886 frame 508 max 1.970 below zero 0
+shaft clearance Hand-1 min 1.241 frame 435 max 1.786 below zero 0
+Foot1 vs ground min 0.018 frame 743 max 0.285 below zero 0
+Foot-1 vs ground min 0.022 frame 809 max 0.301 below zero 0
+Apron vs ground min 0.067 frame 266 max 0.155 below zero 0
+Mantle vs ground min 0.046 frame 118 max 0.048 below zero 0
+OK

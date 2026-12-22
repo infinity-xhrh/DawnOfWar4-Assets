@@ -1,0 +1,27 @@
+nec_lychguard_hyperphaseswd default_move_F duration 0.833s fps 60.0 root displacement [0. 0. 0.]
+  hips range xyz [0.122 0.157 0.058] peak z 0.633s peak y 0.067s
+  grip range xyz [0.091 0.07  0.293] peak z 0.250s peak y 0.667s
+  R_ankle_JNT range xyz [0.047 0.219 1.683] peak z 0.633s peak y 0.317s
+  L_ankle_JNT range xyz [0.044 0.307 1.679] peak z 0.200s peak y 0.750s
+  R_knee_JNT range xyz [0.076 0.414 0.771] peak z 0.617s peak y 0.517s
+nec_warrior default_move_F duration 2.000s fps 60.0 root displacement [0. 0. 0.]
+  hips range xyz [0.098 0.113 0.051] peak z 0.500s peak y 1.950s
+  grip range xyz [0.106 0.136 0.103] peak z 1.850s peak y 1.550s
+  R_ankle_JNT range xyz [0.092 0.235 1.264] peak z 0.500s peak y 1.317s
+  L_ankle_JNT range xyz [0.099 0.258 1.299] peak z 0.983s peak y 1.683s
+  R_knee_JNT range xyz [0.139 0.405 0.61 ] peak z 1.417s peak y 1.400s
+nec_chronomancuniq SG_HI_HI duration 2.117s fps 60.0 root displacement [0. 0. 0.]
+  hips range xyz [0.528 0.779 1.492] peak z 1.183s peak y 1.467s
+  grip range xyz [1.72  1.812 1.991] peak z 1.233s peak y 1.400s
+  staff socket range xyz [2.552 2.653 2.178] peak z 1.217s peak y 1.367s
+  peak speed at 1.233s, 34.28 units/s
+nec_chronomancuniq SG_HI_HI_var01 duration 2.833s fps 60.0 root displacement [0.   0.   0.04]
+  hips range xyz [0.    0.    1.027] peak z 1.133s peak y 0.000s
+  grip range xyz [2.033 1.528 1.524] peak z 1.317s peak y 1.683s
+  staff socket range xyz [6.347 4.46  5.07 ] peak z 1.317s peak y 1.617s
+  peak speed at 1.233s, 82.43 units/s
+nec_chronomancuniq SH_HI_HI duration 1.683s fps 60.0 root displacement [0. 0. 0.]
+  hips range xyz [0.232 0.675 0.801] peak z 1.100s peak y 0.000s
+  grip range xyz [0.744 0.786 2.109] peak z 0.600s peak y 0.300s
+  staff socket range xyz [1.179 1.674 2.559] peak z 0.650s peak y 0.117s
+  peak speed at 0.733s, 31.81 units/s

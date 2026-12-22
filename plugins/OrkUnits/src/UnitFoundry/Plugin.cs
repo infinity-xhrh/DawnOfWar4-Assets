@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace UnitFoundry;
 
-[BepInPlugin("local.dow4.unitfoundry","Unit Foundry","2.0.2")]
+[BepInPlugin("local.dow4.unitfoundry","Unit Foundry","2.0.3")]
 [BepInIncompatibility("local.orks.redmork")]
 public sealed class Plugin:BasePlugin
 {
@@ -19,7 +19,7 @@ public sealed class Plugin:BasePlugin
     public override void Load()
     {
         Msg=Log;
-        Log.LogInfo("Waiting for Coop Gate Compat 2.0.2.");
+        Log.LogInfo("Waiting for Coop Gate Compat 2.0.3.");
     }
     public static void Bind()
     {

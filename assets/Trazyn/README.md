@@ -1,27 +1,35 @@
-# 塔拉辛 · Solemnace 雕塑阶段稿
+# 无尽者塔拉辛 · 可编辑模型与动作工程
 
-[仓库首页](../../README.md)　·　[研究插件 Solemnace 1.0.0](../../plugins/Solemnace/)　·　[文件校验](SHA256SUMS.txt)
+[仓库首页](../../README.md)　·　[安装插件 Solemnace 1.3.0 与完整玩法](../../plugins/Solemnace/README.md)　·　[审查与验证记录](../../plugins/Solemnace/src/REVIEW.md)　·　[文件校验](SHA256SUMS.txt)
 
-![塔拉辛持湮灭杖的展示渲染](previews/proof.png)
+![塔拉辛持无情湮灭杖的最终渲染](previews/Trazyn.png)
 
-太空死灵无尽者塔拉辛（Trazyn the Infinite）的 Blender 阶段稿。画面是独立的展示雕塑：青绿漆与黑曜石色甲片、古金纹饰、甲虫徽记、骨色胸腹甲与垂饰，一手持泛绿光的湮灭杖，立于圆形展台。它是模型与渲染成果，**不是游戏内已实装的可动单位**；对应的 Solemnace 插件目前只做到数据探查，详见下方边界。
+太空死灵无尽者塔拉辛（Trazyn the Infinite）的 **1.3.0 成品工程**。青绿漆与黑曜石色甲片、古金纹饰、骨色胸腹甲与垂饰，手持泛绿光的无情湮灭杖。与 2026-12-21 的阶段稿不同，这一版角色已在游戏的单人遭遇战中作为可招募英雄运行；本目录保留可继续编辑的美术工程、三档网格制作脚本和成品预览，完整可编译插件源码在 [plugins/Solemnace/src/](../../plugins/Solemnace/src/)。
 
-## 工程文件
+## 工程与预览
 
 | 路径 | 说明 |
 | --- | --- |
-| [`model/Trazyn.blend`](model/Trazyn.blend) | Blender 最终阶段稿，含角色分件、材质、灯光、正交相机、圆形展台与场景。 |
-| [`previews/proof.png`](previews/proof.png) | Blender Cycles 展示渲染的阶段预览图。 |
-| [`source/sculpt.py`](source/sculpt.py) | Blender Python 生成脚本：从空场景生成网格分件、材质、父子关节关系、展台、相机和照明，打包保存 `.blend` 并设置渲染输出。 |
+| [`model/Trazyn.blend`](model/Trazyn.blend) | Blender 5.2 可编辑角色工程。第一个集合为角色、独立分件和材质，第二个集合为棚拍灯光、相机与底座；底座不随角色进入游戏。 |
+| [`model/MotionStudy.blend`](model/MotionStudy.blend) | 动作回放工程：来自测试局实际关节旋转，移除地图位移与整体朝向，打开后按空格播放，便于观察脚步、握杖、前饰与披风。 |
+| [`previews/Trazyn.png`](previews/Trazyn.png) | 最终高分辨率角色渲染。 |
+| [`previews/portrait.png`](previews/portrait.png)、[`previews/bust.png`](previews/bust.png) | 游戏内独立头像与半身像的原创立绘。 |
+| [`previews/trial-final.png`](previews/trial-final.png) | 最终回归测试的单人遭遇战实机画面（Debug 构建；试验程序补过支配力，正式版不会）。 |
 
-## 重新生成
+## 制作与打包
 
-脚本面向 Blender 5.x，用 Blender 的 Python 执行；第 5 行的 `D=Path(r'E:/SteamLibrary/steamapps/common/DawnOfWar4/Trazyn')` 是原制作机的输出目录，运行前改到自己的新目录。脚本假定当前场景为空（`assert not list(S.objects)`），建议用 `blender -b --factory-startup -P source/sculpt.py`；它会保存同名 `Trazyn.blend` 并渲染 `Trazyn.png`。仓库中的预览名为 `proof.png`，是本次阶段成果的留档；重跑时不要把输出写回并覆盖自己的原件。
+`source/` 是便于随模型查看的脚本副本；数据文件、完整可运行相对布局和验证记录在 [plugins/Solemnace/src/](../../plugins/Solemnace/src/)，重跑时以该整理源码包为准。
 
-生成一次的中间网格与最终 `.blend` 已在工程中；不依赖 BepInEx、游戏程序集或游戏原始资源包。`rig.py`、`catalog.py`、`api.py` 等另一批只在本机用于查询死灵单位/骨架与游戏索引的研究草稿没有收入本目录，也不影响打开或重建这份纯程序生成的雕塑。
+- [`source/sculpt.py`](source/sculpt.py)：在空场景程序化生成角色分件、材质、分组关系、展台、照明与相机。它按 Blender 5.x 编写；运行前按自己的输出目录和 Blender 配置调整。
+- [`source/pack.py`](source/pack.py)：从已打开的工程读取网格、分件及环境遮蔽，写出三档 SOL4 游戏网格 `Solemnace.mesh`。
+- [`source/verify.py`](source/verify.py)：与同目录的 `Solemnace.mesh` 核对 SOL4 版本、18 个分组、3 个 LOD、材质坐标、索引与退化三角形。本次在整理源码包中重跑输出：三档分别为 **132314、100542、26904** 个三角形，退化三角形为 0，结果 `OK`。
+- [`source/motionread.py`](source/motionread.py)：仅在原制作机读取本地 Unity 动作作节奏和位移分析，报告不导出原版动画轨道；它依赖 `UnityPy` 和玩家自己的游戏资源，不在仓库内。测量摘要见 [motion-review.txt](../../plugins/Solemnace/src/motion-review.txt)。
+- [`source/playback.py`](source/playback.py)、[`source/checkpose.py`](source/checkpose.py)：从本模组测试局记录的 `study.bin` 生成动作工程，并对 `movement.bin` 的 932 帧姿势核对握点、杖杆间隙与脚/下摆离地。本次重跑 `checkpose.py movement.bin`：握点偏差 0，杖杆/下摆离地检查无负值，结果 `OK`。
 
-## 与游戏的当前关系
+游戏实际加载的是 [Solemnace 运行目录](../../plugins/Solemnace/dist/BepInEx/plugins/Solemnace/) 中的 `Trazyn.dll`、`Solemnace.mesh`、`portrait.png` 与 `bust.png`。全部整理后的源码、动作数据、预览及测试记录也保存在 [plugins/Solemnace/src/](../../plugins/Solemnace/src/)；旧 1.0.0 的模型阶段稿已由本目录替换。
 
-当前未完成：将工程转换为游戏网格/材质与骨架、导入单位、武器或生产栏注册、动画、平衡和联机校验。因此本目录提供的是可继续开发的模型原件与预览；[Solemnace 插件](../../plugins/Solemnace/README.md) 是同一研究方向的原型脚手架，不应被当作已完成的塔拉辛模组安装说明。
+## 游戏内边界
 
-非官方玩家同人作品；Warhammer、Necron、Trazyn 及相关名称归 Games Workshop 等权利方。仓库不包含游戏原始模型、贴图包或程序集。
+Solemnace 1.3.0 只支持普通单人遭遇战。联机、战役、远征、最后一战、誓约高原和 WaveDefense 不启用塔拉辛；本机测试对手为绿皮，未实测死灵内战，未穷尽所有地图、复活、读档、连续多局与超额致命伤害。归档后的插件源码用 .NET SDK 9.0.304 重建 Release 为 0 警告、0 错误；交付的 `dist` 仍是与本机安装及发行包一致的正式二进制。详细实测、限制与调试/正式构建的区分见 [REVIEW.md](../../plugins/Solemnace/REVIEW.md)。
+
+非官方玩家同人作品；Warhammer、Necron、Trazyn 及相关名称归 Games Workshop 等权利方。仓库不包含原版游戏模型、贴图包、动作文件或程序集。

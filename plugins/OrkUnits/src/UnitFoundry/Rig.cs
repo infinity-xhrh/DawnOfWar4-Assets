@@ -182,7 +182,7 @@ internal sealed class Rig : IDisposable
             launchStand.localPosition=standOffset;
             launchRack.SetParent(launchStand,false);
             launchRack.localPosition=rackOffset-standOffset;
-            Plugin.Msg.LogInfo($"Morkanaut assembled in {timer.ElapsedMilliseconds}ms, {mounts.Count} joints, shoulder bearing, rigid launcher, {sockets.Count}/16 sockets, filtered {feet.Count} step plumes.");
+            Plugin.Msg.LogInfo($"Morkanaut assembled in {timer.ElapsedMilliseconds}ms, {mounts.Count} joints, shoulder bearing, rigid launcher, {sockets.Count}/16 sockets, footprint copies={stepConfigs.Count}/{feet.Count}.");
         }
         catch { Dispose(); throw; }
     }
@@ -343,12 +343,15 @@ internal sealed class Rig : IDisposable
 
     public void Dispose()
     {
-        Show(false);
-        if (body != null) U.Destroy(body);
         foreach(var id in feet)FootPlume.Owned.Remove(id);
+        try { Show(false); }
+        catch(Exception ex){Plugin.Msg.LogWarning("Mork renderer restore: "+ex.Message);}
+        if (body != null) U.Destroy(body);
         foreach(var item in stepConfigs){
-            if(item.foot!=null && item.foot.Config==item.copy)item.foot.Config=item.original;
-            if(item.copy!=null)U.Destroy(item.copy);
+            try {
+                if(item.foot!=null && item.foot.Config==item.copy)item.foot.Config=item.original;
+                if(item.copy!=null)U.Destroy(item.copy);
+            }catch(Exception ex){Plugin.Msg.LogWarning("Mork foot restore: "+ex.Message);}
         }
         stepConfigs.Clear();
         feet.Clear();

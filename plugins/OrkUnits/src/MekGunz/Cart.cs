@@ -36,9 +36,8 @@ internal sealed class Cart : IDisposable
         feet.Add(foot.Pointer);Dust.handlers.Add(foot.Pointer);
         var original=foot.Config;
         if(original==null)return;
-        // The cart still runs the native walker's footstep component. Its
-        // FootprintScale controls the huge ground-dirt impact; clone the
-        // config so stock walkers stay untouched.
+        // Only shrink the local footprint. This does not suppress all dust
+        // particles and must never mutate the pooled driver's shared config.
         var copy=U.Instantiate(original);
         copy.FootprintScale=.0001f;
         stepConfigs.Add((foot,original,copy));
@@ -72,7 +71,7 @@ internal sealed class Cart : IDisposable
             if(puppet.IKEventHandler?.FootHandlers!=null)
                 foreach(var f in puppet.IKEventHandler.FootHandlers)
                     AttachFoot(f);
-            Plugin.Msg.LogInfo($"Mek Gunz assembled on {owner}, muzzle={socket!=null}, renderers={stock.Length}, filtered {stepConfigs.Count}/{feet.Count} step plumes.");
+            Plugin.Msg.LogInfo($"Mek Gunz assembled on {owner}, muzzle={socket!=null}, renderers={stock.Length}, footprint copies={stepConfigs.Count}/{feet.Count}.");
         }catch{Dispose();throw;}
     }
     void Select(){
@@ -157,11 +156,15 @@ internal sealed class Cart : IDisposable
         return true;
     }
     public void Dispose(){
-        if(shown)Restore();
         foreach(var f in feet)Dust.handlers.Remove(f);
+        feet.Clear();
+        try { if(shown)Restore(); }
+        catch(Exception ex){Plugin.Msg.LogWarning("Cart renderer restore: "+ex.Message);}
         foreach(var item in stepConfigs){
-            if(item.foot!=null && item.foot.Config==item.copy)item.foot.Config=item.original;
-            if(item.copy!=null)U.Destroy(item.copy);
+            try {
+                if(item.foot!=null && item.foot.Config==item.copy)item.foot.Config=item.original;
+                if(item.copy!=null)U.Destroy(item.copy);
+            }catch(Exception ex){Plugin.Msg.LogWarning("Cart foot restore: "+ex.Message);}
         }
         stepConfigs.Clear();
         if(body!=null)U.Destroy(body);

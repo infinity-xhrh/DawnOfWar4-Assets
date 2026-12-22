@@ -148,7 +148,7 @@ internal static class Armour {
   if(metal!=null)U.Destroy(metal);
   if(normal!=null)U.Destroy(normal);
   enamel=baseTex;metal=mask;normal=dents;Paint=mat;tier=quality;
-  Plugin.Msg.LogInfo($"Armour {size}px, mip levels={baseTex.mipmapCount}, normal={dents!=null}, opaque validated={validated}/{energyValid}, depth={mat.GetFloat("_ZWrite")}, decals={mat.GetFloat("_SupportDecals")}, MV={mat.GetShaderPassEnabled("MotionVectors")}.");
+  Plugin.Msg.LogInfo($"Armour {size}px, mip levels={baseTex.mipmapCount}, normal={dents!=null}, opaque validated={validated}/{energyValid}, queues={mat.renderQueue}/{Energy.renderQueue}/{Optic.renderQueue}, depth={mat.GetFloat("_ZWrite")}, decals={mat.GetFloat("_SupportDecals")}, MV={mat.GetShaderPassEnabled("MotionVectors")}.");
  }
  static void Configure(GraphicsProfile.Options q){
   var timer=System.Diagnostics.Stopwatch.StartNew();
@@ -170,4 +170,3 @@ internal static class Armour {
   }catch(Exception ex){warned=true;Plugin.Msg.LogWarning("Quality change ignored: "+ex);}
  }
 }
-

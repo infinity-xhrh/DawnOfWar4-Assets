@@ -1,0 +1,65 @@
+PASS setup recognized=True selected=True
+PASS deployment slot=1 local=1 
+PASS registered unit_nec_trazyn_default True stats 2000 6 save=0.5 style=Melee range=0 vehicle=md_nec_trazyn attack=wpn_nec_trazyn_obliterator DPM=12000 original=0.4
+PASS ability abi_nec_trazyn_collector Active Free range=-1 cd=120 1 steps
+PASS battle commander unit_nec_trazyn_default
+PASS Solemnace attached
+PASS HQ option bdg_nec_hq_s1 unit=unit_nec_trazyn_default cost=[ResourceCost(Dominion: 50)] time=30 cond=1
+PASS HQ option bdg_nec_hq_s2 unit=unit_nec_trazyn_default cost=[ResourceCost(Dominion: 50)] time=30 cond=1
+PASS HQ option bdg_nec_hq_s3 unit=unit_nec_trazyn_default cost=[ResourceCost(Dominion: 50)] time=30 cond=1
+PASS HQ option bdg_nec_hq_s4 unit=unit_nec_trazyn_default cost=[ResourceCost(Dominion: 50)] time=30 cond=1
+PASS snap start tick=20 dom=20.376667 inprod=0 trazyn=False online=True owner=-1
+PASS no automatic commander at battle start
+PASS hq start opt unit_nec_trazyn_default oid=11 cost=[ResourceCost(Dominion: 50)] time=477.04025 status=Visible limited=True
+PASS button attempt49 ident=unit_nec_trazyn_default actor=unit_nec_trazyn_default actorOid=11 orderOid=11 clickable=True missing=True unavail=False anyUnavail=True locked=False
+PASS 49 click blocked by UI
+PASS snap after49 tick=40 dom=43.376667 inprod=0 trazyn=False
+PASS order49 blocked=True
+PASS button at50 ident=unit_nec_trazyn_default actor=unit_nec_trazyn_default actorOid=11 orderOid=11 clickable=True missing=False unavail=False anyUnavail=False locked=False
+PASS ModuleProduceUnit oid=11 ident=unit_nec_trazyn_default
+PASS snap after50 tick=54 dom=0.37666667 inprod=1 trazyn=False
+PASS production ordered
+PASS PRODUCED trazyn #390
+PASS select trazyn #390 pos=(368.6352, -65.8616) selected=True
+PASS gear spawn tag=weapon state=Installed installed=upg_nec_trazyn_obliterator waspre=True
+PASS gear spawn tag=DefaultAbility state=Installed installed=upg_nec_trazyn_ward waspre=True
+PASS gear spawn tag=equipment state=Free installed= waspre=False slotted=Invalid options=1
+PASS gear spawn  opt upg_nec_trazyn_collector status=Visible locked=TemporarilyLocked cost=[ResourceCost(Dominion: 30)]
+PASS gear spawn tag=trait state=Free installed= waspre=False slotted=Invalid options=1
+PASS gear spawn  opt upg_nec_trazyn_host status=Visible locked=TemporarilyLocked cost=[ResourceCost(Dominion: 40)]
+PASS view gallery tag=equipment entity=390 active=1 clickable=True
+PASS view host tag=trait entity=390 active=1 clickable=True
+PASS option 0 upg_nec_trazyn_collector interact=True missing=True
+PASS option 0 upg_nec_trazyn_host interact=True missing=True
+PASS view gallery option 0 upg_nec_trazyn_collector interact=True missing=False
+PASS view host option 0 upg_nec_trazyn_host interact=True missing=False
+PASS buy gallery upg_nec_trazyn_collector interact=True missing=False
+PASS collector unlocked
+PASS before ability cast ability=abi_nec_trazyn_collector selected=True open=False
+PASS targeting after Execute=True
+PASS input mode class=CompoundInputMode
+PASS TryGet ent=True
+PASS target confirm invoked (ent)
+PASS lychguard #405 pos=(277.9845, -105.7881) expected=(278.2655, -106.269) error=0.557 hp=2750
+PASS cooldown 115.5625 max=120 clickable=False
+PASS guard count after repeat=1
+PASS collector cast result=True
+PASS buy host upg_nec_trazyn_host interact=True missing=False
+PASS host unlocked; warrior spawn
+PASS transfer before hero=2000 near=2100
+PASS transfer after hero=2000 near=2040
+PASS transfer result=True
+PASS gear final tag=equipment state=Installed installed=upg_nec_trazyn_collector waspre=False
+PASS gear final tag=trait state=Installed installed=upg_nec_trazyn_host waspre=False
+PASS gear final abilities host=True collector=True relics=True/True
+PASS fractional heroPaid=0
+PASS gallery tooltip title=远古收集者 description=选择地图
+PASS host tooltip title=替身宿主 description=常驻被动
+PASS outside near=False hpLoss=60 paid=60
+PASS melee order 445
+PASS motion march=541 duel=264
+PASS Trazyn visible lod=0
+PASS Trazyn visible lod=2
+PASS enemy health fell in melee 938.4622 44.996826
+PASS Test ended
+No plugin errors/warnings. Trazyn HQ production and wargear purchase/targeting passed.

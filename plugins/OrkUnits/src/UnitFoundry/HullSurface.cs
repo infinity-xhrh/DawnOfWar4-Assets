@@ -5,6 +5,9 @@ internal static class HullSurface
 {
     // Rendering layers share lighting, decal and game-specific stencil filters.
     // Preserve lighting and outline bits. Exclude only the ground groups.
+    // Queue reported by both DoW/Models driver materials on game build
+    // 7153.120364. Generic Geometry (2000) lets terrain tracks cover the hull.
+    internal const int VehicleQueue = 2225;
     static uint vehicle,ground;
     static bool loaded;
     internal static uint VehicleLayers(uint source)
@@ -46,7 +49,6 @@ internal static class HullSurface
         Scalar("_TransparentDepthPostpassEnable",0);
         Scalar("_TransparentZWrite",0);
         mat.SetOverrideTag("RenderType","Opaque");
-        mat.renderQueue=(int)UnityEngine.Rendering.RenderQueue.Geometry;
         bool valid=UnityEngine.Rendering.HighDefinition.HDMaterial.ValidateMaterial(mat);
         mat.DisableKeyword("_SURFACE_TYPE_TRANSPARENT");
         mat.DisableKeyword("_ALPHATEST_ON");
@@ -59,8 +61,11 @@ internal static class HullSurface
         mat.SetShaderPassEnabled("MotionVectors",true);
         mat.SetShaderPassEnabled("DepthOnly",true);
         mat.SetShaderPassEnabled("GBuffer",true);
+        // HDRP validation can normalise queue settings. Set the final queue
+        // on every private variant, including emission and quality reloads.
+        mat.renderQueue=VehicleQueue;
+        if(mat.renderQueue!=VehicleQueue)
+            throw new InvalidOperationException("Vehicle render queue was not applied to "+mat.name);
         return valid;
     }
 }
-
-

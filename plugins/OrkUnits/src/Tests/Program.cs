@@ -41,3 +41,4 @@ p.Begin(true,start,cart,mork);
 try{p.Stop(()=>throw new IOException(),mork);Check(false);}catch(IOException){}
 Check(!p.Active && calls=="U+M+U-");
 Console.WriteLine("PASS policy + lifecycle: "+tests);
+SurfaceTests.CheckBoth();

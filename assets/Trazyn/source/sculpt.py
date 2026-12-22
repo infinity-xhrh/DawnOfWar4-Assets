@@ -90,7 +90,7 @@ def seal(x,y,z,r):
  wire([(x,y-.01,z-r*.8),(x,y-.01,z-r*.18)],.009,glint)
  for s in (-1,1):wire([(x+s*r*.65,y-.01,z-r*.05),(x+s*r*.34,y-.01,z-r*.32),(x+s*r*.34,y-.01,z-r*.63)],.006,gold)
  orb((x,y-.018,z+r*.22),r*.13,light,10)
-part('Spine',(0,0,2.18))
+part('Mantle',(0,.10,2.96))
 # Segmented metallic burial mantle, wrapping behind the shoulders
 def cape(t,z,d=0):
  k=(3.04-z)/3
@@ -107,6 +107,7 @@ for j in range(13):
    orb(layer(a,.18,.044),.018,light if i%3==0 else glint,10)
 for s in (-1,1):
  wire([cape(1.97*s,z/10,.008) for z in range(1,32)],.021,gold)
+part('Spine',(0,0,1.84))
 # spine
 for i in range(9):
  z=1.68+i*.086
@@ -121,10 +122,10 @@ for s in [-1,1]:
   path=[]
   for j in range(17):
    t=j/16;a=t*1.89+.11
-   x=(.484-.014*(i-1)**2)*sin(a)+.018*(1-t)
+   x=(.49-.023*(i-1)**2)*sin(a)+.018*(1-t)
    y=-.35*cos(a)-.027+.017*i
-   z=2.68-.153*i+(.177+.035*i)*sin(1.67*t)-.04*t*t
-   h=(.076-.004*i)*(1-.35*t**3)
+   z=2.68-.153*i+(.242+.017*i)*sin(1.67*t)-.04*t*t
+   h=(.066-.005*i)*(1-.35*t**3)
    path.append([(s*(x+d*sin(a)),y-d*cos(a),z+e*h) for e,d in [(1,0),(.8,.028),(-.69,.028),(-1,0),(-.91,-.048),(.98,-.048)]])
   shell(path,teal,.009,True)
   wire([p[1] for p in path],.008,rim)
@@ -152,10 +153,12 @@ for s in [-1,1]:
    for ix in (1,2,3):wire([p[ix] for p in path],.016,gold if ix==2 else iron)
    for x,z0 in [( .513,2.83),(.77,2.84),(.873,2.855)]:orb((s*x,-.332,z0),.021,gold,10)
    wire([(s*.735,.39*sin(t),2.93+.201*(cos(t)-1)) for t in [j/10 for j in range(-9,11)]],.017,glint)
+ part('Upper'+str(s),(s*.52,0,2.65))
  rod((s*.52,0,2.65),(s*.69,-.08,2.13),.116,sil,.094)
  rod((s*.55,0,2.55),(s*.655,-.06,2.24),.147,iron,.105)
  for j in range(4):orb((s*(.59+.022*j),-.132,2.47-.068*j),(.043,.028,.033),gold if j==0 else sil,10)
 
+ joint='Spine'
 # The hood is a swept horseshoe, open at the chin
 for i in range(3):
  r=.383-.039*i
@@ -197,6 +200,7 @@ for s in (-1,1):
  inset([(x*s,z) for x,z in [(.08,1.734),(.286,1.868),(.439,1.769),(.383,1.595),(.174,1.536)]],-.202,.242,sil,iron,.017)
  seal(.304*s,-.233,1.724,.088)
  orb((s*.208,-.14,1.83),(.043,.079,.054),gold)
+part('Apron',(0,-.29,1.61))
 inset([(-.24,1.619),(.24,1.619),(.18,.386),(0,.136),(-.203,.43)],lambda x,z:-.328+.044*z,.052,bronze,gold,.014)
 for s in [-1,1]:
  for j in range(6):
@@ -231,19 +235,27 @@ for s in (-1,1):
   a=q.lerp(o,.3+.159*j);b=q.lerp(o,.446+.159*j)
   rod(a,b,.144-j*.009,iron if j%2 else scale,.11-j*.004,12)
  inset([(s*x,z) for x,z in [(.377,.734),(.552,.727),(.627,.395),(.572,.231),(.481,.316)]],lambda x,z:Y-.132-.239*(z-.24),.097,sil,iron,.012)
+ part('Foot'+str(s),o)
  orb(o,.123,black)
  loft([(o.x,Y-.115,.038,.201,.305),(o.x,Y-.13,.101,.225,.322),(o.x,Y-.054,.195,.159,.227),(o.x,Y,.269,.117,.125)],iron,12,.01,.56)
  for k in [-1,0,1]:
   x=o.x+k*.134
   loft([(x,Y-.329,.025,.063,.175),(x,Y-.336,.084,.066,.165),(x,Y-.239,.163,.057,.121)],sil,8,.006,.65)
   wire([(x-.05,Y-.381,.124),(x,Y-.351,.147),(x+.05,Y-.369,.126)],.007,gold)
+ joint='Tibia'+str(s)
+ for j in (-1,1):
+  wire([(q.x+.085*j,q.y-.205,.811),(q.x+.105*j,q.y-.202,.981),(q.x+.042*j,q.y-.19,1.037)],.009,iron)
+ disc((q.x,q.y-.238,.889),.048,black)
+ ring((q.x,q.y-.24,.889),.048,.008,bronze)
+ disc((q.x,q.y-.244,.889),.019,jade)
 # gauntlets and arms
 for s in [-1,1]:
- E=V((s*.69,-.08,2.13)); H=V((.937,-.557,2.114) if s==1 else (-.753,-.594,1.946))
+ E=V((s*.69,-.08,2.13)); H=V((1.102,-.557,2.17) if s==1 else (-.753,-.594,1.946))
  part('Forearm'+str(s),E);orb(E,.127,iron)
  for a in (-1,1):rod(E+V((a*.063,0,0)),H+V((a*.05,0,0)),.041,sil)
  for t,v,r,m in [(0,.134,.14,iron),(.148,.539,.163,sil),(.556,.694,.126,iron),(.711,.775,.119,gold),(.783,.981,.094,black)]:
   rod(E.lerp(H,t),E.lerp(H,v),r,m,r*.84,12,.008)
+ if s==1:H=V((.937,-.557,2.114))
  part('Hand'+str(s),H)
  orb(H,(.116,.094,.119),iron)
  if s==1:
@@ -283,9 +295,9 @@ for i in range(9):
 for s in (-1,1):
  wire([(x+s*(.073+.131*sin(t*pi)),y+.013,2.805+t*.709) for t in [j/18 for j in range(19)]],.035,jade)
  wire([(x+s*(.073+.131*sin(t*pi)),y-.02,2.805+t*.709) for t in [j/18 for j in range(19)]],.008,light)
- outline=[(.059,3.902),(.123,4.008),(.131,4.175),(.067,4.254),(.086,4.486),(.173,4.599),(.208,4.731),(.182,4.867),(.27,4.748),(.33,4.6),(.343,4.328),(.339,4.051),(.354,3.941),(.184,3.97)]
+ outline=[(.059,3.902),(.123,4.008),(.131,4.175),(.067,4.254),(.086,4.486),(.173,4.599),(.208,4.731),(.151,4.907),(.27,4.748),(.33,4.6),(.343,4.328),(.339,4.051),(.354,3.941),(.184,3.97)]
  inset([(x+s*a,b) for a,b in outline],y-.082,.164,jade,iron,.014)
- facet=[(.337,4.019),(.332,4.52),(.274,4.733),(.199,4.849),(.235,4.676),(.274,4.51),(.263,4.095)]
+ facet=[(.337,4.019),(.332,4.52),(.274,4.733),(.161,4.888),(.235,4.676),(.274,4.51),(.263,4.095)]
  plate([(x+s*a,b) for a,b in facet],y-.097,.021,teal,.002)
  wire([(x+s*a,y-.108,b) for a,b in [(.238,4.012),(.241,4.298),(.198,4.354),(.196,4.498),(.266,4.59),(.24,4.733)]],.009,light,8)
  for b in (4.015,4.274,4.52):
@@ -313,12 +325,20 @@ for (label,b,sm),(verts,faces,idx) in parts.items():
  if b:
   mod=obj.modifiers.new('Edge grind','BEVEL');mod.width=b;mod.segments=2;mod.angle_limit=radians(38);mod.harden_normals=True
   mod=obj.modifiers.new('Surface normals','WEIGHTED_NORMAL');mod.keep_sharp=True
-for k in ['Forearm1','Forearm-1','Mask']:
+for k in ['Spine','Apron','Femur1','Femur-1']:
+ n=nodes[k];n.parent=nodes['Pelvis'];n.location-=rig['Pelvis']
+for s in ['1','-1']:
+ for c,p in [('Foot','Tibia'),('Forearm','Upper')]:
+  n=nodes[c+s];n.parent=nodes[p+s];n.location-=rig[p+s]
+for k in ['Upper1','Upper-1','Mantle','Mask']:
  n=nodes[k];n.parent=nodes['Spine'];n.location-=rig['Spine']
 for k in ['Hand1','Hand-1']:
  n=nodes[k];n.parent=nodes[k.replace('Hand','Forearm')];n.location-=rig[n.parent.name]
 nodes['Obliterator'].parent=nodes['Hand1'];nodes['Obliterator'].location=(0,0,0)
-nodes['Hand1'].rotation_euler.y=radians(6)
+nodes['Hand1'].location+=V((.165,0,.056))
+nodes['Hand1'].rotation_euler.y=radians(5)
+nodes['Mask'].scale=(.91,.99,.972)
+nodes['Mask'].location.z-=.012
 nodes['Mask'].rotation_euler.z=radians(4)
 for s in ('1','-1'):
  n=nodes['Tibia'+s];n.parent=nodes['Femur'+s];n.location-=rig[n.parent.name]
@@ -331,11 +351,11 @@ def lamp(name,loc,tint,energy,size,target=(0,0,2.05)):
  o=bpy.data.objects.new(name,l);stage.objects.link(o);o.location=loc;point(o,target)
 lamp('Key',(-3.8,-4.9,6.1),(1,.865,.74),630,4)
 lamp('Silver rim',(2.8,2.4,4.8),(.23,.83,1),950,3)
-lamp('Silk',(3.9,-3.2,2.7),(.54,.77,1),310,2.6)
+lamp('Silk',(3.9,-3.2,2.7),(.54,.77,1),225,2.6)
 lamp('Rim',(-3,1.7,3.4),(.47,1,.75),540,1.8)
-lamp('Mask',(-.4,-2,3.41),(1,.89,.74),42,1.3,(0,-.2,3.21))
+lamp('Mask',(-.4,-2,3.41),(1,.89,.74),24,1.3,(0,-.2,3.21))
 lamp('Emerald',(1.18,-.79,4.25),(.1,1,.25),6,.41,(1,-.3,4.2))
-S.world=bpy.data.worlds.new('Archive');S.world.use_nodes=True;S.world.node_tree.nodes['Background'].inputs[0].default_value=(.095,.127,.17,1)
+S.world=bpy.data.worlds.new('Archive');S.world.use_nodes=True;S.world.node_tree.nodes['Background'].inputs[0].default_value=(.07,.094,.135,1)
 def stone(name,r,z,h,mat):
  bpy.ops.mesh.primitive_cylinder_add(vertices=128,radius=r,depth=h,location=(0,0,z))
  o=bpy.context.object;o.name=name
@@ -349,7 +369,7 @@ for i in range(2):
  for c in list(o.users_collection):c.objects.unlink(o)
  stage.objects.link(o)
 cam=bpy.data.cameras.new('Display');cam.type='ORTHO';cam.ortho_scale=5.51
-o=bpy.data.objects.new('Plate I   /   The Infinite',cam);stage.objects.link(o);o.location=(3.47,-12,4.89);point(o,(.205,0,2.361));S.camera=o
+o=bpy.data.objects.new('Plate I   /   The Infinite',cam);stage.objects.link(o);o.location=(4.62,-12,4.64);point(o,(.235,0,2.379));S.camera=o
 S.render.engine='CYCLES';S.cycles.samples=16;S.cycles.use_denoising=True;S.cycles.max_bounces=5
 S.render.resolution_x=1376;S.render.resolution_y=1800;S.render.resolution_percentage=100;S.render.filepath=str(D/'Trazyn.png')
 S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast'

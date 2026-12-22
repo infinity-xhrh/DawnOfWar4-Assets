@@ -16,7 +16,7 @@ using UnityEngine;
 using U=UnityEngine.Object;
 
 namespace MekGunz;
-[BepInPlugin("local.orks.mekgunz","Mek Gunz","2.0.2")]
+[BepInPlugin("local.orks.mekgunz","Mek Gunz","2.0.3")]
 public sealed class Plugin:BasePlugin
 {
     internal static ManualLogSource Msg;
@@ -26,7 +26,7 @@ public sealed class Plugin:BasePlugin
     public override void Load()
     {
         Msg=Log;
-        Log.LogInfo("Waiting for Coop Gate Compat 2.0.2.");
+        Log.LogInfo("Waiting for Coop Gate Compat 2.0.3.");
     }
     public static void Bind()
     {

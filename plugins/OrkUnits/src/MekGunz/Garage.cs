@@ -85,7 +85,7 @@ internal static class Garage
             }
             levels[level]=parts;
         }
-        Plugin.Msg.LogInfo($"Loaded three cart LODs, paint {2048>>(2-profile.Texture)}");
+        Plugin.Msg.LogInfo($"Loaded three cart LODs, paint {2048>>(2-profile.Texture)}, queues={finish[0].renderQueue}/{finish[1].renderQueue}/{finish[2].renderQueue}");
     }
     internal static void Free(){
         for(int i=0;i<3;i++){
@@ -98,4 +98,3 @@ internal static class Garage
         }
     }
 }
-

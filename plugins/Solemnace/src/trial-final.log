@@ -1,0 +1,391 @@
+[Message: Preloader] BepInEx 6.0.0-be.793 - DawnOfWar4 (2026/12/18 11:36:30)
+[Message: Preloader] Built from commit dbc82f05b8ea34833de5b6a723eb60dd8398e0b1
+[Info   :   BepInEx] System platform: Windows 10 64-bit
+[Info   :   BepInEx] Process bitness: 64-bit (x64)
+[Info   :   BepInEx] Running under Unity 6000.3.23f1
+[Info   :   BepInEx] Runtime version: 6.0.7
+[Info   :   BepInEx] Runtime information: .NET 6.0.7
+[Info   : Preloader] 0 patcher plugins loaded
+[Info   : Preloader] 0 assemblies discovered
+[Message:AssemblyPatcher] Executing 0 patch(es)
+[Message:   BepInEx] Chainloader initialized
+[Info   :   BepInEx] 11 plugins to load
+[Info   :   BepInEx] Loading [Unit Foundry 2.0.3]
+[Info   :Unit Foundry] Waiting for Coop Gate Compat 2.0.3.
+[Info   :   BepInEx] Loading [Mek Gunz 2.0.3]
+[Info   :  Mek Gunz] Waiting for Coop Gate Compat 2.0.3.
+[Info   :   BepInEx] Loading [Coop Gate Compat 2.0.3]
+[Info   :Coop Gate Compat] Coop v2.0.3 ready | Game.SetupBattle | maps=9
+[Info   :   BepInEx] Loading [RTS VFX 1.0.0]
+[Info   :   RTS VFX] Ready. No change to Unity logging or combat rules.
+[Info   :   BepInEx] Loading [Oath Guard 4.0.4]
+[Info   :Oath Guard] OG4 four-seat defence lobby enabled.
+[Info   :Oath Guard] OG4 local draft input ready.
+[Info   :Oath Guard] OG4 local unit badges ready.
+[Info   :Oath Guard] OG4 projection mode 2 (local graphics).
+[Info   :Oath Guard] OG4 ready for Oath Guard. Only Highlands_PrismSite_Custom_Oath20 is enabled.
+[Info   :   BepInEx] Loading [RTS Scale 1.0.1]
+[Info   : RTS Scale] Waiting for battle camera. config/coop-vanilla.flag suspends all render overrides.
+[Info   :   BepInEx] Loading [RTS Post 1.0.1]
+[Info   :   BepInEx] Loading [RTS Shadows 1.0.1]
+[Info   :   BepInEx] Loading [Solemnace 1.3.0]
+[Info   : Solemnace] Vault ready
+[Info   :   BepInEx] Loading [DoW4 Custom Maps 0.2.0]
+[Info   :DoW4 Custom Maps] Custom maps armed: 9 map(s): Highlands_PrismSite_Custom_Oath20, Highlands_Scrapyard_Custom_FactoryMid_4P, Highlands_Scrapyard_Custom_FactoryMid_6P, Highlands_Scrapyard_Custom_FactoryMid_8P, HiveCity_Manufactorum_Custom_MidRich_4P, HiveCity_Manufactorum_Custom_MidRich_6P, HiveCity_Manufactorum_Custom_SinglePass_6P, HiveCity_Manufactorum_Custom_SinglePass_8P, HiveCity_Manufactorum_Custom_Labyrinth_8P
+[Info   :   BepInEx] Loading [DoW4 Map Editor 0.1.0]
+[Info   :DoW4 Map Editor] Map editor ready: Ctrl+Shift+E during a single-player match.
+[Message:   BepInEx] Chainloader startup complete
+[Info   : Solemnace] trial start
+[Info   : Solemnace] trial 0 step 0 stage 0 playing 0
+[Info   : Solemnace] trial 500 step 0 stage 0 playing 0
+[Info   : Solemnace] trial 1000 step 0 stage 0 playing 0
+[Info   : Solemnace] trial 1500 step 0 stage 0 playing 0
+[Info   :DoW4 Custom Maps] Custom map registered: Highlands_PrismSite_Custom_Oath20
+[Info   :DoW4 Custom Maps] Custom map registered: Highlands_Scrapyard_Custom_FactoryMid_4P
+[Info   :DoW4 Custom Maps] Custom map registered: Highlands_Scrapyard_Custom_FactoryMid_6P
+[Info   :DoW4 Custom Maps] Custom map registered: Highlands_Scrapyard_Custom_FactoryMid_8P
+[Info   :DoW4 Custom Maps] Custom map registered: HiveCity_Manufactorum_Custom_MidRich_4P
+[Info   :DoW4 Custom Maps] Custom map registered: HiveCity_Manufactorum_Custom_MidRich_6P
+[Info   :DoW4 Custom Maps] Custom map registered: HiveCity_Manufactorum_Custom_SinglePass_6P
+[Info   :DoW4 Custom Maps] Custom map registered: HiveCity_Manufactorum_Custom_SinglePass_8P
+[Warning:DoW4 Custom Maps] Custom map HiveCity_Manufactorum_Custom_Labyrinth_8P: the game's map data differs from the version this recipe was written for (a game update?). The map is built anyway; if it misbehaves, look for an updated recipe.
+[Info   :DoW4 Custom Maps] Custom map registered: HiveCity_Manufactorum_Custom_Labyrinth_8P
+[Info   : Solemnace] prototype wpn_nec_chronomancuniq_aeonstave_range type=Ranged enabled=True dmg=100 dpm=False cd=0 0
+[Info   : Solemnace] prototype wpn_nec_chronomancuniq_aeonstave_melee type=Melee enabled=True dmg=2250 dpm=True cd=0 0
+[Info   : Solemnace] prototype wpn_nec_chronomancuniq_timefreeze_single type=Special enabled=True dmg=7 dpm=False cd=10 10
+[Info   : Solemnace] upgrade upg_nec_trazyn_obliterator slot=weapon cost=free name=upg_nec_trazyn_obliterator_name desc=upg_nec_trazyn_obliterator_description
+[Info   : Solemnace] ability abi_nec_trazyn_ward Passive Self range=0 cd=0 0 steps abi_nec_trazyn_ward_name abi_nec_trazyn_ward_description
+[Info   : Solemnace] upgrade upg_nec_trazyn_ward slot=DefaultAbility cost=free name=upg_nec_trazyn_ward_name desc=upg_nec_trazyn_ward_description
+[Info   : Solemnace] ability abi_nec_trazyn_collector Active Free range=-1 cd=120 1 steps abi_nec_trazyn_collector_name abi_nec_trazyn_collector_description
+[Info   : Solemnace] upgrade upg_nec_trazyn_collector slot=equipment cost=ResourceCost(Dominion: 30) name=upg_nec_trazyn_collector_name desc=upg_nec_trazyn_collector_description
+[Info   : Solemnace] ability abi_nec_trazyn_host Passive Self range=0 cd=0 0 steps abi_nec_trazyn_host_name abi_nec_trazyn_host_description
+[Info   : Solemnace] upgrade upg_nec_trazyn_host slot=trait cost=ResourceCost(Dominion: 40) name=upg_nec_trazyn_host_name desc=upg_nec_trazyn_host_description
+[Info   : Solemnace] registered unit_nec_trazyn_default True stats 2000 6 save=0.5 style=Melee range=0 vehicle=md_nec_trazyn attack=wpn_nec_trazyn_obliterator DPM=12000 original=0.4
+[Info   : Solemnace] setup True
+[Info   : Solemnace] picked unit_nec_chronomancuniq_default
+[Info   : Solemnace] Commander selection ready.
+[Info   : Solemnace] setup recognized=True selected=True
+[Info   : Solemnace] trial 2000 step 2 stage 0 playing 0
+[Info   : Solemnace] trial 2500 step 2 stage 0 playing 0
+[Info   : Solemnace] trial 3000 step 2 stage 0 playing 0
+[Info   :Coop Gate Compat] SetupBattle scene=DesertWasteland_BarrenFrontline_BarrenFrontline_Skirmish_2p_01 field=DesertWasteland_BarrenFrontline_BarrenFrontline_Skirmish_2p_01 modes=9 network=False allowed=True
+[Info   :Unit Foundry] Bound 15 battle callbacks.
+[Info   :  Mek Gunz] Bound 7 battle callbacks.
+[Info   :Unit Foundry] Mobile shield shi_ork_morkanaut_mobile_10000 HP 10000, radius 40, delay 10, regeneration 100, restart 0.5.
+[Info   :Unit Foundry] Cloned unit_ork_gorkanaut_megashoota_default 5  7
+[Info   :Unit Foundry] Weapon sockets: eye=6, claw=4, shoulder=1, distinct IDs=True.
+[Info   :Unit Foundry] Register vehicle ork_morkanaut_kustom 
+[Info   :Unit Foundry] vehicle registered True sim True 9
+[Info   :Unit Foundry] Weapon links: wpn_ork_morkanaut_eye, wpn_ork_morkanaut_quad, wpn_adm_knightcastellan_plasmadecimator.
+[Info   :Unit Foundry] weapon count 8 upgrades 1 build ork_morkanaut_kustom
+[Info   :Unit Foundry] unit registered True sim True 5
+[Info   :Unit Foundry] Gork production hidden=True hideOnFail=False structure=False base=unit_ork_gorkanaut_base
+[Info   :Unit Foundry] Build before 20 / 20 / 8 / 16
+[Info   :Unit Foundry] Build after 21 / 21 / 9 / 17 60
+[Info   :Unit Foundry] Armour 512px, mip levels=10, normal=False, opaque validated=True/True, queues=2225/2225/2225, depth=1, decals=0, MV=True.
+[Info   :Unit Foundry] Quality LOD2-4, maps 512, shadows=False, system mip limit 2, setup 110ms.
+[Info   :  Mek Gunz] New light cart unit_ork_mekgunz_kustom_default, 2350 HP, armor 3, speed 10.5, pop 5, weapon wpn_ork_mekgunz_kustommegakannon, projectile prjctl_ork_mekgun_kustommegakannon
+[Info   :  Mek Gunz] bdg_ork_production3_s1 build options 4 -> 5, 18s. 3 resources
+[Info   :Coop Gate Compat] Coop v2.0.3 ACTIVE | Morkanaut + Mek Gunz | DesertWasteland_BarrenFrontline_BarrenFrontline_Skirmish_2p_01
+[Info   : Solemnace] deployment slot=1 local=1 type=Skirmish
+[Info   : Solemnace] battle commander unit_nec_trazyn_default
+[Info   : Solemnace] HQ option bdg_nec_hq_s1 unit=unit_nec_trazyn_default cost=[ResourceCost(Dominion: 50)] time=30 cond=1
+[Info   : Solemnace] HQ option bdg_nec_hq_s2 unit=unit_nec_trazyn_default cost=[ResourceCost(Dominion: 50)] time=30 cond=1
+[Info   : Solemnace] HQ option bdg_nec_hq_s3 unit=unit_nec_trazyn_default cost=[ResourceCost(Dominion: 50)] time=30 cond=1
+[Info   : Solemnace] HQ option bdg_nec_hq_s4 unit=unit_nec_trazyn_default cost=[ResourceCost(Dominion: 50)] time=30 cond=1
+[Info   : Solemnace] Solemnace attached
+[Info   : RTS Scale] Battle camera warmup.
+[Info   :Unit Foundry] Battle frame callback: shield service
+[Info   : Solemnace] trial 3500 step 2 stage 0 playing 0
+[Info   :   RTS VFX] Spawn log changes: managerOff=False poolOff=False. Spatial cooldown: impacts=unchanged, decals=unchanged.
+[Info   : RTS Scale] Mode OPTIMIZED
+[Info   : RTS Scale] Battle ready CAM_Ingame_RTS at 2560x1440.
+[Info   : RTS Scale] Camera=CAM_Ingame_RTS asset=DoW_Quality_02_Medium scale=skipped (camera already permits upscaling) shadowsOff=True postLite=True
+[Info   : Solemnace] trial 4000 step 2 stage 0 playing 0
+[Info   : RTS Scale] RTS output=2560x1440 dynamic=True shadows=False motionBlur=False aa=None/Medium
+[Info   :Unit Foundry] Shield simulation online at tick 0.
+[Info   :Unit Foundry] Mork producer 217 bdg_ork_hq_s1 side 2 model 20 unit_ork_morkanaut_kustom_default Visible structure False costs 3
+[Info   : Solemnace] Registered wargear options for battle slot 1
+[Info   : Solemnace] snap start tick=20 dom=20.376667 inprod=0 trazyn=False online=True owner=-1
+[Info   : Solemnace] hq start #212 bdg_nec_hq_s1
+[Info   : Solemnace] hq start optcount=11
+[Info   : Solemnace] hq start opt unit_nec_chronomancuniq_default oid=1 cost=[ResourceCost(Dominion: 45)] time=477.04025 status=Visible limited=True pop=0
+[Info   : Solemnace] hq start opt unit_nec_skorpekhlduniq_default oid=2 cost=[ResourceCost(Dominion: 60)] time=477.04025 status=Visible limited=True pop=0
+[Info   : Solemnace] hq start opt unit_nec_scarabs_standard_default oid=3 cost=[ResourceCost(Dominion: 6)] time=159.01341 status=Visible limited=False pop=5
+[Info   : Solemnace] hq start opt unit_nec_warrior_gaussflayer_default oid=4 cost=[ResourceCost(Dominion: 12)] time=238.52013 status=Visible limited=False pop=5
+[Info   : Solemnace] hq start opt unit_nec_immortal_gaussblaster_default oid=5 cost=[ResourceCost(Dominion: 20)] time=238.52013 status=Visible limited=False pop=5
+[Info   : Solemnace] hq start opt unit_nec_deathmark_disintegrator_default oid=6 cost=[ResourceCost(Dominion: 30)] time=477.04025 status=Visible limited=False pop=5
+[Info   : Solemnace] hq start opt unit_nec_tristalker_heatray_default oid=7 cost=[ResourceCost(Dominion: 45)] time=556.54694 status=Visible limited=False pop=7
+[Info   : Solemnace] hq start opt unit_nec_lychguard_hyperphaseswd_default oid=8 cost=[ResourceCost(Dominion: 50)] time=397.53354 status=Visible limited=False pop=5
+[Info   : Solemnace] hq start opt unit_nec_monolith_gaussfluxarcs_default oid=9 cost=[ResourceCost(Dominion: 120)] time=715.56036 status=Visible limited=False pop=12
+[Info   : Solemnace] hq start opt unit_nec_voiddragon_standard_default oid=10 cost=[ResourceCost(Dominion: 150)] time=636.05365 status=Visible limited=True pop=10
+[Info   : Solemnace] hq start opt unit_nec_trazyn_default oid=11 cost=[ResourceCost(Dominion: 50)] time=477.04025 status=Visible limited=True pop=0
+[Info   : Solemnace] select hq #212 bdg_nec_hq_s1 pos=(390.4565, -63.07103)
+[Info   : Solemnace] captured button unit_nec_scarabs_standard_default actor=unit_nec_scarabs_standard_default actorOid=3 clickable=True
+[Info   : Solemnace] captured button unit_nec_warrior_gaussflayer_default actor=unit_nec_warrior_gaussflayer_default actorOid=4 clickable=True
+[Info   : Solemnace] captured button unit_nec_immortal_gaussblaster_default actor=unit_nec_immortal_gaussblaster_default actorOid=5 clickable=True
+[Info   : Solemnace] captured button unit_nec_deathmark_disintegrator_default actor=unit_nec_deathmark_disintegrator_default actorOid=6 clickable=True
+[Info   : Solemnace] captured button unit_nec_tristalker_heatray_default actor=unit_nec_tristalker_heatray_default actorOid=7 clickable=True
+[Info   : Solemnace] captured button unit_nec_lychguard_hyperphaseswd_default actor=unit_nec_lychguard_hyperphaseswd_default actorOid=8 clickable=True
+[Info   : Solemnace] captured button unit_nec_monolith_gaussfluxarcs_default actor=unit_nec_monolith_gaussfluxarcs_default actorOid=9 clickable=True
+[Info   : Solemnace] captured button unit_nec_voiddragon_standard_default actor=unit_nec_voiddragon_standard_default actorOid=10 clickable=True
+[Info   : Solemnace] captured button unit_nec_trazyn_default actor=unit_nec_trazyn_default actorOid=11 clickable=True
+[Info   : Solemnace] Portrait Solemnace_Trazyn_Portrait
+[Info   : Solemnace] hq at49 #212 bdg_nec_hq_s1
+[Info   : Solemnace] hq at49 optcount=11
+[Info   : Solemnace] hq at49 opt unit_nec_chronomancuniq_default oid=1 cost=[ResourceCost(Dominion: 45)] time=477.04025 status=Visible limited=True pop=0
+[Info   : Solemnace] hq at49 opt unit_nec_skorpekhlduniq_default oid=2 cost=[ResourceCost(Dominion: 60)] time=477.04025 status=Visible limited=True pop=0
+[Info   : Solemnace] hq at49 opt unit_nec_scarabs_standard_default oid=3 cost=[ResourceCost(Dominion: 6)] time=159.01341 status=Visible limited=False pop=5
+[Info   : Solemnace] hq at49 opt unit_nec_warrior_gaussflayer_default oid=4 cost=[ResourceCost(Dominion: 12)] time=238.52013 status=Visible limited=False pop=5
+[Info   : Solemnace] hq at49 opt unit_nec_immortal_gaussblaster_default oid=5 cost=[ResourceCost(Dominion: 20)] time=238.52013 status=Visible limited=False pop=5
+[Info   : Solemnace] hq at49 opt unit_nec_deathmark_disintegrator_default oid=6 cost=[ResourceCost(Dominion: 30)] time=477.04025 status=Visible limited=False pop=5
+[Info   : Solemnace] hq at49 opt unit_nec_tristalker_heatray_default oid=7 cost=[ResourceCost(Dominion: 45)] time=556.54694 status=Visible limited=False pop=7
+[Info   : Solemnace] hq at49 opt unit_nec_lychguard_hyperphaseswd_default oid=8 cost=[ResourceCost(Dominion: 50)] time=397.53354 status=Visible limited=False pop=5
+[Info   : Solemnace] hq at49 opt unit_nec_monolith_gaussfluxarcs_default oid=9 cost=[ResourceCost(Dominion: 120)] time=715.56036 status=Visible limited=False pop=12
+[Info   : Solemnace] hq at49 opt unit_nec_voiddragon_standard_default oid=10 cost=[ResourceCost(Dominion: 150)] time=636.05365 status=Visible limited=True pop=10
+[Info   : Solemnace] hq at49 opt unit_nec_trazyn_default oid=11 cost=[ResourceCost(Dominion: 50)] time=477.04025 status=Visible limited=True pop=0
+[Info   : Solemnace] button at49 ident=unit_nec_trazyn_default actor=unit_nec_trazyn_default actorOid=11 orderOid=11 clickable=True missing=True unavail=False anyUnavail=True locked=False
+[Info   : Solemnace] button attempt49 ident=unit_nec_trazyn_default actor=unit_nec_trazyn_default actorOid=11 orderOid=11 clickable=True missing=True unavail=False anyUnavail=True locked=False
+[Info   : Solemnace] 49 click blocked by UI
+[Info   : Solemnace] snap after49 tick=40 dom=43.376667 inprod=0 trazyn=False online=True owner=-1
+[Info   : Solemnace] order49 blocked=True
+[Info   : Solemnace] button at50 ident=unit_nec_trazyn_default actor=unit_nec_trazyn_default actorOid=11 orderOid=11 clickable=True missing=False unavail=False anyUnavail=False locked=False
+[Info   : Solemnace] ProduceUnit called ident=unit_nec_trazyn_default actor=unit_nec_trazyn_default actorOid=11
+[Info   : Solemnace] ModuleProduceUnit oid=11 ident=unit_nec_trazyn_default
+[Info   : Solemnace] Portrait Solemnace_Trazyn_Portrait
+[Info   : Solemnace] Portrait Solemnace_Trazyn_Portrait
+[Info   : Solemnace] snap after50 tick=54 dom=0.37666667 inprod=1 trazyn=False online=True owner=-1
+[Info   : Solemnace] hq after50 #212 bdg_nec_hq_s1
+[Info   : Solemnace] hq after50 optcount=11
+[Info   : Solemnace] hq after50 opt unit_nec_chronomancuniq_default oid=1 cost=[ResourceCost(Dominion: 45)] time=477.04025 status=Visible limited=True pop=0
+[Info   : Solemnace] hq after50 opt unit_nec_skorpekhlduniq_default oid=2 cost=[ResourceCost(Dominion: 60)] time=477.04025 status=Visible limited=True pop=0
+[Info   : Solemnace] hq after50 opt unit_nec_scarabs_standard_default oid=3 cost=[ResourceCost(Dominion: 6)] time=159.01341 status=Visible limited=False pop=5
+[Info   : Solemnace] hq after50 opt unit_nec_warrior_gaussflayer_default oid=4 cost=[ResourceCost(Dominion: 12)] time=238.52013 status=Visible limited=False pop=5
+[Info   : Solemnace] hq after50 opt unit_nec_immortal_gaussblaster_default oid=5 cost=[ResourceCost(Dominion: 20)] time=238.52013 status=Visible limited=False pop=5
+[Info   : Solemnace] hq after50 opt unit_nec_deathmark_disintegrator_default oid=6 cost=[ResourceCost(Dominion: 30)] time=477.04025 status=Visible limited=False pop=5
+[Info   : Solemnace] hq after50 opt unit_nec_tristalker_heatray_default oid=7 cost=[ResourceCost(Dominion: 45)] time=556.54694 status=Visible limited=False pop=7
+[Info   : Solemnace] hq after50 opt unit_nec_lychguard_hyperphaseswd_default oid=8 cost=[ResourceCost(Dominion: 50)] time=397.53354 status=Visible limited=False pop=5
+[Info   : Solemnace] hq after50 opt unit_nec_monolith_gaussfluxarcs_default oid=9 cost=[ResourceCost(Dominion: 120)] time=715.56036 status=Visible limited=False pop=12
+[Info   : Solemnace] hq after50 opt unit_nec_voiddragon_standard_default oid=10 cost=[ResourceCost(Dominion: 150)] time=636.05365 status=Visible limited=True pop=10
+[Info   : Solemnace] hq after50 opt unit_nec_trazyn_default oid=11 cost=[ResourceCost(Dominion: 50)] time=477.04025 status=Visible limited=True pop=0
+[Info   : Solemnace] production ordered
+[Info   : Solemnace] trial 4500 step 2 stage 7 playing 188
+[Info   : Solemnace] snap waiting tick=85 dom=1.13 inprod=1 trazyn=False online=True owner=-1
+[Info   : Solemnace] snap waiting tick=117 dom=1.8833333 inprod=1 trazyn=False online=True owner=-1
+[Info   : Solemnace] snap waiting tick=149 dom=2.6366668 inprod=1 trazyn=False online=True owner=-1
+[Info   : Solemnace] snap waiting tick=181 dom=3.3899999 inprod=1 trazyn=False online=True owner=-1
+[Info   : Solemnace] Portrait Solemnace_Trazyn_Portrait
+[Info   : Solemnace] trial 5000 step 2 stage 7 playing 688
+[Info   : Solemnace] snap waiting tick=213 dom=4.1245832 inprod=1 trazyn=False online=True owner=-1
+[Info   : Solemnace] snap waiting tick=245 dom=4.8445835 inprod=1 trazyn=False online=True owner=-1
+[Info   : Solemnace] snap waiting tick=277 dom=5.564584 inprod=1 trazyn=False online=True owner=-1
+[Info   : Solemnace] snap waiting tick=309 dom=6.284584 inprod=1 trazyn=False online=True owner=-1
+[Info   : Solemnace] trial 5500 step 2 stage 7 playing 1188
+[Info   : Solemnace] snap waiting tick=341 dom=7.0045843 inprod=1 trazyn=False online=True owner=-1
+[Info   : Solemnace] snap waiting tick=373 dom=7.79125 inprod=1 trazyn=False online=True owner=-1
+[Info   : Solemnace] snap waiting tick=405 dom=8.644583 inprod=1 trazyn=False online=True owner=-1
+[Info   : Solemnace] snap waiting tick=437 dom=9.497915 inprod=1 trazyn=False online=True owner=-1
+[Info   : Solemnace] snap waiting tick=469 dom=10.484579 inprod=1 trazyn=False online=True owner=-1
+[Info   : Solemnace] trial 6000 step 2 stage 7 playing 1688
+[Info   : Solemnace] snap waiting tick=501 dom=11.471243 inprod=1 trazyn=False online=True owner=-1
+[Info   : Solemnace] snap waiting tick=533 dom=12.457907 inprod=1 trazyn=False online=True owner=-1
+[Info   : Solemnace] snap waiting tick=565 dom=13.444571 inprod=1 trazyn=False online=True owner=-1
+[Info   : Solemnace] snap waiting tick=597 dom=14.431234 inprod=1 trazyn=False online=True owner=-1
+[Info   : Solemnace] trial 6500 step 2 stage 7 playing 2188
+[Info   : Solemnace] PRODUCED trazyn #390 pos=(390.4565, -63.07103) tick=627
+[Info   : Solemnace] snap spawned tick=627 dom=15.417898 inprod=0 trazyn=True online=True owner=390
+[Info   : Solemnace] Portrait Solemnace_Trazyn_Portrait
+[Info   : Solemnace] select trazyn #390 pos=(389.6133, -63.10047) selected=False tick=630
+[Info   : Solemnace] Solemnace mesh loaded.
+[Info   : Solemnace] Equipped #390 position=(390.00, 4.66, 63.09) scale=(1.00, 1.00, 1.00) meshes=11
+[Info   : Solemnace] driver openCubeA Center: (389.59, 7.17, 62.49), Extents: (0.19, 0.20, 0.20) layer=0
+[Info   : Solemnace] driver openCubeB Center: (389.59, 7.16, 62.49), Extents: (0.19, 0.20, 0.20) layer=0
+[Info   : Solemnace] driver openCubeC Center: (389.59, 7.17, 62.49), Extents: (0.19, 0.20, 0.20) layer=0
+[Info   : Solemnace] driver openCubeD Center: (389.59, 7.16, 62.49), Extents: (0.20, 0.20, 0.21) layer=0
+[Info   : Solemnace] driver Sphere Center: (389.59, 7.17, 62.49), Extents: (0.15, 0.16, 0.16) layer=0
+[Info   : Solemnace] driver aeonstave Center: (389.94, 6.94, 63.98), Extents: (0.65, 1.62, 0.52) layer=0
+[Info   : Solemnace] driver cubeA Center: (389.58, 7.21, 62.51), Extents: (0.13, 0.13, 0.14) layer=0
+[Info   : Solemnace] driver cubeB Center: (390.46, 8.69, 63.28), Extents: (0.12, 0.13, 0.12) layer=0
+[Info   : Solemnace] driver cubeC Center: (390.22, 8.63, 62.72), Extents: (0.17, 0.17, 0.15) layer=0
+[Info   : Solemnace] driver cubeD Center: (390.11, 8.12, 62.51), Extents: (0.11, 0.13, 0.13) layer=0
+[Info   : Solemnace] driver main Center: (390.66, 6.78, 63.07), Extents: (1.28, 2.75, 1.55) layer=0
+[Info   : Solemnace] Trazyn visible lod=2 distance=97.92971 pos=(390.00, 4.66, 63.09)
+[Info   : Solemnace] info portrait old=Solemnace_Trazyn_Bust cut=False art=True animated=True
+[Info   : Solemnace] captured view weapon entity=390 id=upg_nec_trazyn_obliterator active=0 clickable=True
+[Info   : Solemnace] captured view DefaultAbility entity=390 id=upg_nec_trazyn_ward active=0 clickable=True
+[Info   : Solemnace] captured view equipment entity=390 id= active=1 clickable=True
+[Info   : Solemnace] captured view trait entity=390 id= active=1 clickable=True
+[Info   : Solemnace] gear spawn entity=390 owner=390 online=True
+[Info   : Solemnace] gear spawn tag=weapon state=Installed installed=upg_nec_trazyn_obliterator waspre=True slotted=474 options=0
+[Info   : Solemnace] gear spawn tag=DefaultAbility state=Installed installed=upg_nec_trazyn_ward waspre=True slotted=475 options=0
+[Info   : Solemnace] gear spawn tag=equipment state=Free installed= waspre=False slotted=Invalid options=1
+[Info   : Solemnace] gear spawn  opt upg_nec_trazyn_collector status=Visible locked=TemporarilyLocked cost=[ResourceCost(Dominion: 30)]
+[Info   : Solemnace] gear spawn tag=trait state=Free installed= waspre=False slotted=Invalid options=1
+[Info   : Solemnace] gear spawn  opt upg_nec_trazyn_host status=Visible locked=TemporarilyLocked cost=[ResourceCost(Dominion: 40)]
+[Info   : Solemnace] gear spawn abilities host=False collector=False relics=False/False
+[Info   : Solemnace] views spawn gallery=True host=True seen=[390:weapon,390:DefaultAbility,390:equipment,390:trait]
+[Info   : Solemnace] view gallery tag=equipment entity=390 active=1 clickable=True item= ability= open=False
+[Info   : Solemnace] view gallery option 0 upg_nec_trazyn_collector interact=True missing=True title=远古收集者 desc= why=None
+[Info   : Solemnace] view host tag=trait entity=390 active=1 clickable=True item= ability= open=False
+[Info   : Solemnace] view host option 0 upg_nec_trazyn_host interact=True missing=True title=替身宿主 desc= why=None
+[Info   : Solemnace] snap poor tick=642 dom=15.857063 inprod=0 trazyn=True online=True owner=390
+[Info   : Solemnace] views poor gallery=True host=True seen=[390:weapon,390:DefaultAbility,390:equipment,390:trait]
+[Info   : Solemnace] view gallery tag=equipment entity=390 active=1 clickable=True item= ability= open=False
+[Info   : Solemnace] view gallery option 0 upg_nec_trazyn_collector interact=True missing=True title=远古收集者 desc= why=None
+[Info   : Solemnace] view host tag=trait entity=390 active=1 clickable=True item= ability= open=False
+[Info   : Solemnace] view host option 0 upg_nec_trazyn_host interact=True missing=True title=替身宿主 desc= why=None
+[Info   : Solemnace] snap set100 tick=642 dom=100 inprod=0 trazyn=True online=True owner=390
+[Info   : Solemnace] snap beforeGallery tick=652 dom=93 inprod=0 trazyn=True online=True owner=390
+[Info   : Solemnace] views beforeOpen gallery=True host=True seen=[390:weapon,390:DefaultAbility,390:equipment,390:trait]
+[Info   : Solemnace] view gallery tag=equipment entity=390 active=1 clickable=True item= ability= open=False
+[Info   : Solemnace] view gallery option 0 upg_nec_trazyn_collector interact=True missing=False title=远古收集者 desc= why=None
+[Info   : Solemnace] view host tag=trait entity=390 active=1 clickable=True item= ability= open=False
+[Info   : Solemnace] view host option 0 upg_nec_trazyn_host interact=True missing=False title=替身宿主 desc= why=None
+[Info   : Solemnace] gallery tooltip title=远古收集者 description=选择地图上的可通行地面，传送一队巫妖卫士。无距离限制。冷却 120 秒，施放不消耗支配力。
+[Info   : Solemnace] views galleryOpen gallery=True host=True seen=[390:weapon,390:DefaultAbility,390:equipment,390:trait]
+[Info   : Solemnace] view gallery tag=equipment entity=390 active=1 clickable=True item= ability= open=True
+[Info   : Solemnace] view gallery option 0 upg_nec_trazyn_collector interact=True missing=False title=远古收集者 desc=选择地图上的可通行地面，传送一队巫妖卫士。无距离限制。冷却 120 秒，施放不消耗支配力。
+
+<color=red>upgrade_unavailable_reason_none</color>
+ why=None
+[Info   : Solemnace] view host tag=trait entity=390 active=1 clickable=True item= ability= open=True
+[Info   : Solemnace] view host option 0 upg_nec_trazyn_host interact=True missing=False title=替身宿主 desc= why=None
+[Info   : Solemnace] snap galleryOpen tick=661 dom=93.42667 inprod=0 trazyn=True online=True owner=390
+[Info   : Solemnace] buy gallery upg_nec_trazyn_collector interact=True missing=False
+[Info   : Solemnace] gear galleryBought entity=390 owner=390 online=True
+[Info   : Solemnace] gear galleryBought tag=weapon state=Installed installed=upg_nec_trazyn_obliterator waspre=True slotted=474 options=0
+[Info   : Solemnace] gear galleryBought tag=DefaultAbility state=Installed installed=upg_nec_trazyn_ward waspre=True slotted=475 options=0
+[Info   : Solemnace] gear galleryBought tag=equipment state=Upgrading installed= waspre=False slotted=476 options=1
+[Info   : Solemnace] gear galleryBought  opt upg_nec_trazyn_collector status=Visible locked=TemporarilyLocked cost=[ResourceCost(Dominion: 30)]
+[Info   : Solemnace] gear galleryBought tag=trait state=Free installed= waspre=False slotted=Invalid options=1
+[Info   : Solemnace] gear galleryBought  opt upg_nec_trazyn_host status=Visible locked=TemporarilyLocked cost=[ResourceCost(Dominion: 40)]
+[Info   : Solemnace] gear galleryBought abilities host=False collector=False relics=False/False
+[Info   : Solemnace] snap galleryBought tick=668 dom=57.426666 inprod=0 trazyn=True online=True owner=390
+[Info   : Solemnace] gear afterGallery entity=390 owner=390 online=True
+[Info   : Solemnace] gear afterGallery tag=weapon state=Installed installed=upg_nec_trazyn_obliterator waspre=True slotted=474 options=0
+[Info   : Solemnace] gear afterGallery tag=DefaultAbility state=Installed installed=upg_nec_trazyn_ward waspre=True slotted=475 options=0
+[Info   : Solemnace] gear afterGallery tag=equipment state=Installed installed=upg_nec_trazyn_collector waspre=False slotted=476 options=1
+[Info   : Solemnace] gear afterGallery  opt upg_nec_trazyn_collector status=Visible locked=TemporarilyLocked cost=[ResourceCost(Dominion: 30)]
+[Info   : Solemnace] gear afterGallery tag=trait state=Free installed= waspre=False slotted=Invalid options=1
+[Info   : Solemnace] gear afterGallery  opt upg_nec_trazyn_host status=Visible locked=TemporarilyLocked cost=[ResourceCost(Dominion: 40)]
+[Info   : Solemnace] gear afterGallery abilities host=False collector=True relics=True/False
+[Info   : Solemnace] collector unlocked
+[Info   : Solemnace] select trazyn #390 pos=(368.6352, -65.8616) selected=True tick=708
+[Info   : Solemnace] closed upgrade overview
+[Info   : Solemnace] before ability cast ability=abi_nec_trazyn_collector selected=True open=False
+[Info   : Solemnace] targeting before Execute=False
+[Info   : Solemnace] cast via wargear slot icon
+[Info   : Solemnace] targeting after Execute=True
+[Info   : Solemnace] AWAITING CAST CLICK
+[Info   : Solemnace] input mode=KingArt.Input.InputModes.IInputMode
+[Info   : Solemnace] input mode class=CompoundInputMode
+[Info   : Solemnace] TryGet pos=False
+[Info   : Solemnace] TryGet ent=True
+[Info   : Solemnace] confirm entity mode wp=(278.27, 0.00, 106.27) mi=Void ExecuteAbility(UnityEngine.Vector3, UnityEngine.Vector3)
+[Info   : Solemnace] Game.UseAbility type=MultiStep id=abi_nec_trazyn_collector target=-1 pos=(278.2655, -106.269)
+[Info   : Solemnace] target confirm invoked (ent)
+[Info   : Solemnace] lychguard #405 pos=(277.9845, -105.7881) expected=(278.2655, -106.269) error=0.557 hp=2750
+[Info   : Solemnace] collector cast result=True after 48 frames
+[Info   : Solemnace] trial 7000 step 2 stage 130 playing 2688
+[Info   : Solemnace] snap afterCast tick=753 dom=59.924164 inprod=0 trazyn=True online=True owner=390
+[Info   : Solemnace] after icon cast targeting=True clickable=False
+[Info   : Solemnace] views afterCast gallery=True host=True seen=[390:weapon,390:DefaultAbility,390:equipment,390:trait]
+[Info   : Solemnace] view gallery tag=equipment entity=390 active=1 clickable=False item=upg_nec_trazyn_collector ability=abi_nec_trazyn_collector open=False
+[Info   : Solemnace] view gallery option 0 upg_nec_trazyn_collector interact=True missing=False title=远古收集者 desc=选择地图上的可通行地面，传送一队巫妖卫士。无距离限制。冷却 120 秒，施放不消耗支配力。
+
+<color=red>upgrade_unavailable_reason_none</color>
+ why=None
+[Info   : Solemnace] view host tag=trait entity=390 active=1 clickable=True item= ability= open=False
+[Info   : Solemnace] view host option 0 upg_nec_trazyn_host interact=True missing=False title=替身宿主 desc= why=None
+[Info   : Solemnace] host tooltip title=替身宿主 description=常驻被动。40 格内最近的己方死灵武士替塔拉辛承受全部生命伤害。附近没有武士时，塔拉辛正常受伤。
+[Info   : Solemnace] views hostOpen gallery=True host=True seen=[390:weapon,390:DefaultAbility,390:equipment,390:trait]
+[Info   : Solemnace] view gallery tag=equipment entity=390 active=1 clickable=False item=upg_nec_trazyn_collector ability=abi_nec_trazyn_collector open=True
+[Info   : Solemnace] view gallery option 0 upg_nec_trazyn_collector interact=True missing=False title=远古收集者 desc=选择地图上的可通行地面，传送一队巫妖卫士。无距离限制。冷却 120 秒，施放不消耗支配力。
+
+<color=red>upgrade_unavailable_reason_none</color>
+ why=None
+[Info   : Solemnace] view host tag=trait entity=390 active=1 clickable=True item= ability= open=True
+[Info   : Solemnace] view host option 0 upg_nec_trazyn_host interact=True missing=False title=替身宿主 desc=常驻被动。40 格内最近的己方死灵武士替塔拉辛承受全部生命伤害。附近没有武士时，塔拉辛正常受伤。
+
+<color=red>upgrade_unavailable_reason_none</color>
+ why=None
+[Info   : Solemnace] buy host upg_nec_trazyn_host interact=True missing=False
+[Info   : Solemnace] snap hostBought tick=768 dom=60.326664 inprod=0 trazyn=True online=True owner=390
+[Info   : Solemnace] gear afterHost entity=390 owner=390 online=True
+[Info   : Solemnace] gear afterHost tag=weapon state=Installed installed=upg_nec_trazyn_obliterator waspre=True slotted=474 options=0
+[Info   : Solemnace] gear afterHost tag=DefaultAbility state=Installed installed=upg_nec_trazyn_ward waspre=True slotted=475 options=0
+[Info   : Solemnace] gear afterHost tag=equipment state=Installed installed=upg_nec_trazyn_collector waspre=False slotted=476 options=1
+[Info   : Solemnace] gear afterHost  opt upg_nec_trazyn_collector status=Visible locked=TemporarilyLocked cost=[ResourceCost(Dominion: 30)]
+[Info   : Solemnace] gear afterHost tag=trait state=Installed installed=upg_nec_trazyn_host waspre=False slotted=477 options=1
+[Info   : Solemnace] gear afterHost  opt upg_nec_trazyn_host status=Visible locked=TemporarilyLocked cost=[ResourceCost(Dominion: 40)]
+[Info   : Solemnace] gear afterHost abilities host=True collector=True relics=True/True
+[Info   : Solemnace] host unlocked; warrior spawn at (376.2655, -71.269)
+[Info   : Solemnace] transfer before hero=2000 near=2100
+[Info   : Solemnace] host paid=60 loss=60 recipient=411 remainder=0
+[Info   : Solemnace] transfer after hero=2000 near=2040
+[Info   : Solemnace] transfer result=True
+[Info   : Solemnace] host paid=0.045937497 loss=0.045898438 recipient=411 remainder=0
+[Info   : Solemnace] fractional heroPaid=0
+[Info   : Solemnace] snap afterHost tick=814 dom=60.97895 inprod=0 trazyn=True online=True owner=390
+[Info   : Solemnace] gear final entity=390 owner=390 online=True
+[Info   : Solemnace] gear final tag=weapon state=Installed installed=upg_nec_trazyn_obliterator waspre=True slotted=474 options=0
+[Info   : Solemnace] gear final tag=DefaultAbility state=Installed installed=upg_nec_trazyn_ward waspre=True slotted=475 options=0
+[Info   : Solemnace] gear final tag=equipment state=Installed installed=upg_nec_trazyn_collector waspre=False slotted=476 options=1
+[Info   : Solemnace] gear final  opt upg_nec_trazyn_collector status=Visible locked=TemporarilyLocked cost=[ResourceCost(Dominion: 30)]
+[Info   : Solemnace] gear final tag=trait state=Installed installed=upg_nec_trazyn_host waspre=False slotted=477 options=1
+[Info   : Solemnace] gear final  opt upg_nec_trazyn_host status=Visible locked=TemporarilyLocked cost=[ResourceCost(Dominion: 40)]
+[Info   : Solemnace] gear final abilities host=True collector=True relics=True/True
+[Info   : Solemnace] select trazyn #390 pos=(368.2655, -66.269) selected=True tick=815
+[Info   : Solemnace] cooldown 115.5625 max=120 clickable=False
+[Info   : Solemnace] Game.UseAbility type=MultiStep id=abi_nec_trazyn_collector target=-1 pos=(377.2655, -57.269)
+[Info   : Solemnace] Trazyn visible lod=0 distance=16.649166 pos=(368.27, 0.13, 66.27)
+[Info   : Solemnace] guard count after repeat=1
+[Info   : Solemnace] pose 2970 stride=0.00 strike=0.00 phase=0.000 combo=0 pos=(368.27, 0.13, 66.27) dt=0.0167
+[Info   : Solemnace] pose 3015 stride=0.00 strike=0.00 phase=0.000 combo=0 pos=(368.27, 0.13, 66.27) dt=0.0167
+[Info   : Solemnace] pose 3060 stride=0.00 strike=0.00 phase=0.000 combo=0 pos=(368.27, 0.13, 66.27) dt=0.0167
+[Info   : Solemnace] pose 3105 stride=1.00 strike=0.00 phase=0.000 combo=0 pos=(368.98, 0.13, 66.92) dt=0.0167
+[Info   : Solemnace] pose 3150 stride=0.00 strike=0.00 phase=0.000 combo=0 pos=(368.98, 0.13, 66.92) dt=0.0167
+[Info   : Solemnace] image 0 phase=0.09 combo=0
+[Info   : Solemnace] melee order 445 pos=(364.9872, -69.52298) from=(369.2009, -66.76266)
+[Info   : Solemnace] image 1 phase=0.29 combo=0
+[Info   : Solemnace] trial 7500 step 2 stage 20 playing 3188
+[Info   : Solemnace] pose 3195 stride=0.00 strike=1.00 phase=0.423 combo=0 pos=(368.98, 0.13, 66.92) dt=0.0167
+[Info   : Solemnace] image 2 phase=0.48 combo=0
+[Info   : Solemnace] image 3 phase=0.67 combo=0
+[Info   : Solemnace] melee frame=300 tick=899 enemyhp=938.4622 targetCount=1 enemyPos=(365.4403, -70.81335) heroPos=(369.1554, -66.79572)
+[Info   : Solemnace] image 4 phase=0.86 combo=0
+[Info   : Solemnace] pose 3240 stride=0.00 strike=1.00 phase=0.955 combo=0 pos=(368.98, 0.13, 66.92) dt=0.0167
+[Info   : Solemnace] image 5 phase=0.07 combo=1
+[Info   : Solemnace] image 6 phase=0.29 combo=1
+[Info   : Solemnace] pose 3285 stride=1.00 strike=0.53 phase=0.526 combo=1 pos=(366.05, 0.18, 66.25) dt=0.0167
+[Info   : Solemnace] melee frame=360 tick=917 enemyhp=699.06244 targetCount=1 enemyPos=(365.8204, -72.3012) heroPos=(367.9181, -66.54247)
+[Info   : Solemnace] pose 3330 stride=1.00 strike=0.00 phase=0.000 combo=1 pos=(363.87, 0.08, 68.94) dt=0.0167
+[Info   : Solemnace] host paid=0.22968748 loss=0.22973633 recipient=411 remainder=0
+[Info   : Solemnace] host paid=0.22968748 loss=0.22973633 recipient=411 remainder=0
+[Info   : Solemnace] image 7 phase=0.10 combo=1
+[Info   : Solemnace] melee frame=420 tick=933 enemyhp=510.49692 targetCount=1 enemyPos=(363.424, -72.11848) heroPos=(364.8097, -68.54506)
+[Info   : Solemnace] image 8 phase=0.33 combo=1
+[Info   : Solemnace] pose 3375 stride=0.68 strike=1.00 phase=0.546 combo=1 pos=(363.78, 0.10, 70.42) dt=0.0167
+[Info   : Solemnace] melee frame=480 tick=951 enemyhp=342.91696 targetCount=1 enemyPos=(355.63, -75.28632) heroPos=(362.1396, -70.3432)
+[Info   : Solemnace] pose 3420 stride=0.00 strike=1.00 phase=0.069 combo=2 pos=(363.82, 0.10, 70.40) dt=0.0167
+[Info   : Solemnace] Trazyn visible lod=1 distance=22.115828 pos=(363.82, 0.10, 70.40)
+[Info   : Solemnace] pose 3465 stride=1.00 strike=0.00 phase=0.000 combo=2 pos=(361.72, -0.05, 70.80) dt=0.0167
+[Info   : Solemnace] melee frame=540 tick=967 enemyhp=193.9569 targetCount=1 enemyPos=(348.639, -77.99065) heroPos=(360.1606, -71.71033)
+[Info   : Solemnace] pose 3510 stride=0.57 strike=0.53 phase=0.052 combo=2 pos=(361.42, -0.07, 70.76) dt=0.0167
+[Info   : Solemnace] melee frame=600 tick=983 enemyhp=44.996826 targetCount=1 enemyPos=(341.833, -81.07572) heroPos=(344.7414, -79.35732)
+[Info   : Solemnace] pose 3555 stride=1.00 strike=0.73 phase=0.533 combo=2 pos=(360.07, -0.18, 71.41) dt=0.0167
+[Info   : Solemnace] pose 3600 stride=1.00 strike=0.00 phase=0.000 combo=2 pos=(359.61, -0.35, 74.11) dt=0.0167
+[Info   : Solemnace] pose 3645 stride=1.00 strike=0.00 phase=0.000 combo=2 pos=(358.41, -0.27, 77.17) dt=0.0167
+[Info   : Solemnace] trial 8000 step 2 stage 20 playing 3688
+[Info   : Solemnace] pose 3690 stride=1.00 strike=0.00 phase=0.000 combo=2 pos=(357.16, -0.36, 80.30) dt=0.0167
+[Info   : Solemnace] pose 3735 stride=1.00 strike=0.00 phase=0.000 combo=2 pos=(355.73, -0.54, 83.43) dt=0.0167
+[Info   : Solemnace] pose 3780 stride=1.00 strike=0.00 phase=0.000 combo=2 pos=(354.56, -0.65, 86.69) dt=0.0167
+[Info   : Solemnace] pose 3825 stride=1.00 strike=0.00 phase=0.000 combo=2 pos=(353.36, -0.54, 90.05) dt=0.0419
+[Info   : Solemnace] outside near=False hpLoss=60 paid=60
+[Info   : Solemnace] motion march=541 duel=264 photos=9
+[Info   : Solemnace] Test ended
+[Info   :   RTS VFX] Released VFX options.
+[Info   : RTS Scale] Released camera overrides.
+[Info   :Coop Gate Compat] Coop v2.0.3 unloading both production options
+[Info   :  Mek Gunz] Scrap yard restored: 4
+[Info   :Unit Foundry] Build restored 20 / 20 / 8 / 16

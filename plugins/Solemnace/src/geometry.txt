@@ -1,0 +1,5 @@
+Sockets Mantle Spine Upper-1 Upper1 Mask Pelvis Apron Femur-1 Tibia-1 Foot-1 Femur1 Tibia1 Foot1 Forearm-1 Hand-1 Forearm1 Hand1 Obliterator
+LOD 0 vertices 152783 faces 132314 bounds [2.84246713 4.97969961 2.10970966] degenerate 0 triangles aligned with vertex normals 132005
+LOD 1 vertices 116454 faces 100542 bounds [2.84246713 4.97969961 2.10970966] degenerate 0 triangles aligned with vertex normals 100170
+LOD 2 vertices 23487 faces 26904 bounds [2.84184968 4.97436619 2.11052785] degenerate 0 triangles aligned with vertex normals 26767
+OK
