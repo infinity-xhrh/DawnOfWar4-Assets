@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><Version>2.1.0</Version></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../UnitFoundry/UnitFoundry.csproj;../MekGunz/MekGunz.csproj" Private="false" />
+    <ProjectReference Include="../KillaKans/KillaKans.csproj;../Solemnace/Trazyn.csproj" Private="false" />
+  </ItemGroup>
+</Project>

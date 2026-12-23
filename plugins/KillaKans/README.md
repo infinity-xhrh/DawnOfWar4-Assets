@@ -1,8 +1,10 @@
-# 杀戮罐 · Killa Kans 1.1.0
+# 杀戮罐 · Killa Kans 1.2.0
 
-> 仓库位置：[可直接复制到游戏的 1.1.0 运行目录](dist/BepInEx/plugins/KillaKans/)　·　[插件源码](src/)　·　[模型工程、预览与制作脚本](../../assets/KillaKans/)　·　[仓库首页](../../README.md)
+> 仓库位置：[可直接复制到游戏的 1.2.0 运行目录](dist/BepInEx/plugins/KillaKans/)　·　[插件源码与渲染回归检查](src/)　·　[模型工程、预览与制作脚本](../../assets/KillaKans/)　·　[四单位好友联机整包 2.1.0](../FriendsUnits/)　·　[仓库首页](../../README.md)
 
-适配本机《战争黎明 IV》7153.120364 和 BepInEx 6 IL2CPP。仅在单人遭遇战注册。可以和本机的技霸炮小车、毛哥机甲同时使用，原版单位和存档不需要替换。
+1.1.1 修复了地面纹理覆盖机身和武器的问题。沿用毛哥机甲和技霸枪的处理方式，在 HDRP 校验后将杀戮罐自有材质的渲染队列设为 2225，并回读确认。保留原有的脚边扬尘、地形和游戏画质设置。从 1.1.0 更新时只需替换 DLL。
+
+适配本机《战争黎明 IV》7153.120364 和 BepInEx 6 IL2CPP。可独立用于单人遭遇战。好友私人遭遇战请全员使用含 Coop Gate Compat 2.1.0 的四单位整包。联机时为全体绿皮席位按固定顺序注册武器和扩编。不要混用不同版本。多人部分经过离线检查，尚待多机实测。
 
 ## 生产和换装
 
@@ -43,3 +45,16 @@
 本仓库的插件源码位于 `src/`，模型制作脚本位于 [`assets/KillaKans/source/`](../../assets/KillaKans/source/)。`Pack.ps1` 按原制作机的游戏外层目录编写：它从 `payload/` 取四个资源、构建 Release 并写入 `release/KillaKans`；在自己的新目录重跑前要准备该相对布局，或在原来的工作目录使用。`verify.py` 核对贴图、网格和三角索引，`audit.py` 核对正式包与三角形朝向。
 
 重新生成网格时运行 `python forge.py`。脚本读取 `reference3/619.bin` 和 `geo3` 中的本机资源，按原模型骨骼蒙皮，将 32 根骨骼和动作一起写入 Kans.mesh。使用 `python articulation.py` 检查关节旋转、脚部位置和武器行程，`python rack_check.py` 核对安装目录中的火箭挂点。1.1.0 的 DLL 和网格需要一起更新。
+
+## 1.2.0 渲染修复与回归检查
+
+1.1.1 起，`Kan.cs` 生成的每套私有车壳、武器和发光材质都通过 `HullSurface.Seal`：在 `HDMaterial.ValidateMaterial` 之后设 `renderQueue=2225` 并回读确认，普通与蒙皮渲染器共用 `(source | 128u) & ~(64u | 1024u | 2048u)` 的 `VehicleLayers`（加入车辆层 7，移出地表层 6、10、11，保留照明和轮廓位）。不改共享材质、地形或全局画质，也不关闭扬尘。本目录归档的 1.2.0 包含该渲染修复，并在装入材质时记录实际队列。
+
+归档的 `src/Checks/SurfaceTests.cs` 可独立覆盖 65536 种渲染层输入、8 次材质载入和队列回读失败；`VerifySurface.ps1` 读取实际安装 DLL 的 IL，确认 `ValidateMaterial → set renderQueue(2225) → get renderQueue` 顺序及安装文件与 release 相同。在仓库内可把 BepInEx 路径作为可选参数传入：
+
+~~~powershell
+dotnet run --project .\plugins\KillaKans\src\Checks\SurfaceChecks.csproj -c Release
+powershell -NoProfile -ExecutionPolicy Bypass -File .\plugins\KillaKans\src\Checks\VerifySurface.ps1 -BepInEx 'E:\你的路径\DawnOfWar4\DawnOfWar4\BepInEx'
+~~~
+
+`Checks/InGame` 的可选诊断程序只在玩家已开始的本机单人局读取渲染器和材质，不属于发行包，也不自动开始或退出游戏。实物地面层是否仍有残留需按静止、行走、换武器、不同地面和镜头距离复核；上述自动测试不等同于真实多机或所有场景的视觉验收。

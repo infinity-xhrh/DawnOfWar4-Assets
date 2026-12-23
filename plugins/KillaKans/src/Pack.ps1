@@ -20,8 +20,8 @@ if($Install){
   if((Get-FileHash -LiteralPath (Join-Path $dest $item.Name)).Hash -ne (Get-FileHash $item.FullName).Hash){throw $item.Name}
  }
 }
-Compress-Archive -LiteralPath $pkg -DestinationPath 'KillaKans-1.1.0.zip' -Force
-$zip=[IO.Compression.ZipFile]::OpenRead("$pwd\KillaKans-1.1.0.zip")
+Compress-Archive -LiteralPath $pkg -DestinationPath 'KillaKans-1.2.0.zip' -Force
+$zip=[IO.Compression.ZipFile]::OpenRead("$pwd\KillaKans-1.2.0.zip")
 try{
  if($zip.Entries.Count -ne 5){throw 'Unexpected archive'}
  foreach($entry in $zip.Entries){

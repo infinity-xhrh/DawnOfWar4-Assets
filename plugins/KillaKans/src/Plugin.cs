@@ -23,8 +23,10 @@ using Assets.Code.Data.EntityOrders;
 using KingArt.UI.DataBindingItems.InGameHud;
 
 namespace KillaKans;
-[BepInPlugin("local.orks.killakans","Killa Kans","1.1.0")]
+[BepInPlugin("local.orks.killakans","Killa Kans","1.2.0")]
 public sealed class Plugin:BasePlugin {
+ public static Func<BattleSetup,bool> FriendBattle { private get; set; }
+ internal static bool Approved(BattleSetup setup)=>FriendBattle?.Invoke(setup)==true;
  internal const string UnitKey="unit_ork_killakans_default",Yard="bdg_ork_production3_s1",Stock="unit_ork_deffdread_bigshoota_default",
   Prefix="ork_killakan_",Item="upg_ork_killakans_",Wpn="wpn_ork_killakan_";
  internal static readonly string[] Names={"Dakka","Rokkit","Shokk","Saw","Skorcha","Pair"};
@@ -42,7 +44,7 @@ public sealed class Plugin:BasePlugin {
  internal static void Info(object o)=>Msg.LogInfo(o);
  public override void Load(){
   Msg=Log;new Harmony("local.orks.killakans").PatchAll(typeof(Plugin).Assembly);
-  Info("Killa Kans ready for local skirmishes.");
+  Info("Killa Kans ready. Private matches require Coop Gate Compat 2.1.");
  }
 }
 internal static class Factory {
@@ -226,13 +228,15 @@ internal static class Factory {
   [HarmonyPriority(Priority.Last)]
   static void Prefix(BattleSetup __4,bool __5){
    Stop();
-   if(__5||failed||__4==null||(__4.ScenarioModes&(ScenarioModes.Singleplayer|ScenarioModes.Skirmish))!=(ScenarioModes.Singleplayer|ScenarioModes.Skirmish)||
-    (__4.ScenarioModes&(ScenarioModes.Multiplayer|ScenarioModes.Campaign|ScenarioModes.Crusade|ScenarioModes.TheLastStand))!=0)return;
+   if(failed||__4==null)return;
    try{
+    bool network=__5||(__4.ScenarioModes&ScenarioModes.Multiplayer)!=0;
+    if(network?!Approved(__4):__4.ScenarioModes!=(ScenarioModes.Singleplayer|ScenarioModes.Skirmish))return;
     var side=new List<BattleSlotId>();
     foreach(var sl in __4.Slots)if(sl.ChosenFaction==Faction.Ork)side.Add(sl.BattleSlotId);
     if(side.Count==0)return;
-    slots=side.ToArray();ready=false;
+    slots=side.Distinct().OrderBy(x=>(int)x).ToArray();ready=false;
+    Info($"Kans network={network} Ork slots={string.Join(",",slots)}");
     if(unit==null)Define();
     yard=StructureData.DataByName[Yard];
     var src=Find<UnitBuildOptionData>(yard.UnitySystemData).Single(b=>b.UnitIdentifier==Stock);

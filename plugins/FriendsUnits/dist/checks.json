@@ -1,0 +1,522 @@
+﻿{
+  "release": "2.1.0",
+  "code": "C39560D121259CD6",
+  "required": [
+    {
+      "path": "BepInEx/plugins/UnitFoundry/UnitFoundry.dll",
+      "sha256": "f2f818fc646a54b23d04d0f2659f24e1dca8b10371119044bd06c67b10c1949a"
+    },
+    {
+      "path": "BepInEx/plugins/UnitFoundry/Morkanaut.mrk",
+      "sha256": "77d992b4ca417b4c4217fc2339bdda3d157e2949ba3ab40791f88d78b4a846fd"
+    },
+    {
+      "path": "BepInEx/plugins/UnitFoundry/Morkanaut.lod",
+      "sha256": "a2c5a8e3e9b51d5b5efaa209d87c19b99da4c66b218619be5f01dcdd421dc786"
+    },
+    {
+      "path": "BepInEx/plugins/MekGunz/MekGunz.dll",
+      "sha256": "5d492ca3b74b826b946ab7655ea015ae9c0c23ad7b76b78edb0cd0769a70562a"
+    },
+    {
+      "path": "BepInEx/plugins/MekGunz/Enamel.tex",
+      "sha256": "1cb2876db7912471f1d68446fabaf873a666af8a7864d454f63f7f10c9e33b39"
+    },
+    {
+      "path": "BepInEx/plugins/MekGunz/Runts.mesh",
+      "sha256": "7a551cb7dcd0ce5f604312d161eb3ca94dcb14cc00e4458ca3872eca125549e2"
+    },
+    {
+      "path": "BepInEx/plugins/CoopGateCompat/CoopGateCompat.dll",
+      "sha256": "5acfc827a1b40d07597f1ddac59c9f2df649febda7ed5cce84a13c9659ba483c"
+    },
+    {
+      "path": "BepInEx/plugins/KillaKans/KillaKans.dll",
+      "sha256": "5d6128e2f98a17f79d175adeddb320a4f1657ec5538d11365fbf41f5d2683a3f"
+    },
+    {
+      "path": "BepInEx/plugins/KillaKans/Kans.mesh",
+      "sha256": "be74f18dfcc055cadeacf9db3d774ba1d19b3bd9f2318ad366a9d24e67c5f4b8"
+    },
+    {
+      "path": "BepInEx/plugins/KillaKans/steel.bin",
+      "sha256": "4a8f1a00b83225422fcd03dbacd79d2d0d2e01e7226fa82b9493040f7588300a"
+    },
+    {
+      "path": "BepInEx/plugins/KillaKans/bust.png",
+      "sha256": "f37888a4a4f008f1ef72bde364d115e08ecd29a7260271c3ce17c8700628c4e3"
+    },
+    {
+      "path": "BepInEx/plugins/KillaKans/portrait.png",
+      "sha256": "e0706babe626ea35c98995f487b9b3366c0e4a3c126e49e604715befa9711e26"
+    },
+    {
+      "path": "BepInEx/plugins/Solemnace/Trazyn.dll",
+      "sha256": "92c556737cbedde7c52efdc137f6028f9fe5f07febbe45bf1ebf2fe3752de7a5"
+    },
+    {
+      "path": "BepInEx/plugins/Solemnace/Solemnace.mesh",
+      "sha256": "8f21eedd09ab3b2e356bdab4d504e6468cc450dbdc1e0c7e2bd3b14c97f7300d"
+    },
+    {
+      "path": "BepInEx/plugins/Solemnace/bust.png",
+      "sha256": "f4f753fc1ab4999a3a9ff82b673090589be146d8abc6d825f48f2bd0e4545cb8"
+    },
+    {
+      "path": "BepInEx/plugins/Solemnace/portrait.png",
+      "sha256": "9a48aeb7cc6803c4da87573e51ceb7347d64ded68f1906cf7ad6c395705176bf"
+    },
+    {
+      "path": "../version.txt",
+      "sha256": "b201a0f8988974899b656b8c1883a99f6af2ed269ed3952eefc66ed6accb5c21"
+    },
+    {
+      "path": "BepInEx/core/0Harmony.dll",
+      "sha256": "6c898933b52149e8bcf6722305c7e4d94add47c9e53b364096f91721624c0877"
+    },
+    {
+      "path": "BepInEx/core/AsmResolver.DotNet.dll",
+      "sha256": "045bcdf32427f9bd39bee2620c470372583935c8e89b360931e467dd191d46d1"
+    },
+    {
+      "path": "BepInEx/core/AsmResolver.PE.File.dll",
+      "sha256": "8246433a1a6fb4c012c1814acee8a4ff24f3a4fac593569f6a1e343e68c9d8ee"
+    },
+    {
+      "path": "BepInEx/core/AsmResolver.PE.dll",
+      "sha256": "6ba6d56bf5fd3dd18233b56606a7ed1d42b8c93977b5375716771bf13ea36a1e"
+    },
+    {
+      "path": "BepInEx/core/AsmResolver.dll",
+      "sha256": "64b50030b34654f12805ec4d2848551e431c5f0bcd65cd70d6fe2845f715fb12"
+    },
+    {
+      "path": "BepInEx/core/AssetRipper.CIL.dll",
+      "sha256": "1eeff8d76dda5d65e5145ab0d43a3dac672e096e5692c47e0382ebb3c7c817f9"
+    },
+    {
+      "path": "BepInEx/core/AssetRipper.Primitives.dll",
+      "sha256": "681ba26fd356d9263fdf6afeb1b8f8506802a9503ffa80c9d21e0c4a46743a28"
+    },
+    {
+      "path": "BepInEx/core/BepInEx.Core.dll",
+      "sha256": "a81868a4adb94db733a1eb08faaef1c6e0e209495ba85239354e88b5a4794323"
+    },
+    {
+      "path": "BepInEx/core/BepInEx.Preloader.Core.dll",
+      "sha256": "a40c621fb575668ba61d04dd0dcc9f90e25b2baf8fa89e0f914633a9ab4e40da"
+    },
+    {
+      "path": "BepInEx/core/BepInEx.Unity.Common.dll",
+      "sha256": "7b4ca85e19155a0edadd73361b16dd49ac08feafd4ac17b6973f38f926b24dbf"
+    },
+    {
+      "path": "BepInEx/core/BepInEx.Unity.IL2CPP.dll",
+      "sha256": "bd556379b6ad83f5fdc57b768776c1138bad45eef491d18f832806d5f1ffecae"
+    },
+    {
+      "path": "BepInEx/core/Cpp2IL.Core.dll",
+      "sha256": "a7ae866298472bfa5176c1b5b71adfa9fe6e2f1deef7b8d50f063c0e2c0ba258"
+    },
+    {
+      "path": "BepInEx/core/Disarm.dll",
+      "sha256": "40e804c35369825884534734725d06831a534759478c8d9f3f908d80779a1a93"
+    },
+    {
+      "path": "BepInEx/core/Gee.External.Capstone.dll",
+      "sha256": "18f9cfbfd10b479143a46b3e417ccfce4a62d4c2770da9ed12d553a0b326302c"
+    },
+    {
+      "path": "BepInEx/core/Iced.dll",
+      "sha256": "f058c01321b4cdfc9b9151879e88e59571c8d0ba176fbcf95bc936a8f3d073ed"
+    },
+    {
+      "path": "BepInEx/core/Il2CppInterop.Common.dll",
+      "sha256": "070e04f2276a8963a6d2a7eb52d43b644f3ae9aa3816c34541124d3862f1b37f"
+    },
+    {
+      "path": "BepInEx/core/Il2CppInterop.Generator.dll",
+      "sha256": "95364bf2686f50d114784e482a0e78c472f6a649d07ea31a075328b2b756899d"
+    },
+    {
+      "path": "BepInEx/core/Il2CppInterop.HarmonySupport.dll",
+      "sha256": "f7612ea2e5a4d473b771f34ee3b20cf32dc0c4ecea0185416474999a17fbcc07"
+    },
+    {
+      "path": "BepInEx/core/Il2CppInterop.Runtime.dll",
+      "sha256": "65ab051a681c2c1e52df7596ff738be401aae72cff882ff18241cf54a3ea38a4"
+    },
+    {
+      "path": "BepInEx/core/LibCpp2IL.dll",
+      "sha256": "e0b20bf08276b755d3376884e86695ff9bab937dee3a5f3361aaec4d1280f496"
+    },
+    {
+      "path": "BepInEx/core/Mono.Cecil.Mdb.dll",
+      "sha256": "61637f9940e5e336571cbf945be0f36d6d6050e06288df0f0232d93b26f0bde7"
+    },
+    {
+      "path": "BepInEx/core/Mono.Cecil.Pdb.dll",
+      "sha256": "a5249a04ad8fd7dfd47e4d0a620aed0f7eb6051e1ddec102c541ca3e12f6e2a8"
+    },
+    {
+      "path": "BepInEx/core/Mono.Cecil.Rocks.dll",
+      "sha256": "273292babd45f9f34de5054bd9cdfe1d859a7dbf6f4ad5974fe4ead70698ed5b"
+    },
+    {
+      "path": "BepInEx/core/Mono.Cecil.dll",
+      "sha256": "769a59793d4b8885bbbfbc5aee8f57a0d4e34d275c56c60c03994309b87f67e9"
+    },
+    {
+      "path": "BepInEx/core/MonoMod.Backports.dll",
+      "sha256": "cdd6e9f7bcdb98d2c002f63bfbe85ae80ea36261190a741e64283d769a6c6502"
+    },
+    {
+      "path": "BepInEx/core/MonoMod.ILHelpers.dll",
+      "sha256": "0081403bdcef3340f78c7ccded0be6ae0507b397ee8b9980b44f01bf9f93aed1"
+    },
+    {
+      "path": "BepInEx/core/MonoMod.RuntimeDetour.dll",
+      "sha256": "1b3d55f53cb9f9f2550daed4dfd300b247d71698a0ace82bc7b9ff38d563594f"
+    },
+    {
+      "path": "BepInEx/core/MonoMod.Utils.dll",
+      "sha256": "72a5b4249985873d7ecb160cbbed7a1e6540a38ee7618c72c64b9cb068c1438a"
+    },
+    {
+      "path": "BepInEx/core/SemanticVersioning.dll",
+      "sha256": "a5b57607225a0ebde049e93469f49e5b2d07a7d602a03864ce3a72ccf57103a2"
+    },
+    {
+      "path": "BepInEx/core/StableNameDotNet.dll",
+      "sha256": "280373b93a140395489d714703ac61f8d02c7aa07ac6e34024f8f0e26901325a"
+    },
+    {
+      "path": "BepInEx/core/WasmDisassembler.dll",
+      "sha256": "f837036e0db02d6f3dde76de573fd9a847a1175d61818607e40c46952f5c66c0"
+    },
+    {
+      "path": "BepInEx/core/dobby.dll",
+      "sha256": "8015de7d867245a1095d13947a63763878e4cf5fd3d3089b63cc39200b055ded"
+    },
+    {
+      "path": "dotnet/System.Private.CoreLib.dll",
+      "sha256": "2caa46d2ae726e135592033b6c682232a08698c23dbd1a9207f86c4cca081ad7"
+    },
+    {
+      "path": "dotnet/coreclr.dll",
+      "sha256": "04377968c540f704aae92ecb0ec9bbfd5fddfe226dfca30aa3eeb52006a44fd8"
+    },
+    {
+      "path": "dotnet/hostpolicy.dll",
+      "sha256": "3eee1bf88acdac74aedea15eb4ba2c4410d2082184266cd929c1310462115095"
+    },
+    {
+      "path": "winhttp.dll",
+      "sha256": "0f39399eba05dea9419781187ae2a6b0555afcdf1859f1319b6213be7729013b"
+    }
+  ],
+  "maps": [
+    {
+      "id": "Highlands_PrismSite_Custom_Oath20",
+      "title": "誓约高原 · 四人守城 · 20 波",
+      "files": [
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Oath20/battlefield.json",
+          "sha256": "cd5c3dc7cb4c48f7f871f6ab7beb39247754099f663cae38005120848b1a8b32"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Oath20/battleplan.json",
+          "sha256": "df11b068d741982786ad416f25ab5475012b69f2ef1aa7e31d7d996fee7eb211"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Oath20/config/ScriptingTemplates/BaseTemplates/Highlands_PrismSite_Custom_Oath20_BP_Template_01.json",
+          "sha256": "ee139b9126729856dac3f69ba9022717161392af5d198401f4c20143343de6eb"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Oath20/meta.json",
+          "sha256": "f613a16da11cd54c9efdfe2e73ad4cd1f3dcddda93370619fd1580121ee1dcb8"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Oath20/scenario.json",
+          "sha256": "088f59a5f73ed6c7fba2973e63a6acbb76983a83f114a3d82395873ba9f0f4ef"
+        },
+        {
+          "path": "BepInEx/plugins/OathGuard/OathGuard.dll",
+          "sha256": "f36caa1726ec0237b482d14c3a4d17bad34f7f8d801b4f3caa8de39bfa4ce230"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/DoW4CustomMaps.dll",
+          "sha256": "5264c89b34da476b58433a9a8ff7ed2d7478342346e725718a7223ba966d94aa"
+        }
+      ],
+      "output": [],
+      "code": "38C8B80E528004DE",
+      "oath": true
+    },
+    {
+      "id": "Highlands_Scrapyard_Custom_FactoryMid_4P",
+      "title": "仅中路 2v2 高资源 · 工厂突袭",
+      "files": [
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_4P/battlefield.json",
+          "sha256": "ac7690ac0749263ef62edef131bcdabf339774274a8d257c3e88564c1bf16ebc"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_4P/battleplan.json",
+          "sha256": "e0f338733b6b2671f4a59b518c13e47fbfd51636c2312e03aea3f453373020a1"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_4P/config/ScriptingTemplates/BaseTemplates/Highlands_Scrapyard_Custom_FactoryMid_4P_BP_Template_01.json",
+          "sha256": "0f461994d4d7145ea12622d1d32dc103ec3fbd0bf90c59fac2311ca335fc2801"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_4P/meta.json",
+          "sha256": "b8ee612e13cca28fca504a45c88fe9ae3bc2277694a729dbc32b272ce8d2a572"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_4P/scenario.json",
+          "sha256": "f20fc4bd378dfe5c0d432a36b355409ce9fa5b8bc3653d75dc95dfffd6027ff1"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/DoW4CustomMaps.dll",
+          "sha256": "5264c89b34da476b58433a9a8ff7ed2d7478342346e725718a7223ba966d94aa"
+        }
+      ],
+      "output": [],
+      "code": "BC353561D67D499C",
+      "oath": false
+    },
+    {
+      "id": "Highlands_Scrapyard_Custom_FactoryMid_6P",
+      "title": "仅中路 3v3 高资源 · 工厂突袭",
+      "files": [
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_6P/battlefield.json",
+          "sha256": "082490961496ab585615b05d58f14577404ecf6148f9b536ebe7d2c7ff8751b3"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_6P/battleplan.json",
+          "sha256": "41cbd617ee6162ca8f5cfd3c39497ff48233d6bd5fa10f251cd3749396b06ad3"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_6P/config/ScriptingTemplates/BaseTemplates/Highlands_Scrapyard_Custom_FactoryMid_6P_BP_Template_01.json",
+          "sha256": "7404e8da483574a1b8b83da850c43b6eaf325ca36cb2799538cab5627446fa4b"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_6P/meta.json",
+          "sha256": "bbef43e98ce231d964a59767c7ecbf4112e37531a74797858ba3a082ec9afdbe"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_6P/scenario.json",
+          "sha256": "4f56ede98cc5c2131ae5980f986fc432fd7630a68120596f0bd8742b964da930"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/DoW4CustomMaps.dll",
+          "sha256": "5264c89b34da476b58433a9a8ff7ed2d7478342346e725718a7223ba966d94aa"
+        }
+      ],
+      "output": [],
+      "code": "B3073423250EF77A",
+      "oath": false
+    },
+    {
+      "id": "Highlands_Scrapyard_Custom_FactoryMid_8P",
+      "title": "仅中路 4v4 高资源 · 工厂突袭",
+      "files": [
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_8P/battlefield.json",
+          "sha256": "91adcc5ca557a636781111d992877258034d0464a6c47908606006663ed82ad7"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_8P/battleplan.json",
+          "sha256": "54ea5d9707c6b55f3ad0755f9bf44ca9a509b6a57c3a53afe3cec92656bb525e"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_8P/config/ScriptingTemplates/BaseTemplates/Highlands_Scrapyard_Custom_FactoryMid_8P_BP_Template_01.json",
+          "sha256": "eecedd8d4536990d9352fca256c3b3f2a87c6a1821d7a8dbf9556b9af2f90b00"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_8P/meta.json",
+          "sha256": "c9b0cd568a86acc1b8e3ed680365eef4add1ea462c2f7eb66df0ce0bfbc8b6f0"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_8P/scenario.json",
+          "sha256": "86e309c2f01726c7aebeeabedbf53c8abf7aaeb31b923a9f74ba65f51ae1ac75"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/DoW4CustomMaps.dll",
+          "sha256": "5264c89b34da476b58433a9a8ff7ed2d7478342346e725718a7223ba966d94aa"
+        }
+      ],
+      "output": [],
+      "code": "738476E5642D3279",
+      "oath": false
+    },
+    {
+      "id": "HiveCity_Manufactorum_Custom_MidRich_4P",
+      "title": "仅中路 2v2 多资源 · 钢铁熔炉",
+      "files": [
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_4P/battlefield.json",
+          "sha256": "38790ed1fbb58db9fc810c52267ed13f191fa0451070d3c0ab9f7d43316c97ac"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_4P/battleplan.json",
+          "sha256": "8af6e33e5ad5d25b264672b43fec5d8d046259e987c9f1dceb23db99d2028185"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_4P/config/ScriptingTemplates/BaseTemplates/HiveCity_Manufactorum_Custom_MidRich_4P_BP_Template_01.json",
+          "sha256": "3a5b22c940440c5a3570f9b70446f3879da9a052b6520e44a8bb83b39d449071"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_4P/meta.json",
+          "sha256": "a6b8d436f3849155755788630a48b9219aa235e95dabaac39283fcfd3bb65bf1"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_4P/scenario.json",
+          "sha256": "150ba9e9cf5b5b3958b13597c44e0fb1ac7909724d8c29f237b5ce76b7d20bac"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/DoW4CustomMaps.dll",
+          "sha256": "5264c89b34da476b58433a9a8ff7ed2d7478342346e725718a7223ba966d94aa"
+        }
+      ],
+      "output": [],
+      "code": "6DDCD9A669752EB3",
+      "oath": false
+    },
+    {
+      "id": "HiveCity_Manufactorum_Custom_MidRich_6P",
+      "title": "仅中路 3v3 多资源 · 钢铁熔炉",
+      "files": [
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_6P/battlefield.json",
+          "sha256": "d3663461cd76f2a46cafbd1075cc9392d44f263aee0dcf90eb4f26b15da887c9"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_6P/battleplan.json",
+          "sha256": "e03ff19f9e716c47f22f9a7b2f4eb8aba3fc66713f9ccbc27305cc786e111da8"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_6P/config/ScriptingTemplates/BaseTemplates/HiveCity_Manufactorum_Custom_MidRich_6P_BP_Template_01.json",
+          "sha256": "24d772d6a16e5fd2d659a4ee0c233c999468a86199a231a225642830b0627c68"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_6P/meta.json",
+          "sha256": "ce7b4b4f5406269f99435ed2ffccf8bf73bb38b7ee8e03f03fc460065feb0203"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_6P/scenario.json",
+          "sha256": "4dd80487b6533a1c65dd77c8ecb54e36afaaf7d7c11fb8e6c5274a5eb94a3692"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/DoW4CustomMaps.dll",
+          "sha256": "5264c89b34da476b58433a9a8ff7ed2d7478342346e725718a7223ba966d94aa"
+        }
+      ],
+      "output": [],
+      "code": "ED5843018561C0F5",
+      "oath": false
+    },
+    {
+      "id": "HiveCity_Manufactorum_Custom_SinglePass_6P",
+      "title": "仅中路 3v3 · 钢铁熔炉 V2",
+      "files": [
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_6P/battlefield.json",
+          "sha256": "f4c9b59585184b60d6b0f11e986c5010f018325f53d5edbef31d0407c94453f5"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_6P/battleplan.json",
+          "sha256": "c716433dd859adc706bfb9ca283dd02a06d49c146a85e7aedda5b8d4932f6129"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_6P/config/ScriptingTemplates/BaseTemplates/HiveCity_Manufactorum_Custom_SinglePass_6P_BP_Template_01.json",
+          "sha256": "9bdc62950ff29de65ba3c98556e522c79154b123846c85d949540173f6a25742"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_6P/meta.json",
+          "sha256": "1eeb1ee8cc39a99122e3d9e30b0adf108e3da7715d0bcc53eb3f4487426deab8"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_6P/scenario.json",
+          "sha256": "443b45c829e167ff89a5849bf2ac5af78e6413d198d5cfd875ddc983a7bf7dca"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/DoW4CustomMaps.dll",
+          "sha256": "5264c89b34da476b58433a9a8ff7ed2d7478342346e725718a7223ba966d94aa"
+        }
+      ],
+      "output": [],
+      "code": "2161F6EFFF444C50",
+      "oath": false
+    },
+    {
+      "id": "HiveCity_Manufactorum_Custom_SinglePass_8P",
+      "title": "仅中路 4v4 · 钢铁熔炉 V2",
+      "files": [
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_8P/battlefield.json",
+          "sha256": "d5c811022534a9e9d5c94f0ca4c319311fa08560166c86729733e7124d6ab0db"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_8P/battleplan.json",
+          "sha256": "56040bc20fdd946338363765b57ebc2c0c8d31d0eced7047754335930f7e54d5"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_8P/config/ScriptingTemplates/BaseTemplates/HiveCity_Manufactorum_Custom_SinglePass_8P_BP_Template_01.json",
+          "sha256": "dace7c97960cfab9ab2d19e0413d2f19cf80180216af734eacfea92dfcf6479a"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_8P/meta.json",
+          "sha256": "7e07ccd716dff1bddf1df20ddc0fd3a358a7f6e8d60e4d1832c8f9417b47def0"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_8P/scenario.json",
+          "sha256": "bd6b3166f6b379cc94c4c518edf803f2294843179e5bc2fd141dea7939cfdeba"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/DoW4CustomMaps.dll",
+          "sha256": "5264c89b34da476b58433a9a8ff7ed2d7478342346e725718a7223ba966d94aa"
+        }
+      ],
+      "output": [],
+      "code": "AD867DE81BA9E1ED",
+      "oath": false
+    },
+    {
+      "id": "HiveCity_Manufactorum_Custom_Labyrinth_8P",
+      "title": "钢铁迷宫 Labyrinth of Steel 4v4",
+      "files": [
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/recipes/HiveCity_Manufactorum_Custom_Labyrinth_8P.json",
+          "sha256": "e895a404877d83e5d2c750668cbf330d27325e246402a8992705cbdb1a602b00"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/DoW4CustomMaps.dll",
+          "sha256": "5264c89b34da476b58433a9a8ff7ed2d7478342346e725718a7223ba966d94aa"
+        }
+      ],
+      "output": [
+        {
+          "path": "BepInEx/dumps/CustomMaps/built/HiveCity_Manufactorum_Custom_Labyrinth_8P/basetemplate.json",
+          "sha256": "fea1e9ebfbf79f37c58c2a3edbd662a3685c5a503a141603256b1b0801676764"
+        },
+        {
+          "path": "BepInEx/dumps/CustomMaps/built/HiveCity_Manufactorum_Custom_Labyrinth_8P/battlefield.json",
+          "sha256": "4fce1ffdf36af5a3401f0277bdd7d293e99689087734a8be05b96accd4ddc7d4"
+        },
+        {
+          "path": "BepInEx/dumps/CustomMaps/built/HiveCity_Manufactorum_Custom_Labyrinth_8P/battleplan.json",
+          "sha256": "111deef43bedadb03b53f4deb0a44875a99078667fcfda78a9d5e34b7e66dd02"
+        },
+        {
+          "path": "BepInEx/dumps/CustomMaps/built/HiveCity_Manufactorum_Custom_Labyrinth_8P/scenario.json",
+          "sha256": "a6c479fc661f3df68b8be812009b341e37c614042345af2718729feb88916ae6"
+        }
+      ],
+      "code": "0BAC43F177F3CDA0",
+      "oath": false
+    }
+  ]
+}

@@ -15,8 +15,12 @@ global using Updater=KingArt.GameCore.Internal.ApplicationUpdater.ApplicationUpd
 global using static Solemnace.Plugin;
 namespace Solemnace;
 
-[BepInPlugin("local.necron.solemnace","Solemnace","1.3.0")]
+[BepInPlugin("local.necron.solemnace","Solemnace","1.4.0")]
 public class Plugin:BasePlugin {
+ public static Func<BattleSetup,bool> FriendBattle { private get; set; }
+ public static Func<Assets.Code.GameSetup.GameSetupConfig,bool> FriendLobby { private get; set; }
+ internal static bool Approved(BattleSetup setup)=>FriendBattle?.Invoke(setup)==true;
+ internal static bool PrivateRoom(Assets.Code.GameSetup.GameSetupConfig setup)=>FriendLobby?.Invoke(setup)==true;
  internal const int BaseDps=200;
  internal const string Source="unit_nec_chronomancuniq_default", Guard="unit_nec_lychguard_hyperphaseswd_default", Warrior="unit_nec_warrior_gaussflayer_default",Lord="unit_nec_trazyn_default", Body="md_nec_trazyn", Staff="wpn_nec_trazyn_obliterator";
  internal static BepInEx.Logging.ManualLogSource log;

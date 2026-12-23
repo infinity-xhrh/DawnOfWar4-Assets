@@ -23,7 +23,9 @@ static class Garage {
   atlas=new Texture2D(1024,1024,TextureFormat.RGBA32,true,false){name="Kan | steel",ignoreMipmapLimit=true,filterMode=FilterMode.Trilinear,anisoLevel=2};
   atlas.LoadRawTextureData(raw);atlas.Apply(true,true);
   enamel=new Material(shader){name="Kan | red enamel"};enamel.SetTexture("_BaseColorMap",atlas);
-  enamel.SetColor("_BaseColor",Color.white);enamel.SetFloat("_Metallic",.24f);enamel.SetFloat("_Smoothness",.34f);HullSurface.Seal(enamel);
+  enamel.SetColor("_BaseColor",Color.white);enamel.SetFloat("_Metallic",.24f);enamel.SetFloat("_Smoothness",.34f);
+  HullSurface.Seal(enamel);
+  Info($"Killa Kan material {enamel.name} queue={enamel.renderQueue}");
   using var r=Data("Kans.mesh");
   if(r.ReadInt32()!=0x334e414b||r.ReadInt32()!=11)throw new InvalidDataException("Kans header");
   Motion.Load(r);
@@ -91,6 +93,7 @@ sealed class Kan:IDisposable {
   if(stock.Length==0||index<0||index>4)throw new Exception("Missing walker rig "+id);
   hidden=new bool[stock.Length];
   var driver=stock[0];
+  uint layers=HullSurface.VehicleLayers(driver.renderingLayerMask);
   body=new GameObject("Killa Kan").transform;body.gameObject.SetActive(false);
   body.SetParent(root,false);body.localScale=Vector3.one*.89f;
   for(int j=0;j<rig.Length;j++){
@@ -118,7 +121,7 @@ sealed class Kan:IDisposable {
     m=skin;
    }
    m.sharedMaterial=Garage.enamel;
-   m.renderingLayerMask=(driver.renderingLayerMask|128u)&~(64u|1024u|2048u);
+   m.renderingLayerMask=layers;
    m.receiveShadows=driver.receiveShadows;m.lightProbeUsage=driver.lightProbeUsage;
    m.shadowCastingMode=driver.shadowCastingMode;m.motionVectorGenerationMode=MotionVectorGenerationMode.Object;
    return t;

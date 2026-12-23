@@ -1,14 +1,22 @@
 # 文件校验
 
-## 2026-12-22 更新
+## 2026-12-23 更新
 
 以下清单的路径相对各自所在目录，SHA-256 使用小写十六进制。它们核对的是本次提交到仓库的模型、插件安装文件及其配套源码；不是 GitHub Release 附件清单。
 
-- [塔拉辛 1.3.0 模型、预览与制作脚本](assets/Trazyn/SHA256SUMS.txt)
-- [Solemnace 1.3.0 运行文件](plugins/Solemnace/SHA256SUMS.txt)
-- [杀戮罐 1.1.0 模型、预览与制作脚本](assets/KillaKans/SHA256SUMS.txt)
-- [KillaKans 1.1.0 运行文件](plugins/KillaKans/SHA256SUMS.txt)
-- [OrkUnits 2.0.3 运行文件](plugins/OrkUnits/SHA256SUMS.txt)
+- [Friends-Units 2.1.0 完整补丁目录](plugins/FriendsUnits/dist/SHA256SUMS.txt) — 官方导出清单，含 16 个运行文件、核对器、说明与 checks.json，共 19 项
+- [塔拉辛模型、预览与制作脚本](assets/Trazyn/SHA256SUMS.txt) — 资源未随 1.4.0 更换
+- [Solemnace 1.4.0 运行文件](plugins/Solemnace/SHA256SUMS.txt)
+- [杀戮罐模型、预览与制作脚本](assets/KillaKans/SHA256SUMS.txt) — 资源未随 1.2.0 更换
+- [KillaKans 1.2.0 运行文件](plugins/KillaKans/SHA256SUMS.txt)
+
+## 2026-12-22 交付的独立版本
+
+以下清单的路径相对各自所在目录，SHA-256 使用小写十六进制。它们核对的是本次提交到仓库的模型、插件安装文件及其配套源码；不是 GitHub Release 附件清单。
+
+- [OrkUnits 2.0.3 独立历史包运行文件](plugins/OrkUnits/SHA256SUMS.txt)
+
+塔拉辛与杀戮罐的独立目录已更新到 1.4.0 / 1.2.0，清单见上方 2026-12-23 更新；旧 1.3.0 / 1.1.0 二进制只保留在 Git 历史中，新整包内均为更新后的版本。
 
 ## 2026-12-21 新增地图与模型
 

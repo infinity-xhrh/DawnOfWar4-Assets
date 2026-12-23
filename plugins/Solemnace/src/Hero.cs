@@ -47,6 +47,7 @@ internal static class Vault {
   hero=unit;return true;
  }
  internal static bool Local(GameSetupConfig config)=>config!=null && !config.IsMultiplayer && config.SetupType==GameSetupType.Skirmish && Allowed(config.Scenario);
+ internal static bool CanChoose(GameSetupConfig config)=>Local(config)||PrivateRoom(config);
  static bool Allowed(ScenarioConfig scenario)=>!string.IsNullOrEmpty(scenario?.Identifier) && !scenario.Identifier.Contains("Oath",StringComparison.OrdinalIgnoreCase)&&!scenario.Identifier.Contains("WaveDefense",StringComparison.OrdinalIgnoreCase);
  [HarmonyPatch(typeof(GameSetupService),nameof(GameSetupService.SetupGame))]
  static class Init {
@@ -58,7 +59,7 @@ internal static class Vault {
  static class Menu {
   static void Postfix(ref Heroes __result){
    try{
-    if(__result==null||!__result.Contains(Source)||__result.Contains(Lord)||!Local(ServiceLocator.GetService<GameSetupService>()?.CurrentSetup)||!Make())return;
+    if(__result==null||!__result.Contains(Source)||__result.Contains(Lord)||!CanChoose(ServiceLocator.GetService<GameSetupService>()?.CurrentSetup)||!Make())return;
     var more=new Heroes();foreach(var v in __result)more.Add(v);more.Add(Lord);__result=more;
     Info("Third commander available.");
    }catch(Exception e){log.LogError(e);}
@@ -70,19 +71,24 @@ internal static class Vault {
    var local=Keys.local;
    Cleanup();
    try{
-    if(__5)return;
+    if(__4==null)return;
     var mask=__4.ScenarioModes;
-    if((mask&(ScenarioModes.Skirmish|ScenarioModes.Singleplayer))!=(ScenarioModes.Skirmish|ScenarioModes.Singleplayer)||(mask&(ScenarioModes.Multiplayer|ScenarioModes.Campaign|ScenarioModes.Crusade|ScenarioModes.TheLastStand))!=0||!Allowed(__1))return;
+    bool network=__5||(mask&ScenarioModes.Multiplayer)!=0;
+    if(network ? !Approved(__4) : mask!=(ScenarioModes.Skirmish|ScenarioModes.Singleplayer)||!Allowed(__1))return;
+    var selected=new List<KingArt.BattleLib.Factions.BattleSlotId>();
     foreach(var sl in __4.Slots){
      if(sl.ChosenFaction!=Faction.Necron||sl.ChosenHeroIdentifiers==null)continue;
-     Info($"deployment slot={sl.BattleSlotId} local={local} type={sl.AIType}");
-     if(local.HasValue&&sl.BattleSlotId!=local.Value)continue;
+     Info($"deployment slot={sl.BattleSlotId} network={network} type={sl.AIType}");
+     if(!network&&local.HasValue&&sl.BattleSlotId!=local.Value)continue;
      foreach(var h in sl.ChosenHeroIdentifiers)Info("battle commander "+h);
-     if(sl.ChosenHeroIdentifiers.Contains(Lord)&&Make()){
-      Recruitment.Install();game=__instance;Info("Solemnace attached");break;
-     }
+     if(sl.ChosenHeroIdentifiers.Contains(Lord))selected.Add(sl.BattleSlotId);
     }
-   }catch(Exception e){log.LogError(e);}
+    if(selected.Count==0||!Make())return;
+    Recruitment.Install();
+    Relics.SetSlots(selected);
+    game=__instance;
+    Info($"Solemnace attached network={network} selected={selected.Count}");
+   }catch(Exception e){Cleanup();log.LogError(e);}
   }
  }
  static void Cleanup(){
@@ -91,6 +97,8 @@ internal static class Vault {
  }
  [HarmonyPatch(typeof(Game),nameof(Game.UnloadBattle))]
  static class Exit {static void Prefix()=>Cleanup();}
+ [HarmonyPatch(typeof(KingArt.Application.ServiceGame),nameof(KingArt.Application.ServiceGame.CleanUp))]
+ static class ClearSession {static void Prefix()=>Cleanup();}
 }
 [HarmonyPatch(typeof(KingArt.Localization.Internal.Text.LocalizationTextManager),"LocalizeString")]
 static class Language {

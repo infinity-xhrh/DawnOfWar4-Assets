@@ -19,7 +19,7 @@ foreach($variant in 'Debug','Release'){
 Add-Type -Path ../DawnOfWar4/BepInEx/core/Mono.Cecil.dll
 $lib=[Mono.Cecil.AssemblyDefinition]::ReadAssembly((Join-Path $release 'Trazyn.dll'))
 try{
- if($lib.Name.Version.ToString(3) -ne '1.3.0'){throw 'Incorrect assembly version'}
+ if($lib.Name.Version.ToString(3) -ne '1.4.0'){throw 'Incorrect assembly version'}
  if(($lib.MainModule.GetType('Solemnace.Plugin').Fields | Where-Object Name -eq 'BaseDps').Constant -ne 200){throw 'DPS mismatch'}
  foreach($t in $lib.MainModule.GetTypes()){
   if($t.Name -in 'Trial','Probe','InspectGame'){throw "Debug class $t"}

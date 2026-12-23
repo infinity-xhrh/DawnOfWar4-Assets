@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+  <TargetFramework>net6.0</TargetFramework>
+  <Version>1.2.0</Version>
+  <ImplicitUsings>enable</ImplicitUsings>
+  <NuGetAudit>false</NuGetAudit>
+  <LangVersion>latest</LangVersion>
+  <Base>$(MSBuildProjectDirectory)/../DawnOfWar4/BepInEx</Base>
+</PropertyGroup>
+<ItemGroup>
+  <Compile Remove="Checks/**/*.cs;before130/**/*.cs;Probe.cs;Inspect.cs" />
+  <Reference Include="$(Base)/core/BepInEx.Core.dll;$(Base)/core/0Harmony.dll;$(Base)/core/BepInEx.Unity.IL2CPP.dll;$(Base)/core/Il2CppInterop.Runtime.dll;$(Base)/interop/*.dll" Private="false" />
+</ItemGroup>
+</Project>
+

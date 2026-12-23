@@ -12,19 +12,31 @@ internal static class Relics {
  static bool optionsReady;
  internal static volatile int owner=-1;
  internal static BattleSlotId side;
+ static BattleSlotId[] slots=Array.Empty<BattleSlotId>();
+ // Written and consumed only by the simulation. The HUD's owner and side
+ // never select the units that can transfer damage.
+ static readonly HashSet<int> carriers=new();
+ internal static void SetSlots(IEnumerable<BattleSlotId> chosen){
+  slots=chosen.Distinct().OrderBy(x=>(int)x).ToArray();
+  Info("Trazyn slots="+string.Join(",",slots));
+ }
  internal static int Tick=>Vault.game._battle.CurrentTick;
  internal static void Reset(){
   online=collector=host=optionsReady=false;owner=-1;
+  carriers.Clear();slots=Array.Empty<BattleSlotId>();side=default;
  }
- internal static Unit Find(){
+ internal static Unit Find()=>Find(side);
+ static Unit Find(BattleSlotId slot){
   var us=Battle.UnitSystem;
-  if(us==null||!us.TryGetUnitsForBattleSlot(side,out var ids))return null;
+  if(us==null||!us.TryGetUnitsForBattleSlot(slot,out var ids))return null;
+  Unit best=null;
   foreach(var id in ids){
    if(us.GetUnitIdentifier(id)!=Lord)continue;
    var u=us.GetUnit(id);
-   if(u!=null&&!u.IsMarkedForDelayedDeath&&Battle.CombatSystem.TryGetDamageModel(u.DamageModelId,out var dm)&&dm.Enabled&&dm.CurrentHealth>0)return u;
+   if(u!=null&&!u.IsMarkedForDelayedDeath&&Battle.CombatSystem.TryGetDamageModel(u.DamageModelId,out var dm)&&dm.Enabled&&dm.CurrentHealth>0&&
+      (best==null||u.EntityId<best.EntityId))best=u;
   }
-  return null;
+  return best;
  }
  internal static DamageModel Nearest(Unit source){
   var us=Battle.UnitSystem;float best=1600f;DamageModel result=null;
@@ -47,9 +59,9 @@ internal static class Relics {
   // Only the amount still payable after mitigation reaches this method.
   // Stay on the simulation thread. Never pass a managed DamageCause across a patch.
   static void Prefix(DamageModel __instance,ref float __0){
-   if(!host||!online||__0<=0||__instance.EntityId!=owner)return;
+   if(!Vault.Active||__0<=0||!carriers.Contains(__instance.EntityId))return;
    try{
-    if(!Battle.UnitSystem.TryGetUnit(owner,out Unit source)||source.Identifier!=Lord||source.BattleSlotId!=side)return;
+    if(!Battle.UnitSystem.TryGetUnit(__instance.EntityId,out Unit source)||source.Identifier!=Lord||!slots.Contains(source.BattleSlotId))return;
     for(int i=0;i<128 && __0>.00001f;i++){
      var recipient=Nearest(source);if(recipient==null)break;
      float hp=recipient.CurrentHealth,paid=0;
@@ -65,42 +77,53 @@ internal static class Relics {
      Info($"host paid={paid} loss={loss} recipient={recipient.EntityId} remainder={__0}");
 #endif
     }
-   }catch(Exception e){host=false;log.LogError(e);}
+   }catch(Exception e){log.LogError(e);}
   }
  }
  [HarmonyPatch(typeof(ResourceSystem),nameof(ResourceSystem.Plan))]
  static class Sim {
   static void Postfix(ResourceSystem __instance){
-   if(!online||!Vault.Active)return;
+   if(!Vault.Active)return;
    try{
     if(!optionsReady){
      if(Battle.UpgradeSystem==null)return;
-     Ready.RegisterOptions();optionsReady=true;
+     foreach(var slot in slots)RegisterOptions(slot);
+     optionsReady=true;
     }
-    var u=Find();owner=u?.EntityId??-1;
+    carriers.Clear();
     var system=Battle.AbilitySystem;
-    host=u!=null&&system.HasAbility(KingArt.BattleLib.Abilities.AbilityType.MultiStep,owner,Wargear.HostId,out _,true);
-    collector=u!=null&&system.HasAbility(KingArt.BattleLib.Abilities.AbilityType.MultiStep,owner,Wargear.CollectorId,out _,true);
-   }catch(Exception e){online=false;log.LogError(e);}
+    if(system==null)return;
+    int local=-1;
+    foreach(var slot in slots){
+     var u=Find(slot);if(u==null)continue;
+     int id=u.EntityId;
+     if(system.HasAbility(KingArt.BattleLib.Abilities.AbilityType.MultiStep,id,Wargear.HostId,out _,true))carriers.Add(id);
+     if(online&&slot==side)local=id;
+    }
+    owner=local;
+#if DEBUG
+    host=carriers.Contains(local);
+    collector=local>=0&&system.HasAbility(KingArt.BattleLib.Abilities.AbilityType.MultiStep,local,Wargear.CollectorId,out _,true);
+#endif
+   }catch(Exception e){log.LogError(e);}
   }
  }
  [HarmonyPatch(typeof(Updater),nameof(Updater.Update))]
  static class Ready {
   static void Postfix(){
-   var g=Vault.game;if(g==null||!g.IsBattleRunning||g.IsMultiplayerGame||online)return;
+   var g=Vault.game;if(g==null||!g.IsBattleRunning||online)return;
    try{
     if(g._battle.CurrentTick<4)return;
     side=g.LocalPlayerBattleSlotId;online=true;Portrait.Bind();
    }catch(Exception e){log.LogError(e);}
   }
-  // The skirmish slot uses an explicit upgrade whitelist, so custom upgrades are
-  // unknown to UpgradeSystem until their option models exist for this slot.
-  internal static void RegisterOptions(){
+ }
+ // Register on the simulation clock for every selected slot, including remote peers.
+ static void RegisterOptions(BattleSlotId slot){
    var system=Battle.UpgradeSystem;
    if(system==null)return;
    foreach(var id in new[]{Wargear.StaffItem,Wargear.Protection,Wargear.Gallery,Wargear.Surrogate})
-    system.SetUpgradeOptionStatus(side,id,UpgradeOptionModel.UpgradeOptionStatus.Visible,UpgradeOptionModel.UpgradeOptionLockedReason.TemporarilyLocked);
-   Info("Registered wargear options for battle slot "+side);
-  }
+    system.SetUpgradeOptionStatus(slot,id,UpgradeOptionModel.UpgradeOptionStatus.Visible,UpgradeOptionModel.UpgradeOptionLockedReason.TemporarilyLocked);
+   Info("Registered wargear options for battle slot "+slot);
  }
 }

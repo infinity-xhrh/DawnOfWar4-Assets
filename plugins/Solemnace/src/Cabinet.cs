@@ -5,30 +5,45 @@ using KingArt.Ui.Public.MVVM;
 using static Solemnace.Relics;
 namespace Solemnace;
 
-// Keep the choice local to the human's scenario setup. The backing scene can
-// be reused by multiplayer, so only extend it for the duration of a UI refresh.
+// All peers must be able to display a remote player's choice. Only the owner
+// can change a choice, through the game's normal FactionHero property.
 [HarmonyPatch(typeof(PlayerSlotViewModel),"RefreshFactionHeroes")]
 static class Choices {
- internal static bool Eligible(GameSetupSlot slot) =>slot!=null && slot.IsOccupiedByLocalPlayer&&
-  slot.BattleSetup.ChosenFaction==Faction.Necron&&Vault.Local(slot.GameSetupService.CurrentSetup);
- static void Prefix(PlayerSlotViewModel __instance,ref Il2CppSystem.Collections.Generic.List<string> __state){
+ internal static bool Visible(GameSetupSlot slot) {
+  if(slot?.BattleSetup==null||slot.BattleSetup.ChosenFaction!=Faction.Necron)return false;
+  var config=slot.GameSetupService?.CurrentSetup;
+  return (slot.IsOccupiedByLocalPlayer&&Vault.Local(config))||PrivateRoom(config);
+ }
+ internal static bool Eligible(GameSetupSlot slot)=>slot!=null&&slot.IsOccupiedByLocalPlayer&&Visible(slot);
+ internal static void Extend(PlayerSlotViewModel view,ref Il2CppSystem.Collections.Generic.List<string> added){
   try{
-   var slot=__instance.AssignedSetupSlot;if(!Eligible(slot)||!Vault.Make())return;
+   var slot=view.AssignedSetupSlot;if(!Visible(slot)||!Vault.Make())return;
    var scene=slot.GameSetupService.CurrentSetup.Scenario;
    if(!scene.FactionsAvailableHeroes.TryGetValue(Faction.Necron,out var ids)||!ids.Contains(Source)||ids.Contains(Lord))return;
-   __state=ids;ids.Add(Lord);
+   if(slot.GameSetupService.CurrentSetup.IsMultiplayer)Portrait.Bind();
+   ids.Add(Lord);added=ids;
   }catch(Exception e){log.LogWarning(e);}
  }
+ static void Prefix(PlayerSlotViewModel __instance,ref Il2CppSystem.Collections.Generic.List<string> __state)=>Extend(__instance,ref __state);
  static void Finalizer(Il2CppSystem.Collections.Generic.List<string> __state){
   if(__state!=null)__state.Remove(Lord);
  }
 }
 [HarmonyPatch(typeof(PlayerSlotViewModel),"OnFactionHeroChanged")]
 static class Pick {
- static bool Prefix(PlayerSlotViewModel __instance, DropDownImageEntry __0){
-  if(__0==null||!Choices.Eligible(__instance.AssignedSetupSlot))return true;
-  if(__0.Text!=Lord&&__0.Text!="无尽者塔拉辛"&&__0.TooltipTitle!="无尽者塔拉辛")return true;
-  __instance.AssignedSetupSlot.ChangeFactionHero(Lord);return false;
+ static bool Prefix(PlayerSlotViewModel __instance, DropDownImageEntry __0,ref Il2CppSystem.Collections.Generic.List<string> __state){
+  if(__0==null)return true;
+  bool trazyn=__0.Text==Lord||__0.Text=="无尽者塔拉辛"||__0.TooltipTitle=="无尽者塔拉辛";
+  if(!Choices.Eligible(__instance.AssignedSetupSlot))return !trazyn;
+  // The original handler indexes FactionsAvailableHeroes again at click time,
+  // even when the UI entry carries an image rather than the localized name.
+  Choices.Extend(__instance,ref __state);
+  if(!trazyn)return true;
+  if(Vault.hero!=null)__instance.AssignedSetupSlot.ChangeFactionHero(Lord);
+  return false;
+ }
+ static void Finalizer(Il2CppSystem.Collections.Generic.List<string> __state){
+  if(__state!=null)__state.Remove(Lord);
  }
 }
 [HarmonyPatch(typeof(Updater),nameof(Updater.Update))]
@@ -43,11 +58,11 @@ static class Keys {
    if(!Vault.Active){
     if(Time.frameCount%15==0){
      lobby=null;
-     if(Vault.hero==null)return;
      var setup=ServiceLocator.GetService<GameSetupService>();
-     if(setup!=null&&Vault.Local(setup.CurrentSetup)&&!ServiceLocator.GetService<Game>().IsGameRunning&&Choices.Eligible(setup.LocalSetupSlot))lobby=setup.LocalSetupSlot;
+     if(setup?.CurrentSetup!=null&&!ServiceLocator.GetService<Game>().IsGameRunning&&
+        Choices.Eligible(setup.LocalSetupSlot)&&Vault.Make())lobby=setup.LocalSetupSlot;
     }
-    if(lobby==null)pressed=false;
+    if(lobby==null){pressed=false;local=null;}
     else local=lobby.BattleSetup.BattleSlotId;
     if(lobby!=null&&(pressed||k!=null&&k.leftAltKey.isPressed&&k.tKey.wasPressedThisFrame&&Application.isFocused)){
      pressed=false;

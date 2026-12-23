@@ -22,7 +22,7 @@ internal static class Recruitment {
     if(src==null)throw new Exception("Chronomancer build option missing on "+id);
     var b=src.MemberwiseClone().Cast<UnitBuildOptionData>();
     b.SimulationData=src.SimulationData.MemberwiseClone().Cast<UnitBuildOptionSimulationData>();
-    b.Id=Guid.NewGuid().ToString();
+    b.Id="8314cbb7-ed51-4f35-9921-28d2be7d501"+id[^1];
     b.Unit=Vault.hero;
     var s=b.SimulationData;
     s.UnitIdentifier=Lord;
@@ -34,7 +34,7 @@ internal static class Recruitment {
     foreach(var raw in src.Conditions._list){
      if(raw.TryCast<IsHeroUnspawnedConditionData>() is {} heroCond){
       var c=heroCond.MemberwiseClone().Cast<IsHeroUnspawnedConditionData>();
-      c.Id=Guid.NewGuid().ToString();
+      c.Id="8314cbb7-ed51-4f35-9921-28d2be7d502"+id[^1];
       c.HeroUnit=Vault.hero;
       c.SimulationData=heroCond.SimulationData.MemberwiseClone().Cast<IsHeroUnspawnedSimulationData>();
       c.SimulationData.UnitIdentifier=Lord;

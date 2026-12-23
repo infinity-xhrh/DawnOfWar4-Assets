@@ -1,6 +1,6 @@
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
-$version='1.3.0'
+$version='1.4.0'
 if((Test-Path ../DawnOfWar4/BepInEx/plugins/Solemnace/trial.once)){throw 'Pending local test'}
 if(Get-Process -Name DawnOfWar4 -ErrorAction SilentlyContinue){throw 'Game is running'}
 $root=Resolve-Path ../DawnOfWar4/BepInEx/plugins/Solemnace

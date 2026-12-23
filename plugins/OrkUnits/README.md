@@ -1,5 +1,7 @@
 # OrkUnits 2.0.3 · 毛哥机甲与技霸炮小车
 
+> **历史独立版说明（2026-12-23）**：本目录保留的是只含毛哥机甲、技霸炮小车及旧 Coop Gate Compat 2.0.3 的独立包，适合单机或旧版复现。新的好友联机请使用 [Friends-Units 2.1.0](../FriendsUnits/README.md)：它保留这里的两款绿皮载具和全部资源，并把协调器升至 2.1.0、加入杀戮罐 1.2.0 与塔拉辛 1.4.0。不要把这里的旧 `CoopGateCompat.dll` 与新整包混用。
+
 [仓库首页](../../README.md)　·　[游戏内直接使用的 dist/BepInEx](dist/BepInEx/)　·　[源码](src/)　·　[文件校验](SHA256SUMS.txt)
 
 | ![毛哥机甲](../../assets/Morkanaut/previews/Morkanaut-Ironjaw.png) | ![技霸炮小车](../../assets/MekGunz/previews/MekGunz.png) |

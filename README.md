@@ -2,45 +2,32 @@
 
 《战争黎明 IV》玩家自制的合作地图、可动兵模和插件。正式四人守城与三原体试兵场各自独立。
 
-## 2026-12-22 更新 · 塔拉辛 1.3.0、杀戮罐 1.1.0 与 OrkUnits 2.0.3
+## 2026-12-23 更新 · 四单位好友联机补丁与杀戮罐渲染修复
 
-本次补传可玩的 **无尽者塔拉辛 1.3.0**、新单位 **杀戮罐 1.1.0**，以及为这两个单位和实机渲染配套更新的 **OrkUnits 2.0.3**。交付文件均从本机最终的 Release 成品和整理后的源码包核对；与下方已有的 5.1.1 / 4.0.4 发布并存，没有新建 GitHub Release。
+本次上传新的 **四单位好友联机包 Friends-Units 2.1.0**，以及合并其中的 **杀戮罐 1.2.0**（含 1.1.1 地面纹理覆盖修复）和 **无尽者塔拉辛 1.4.0** 好友房补丁。毛哥机甲与技霸炮小车模块仍为 2.0.3，模型资源未更换。本次更新的是仓库文件和完整解压运行目录，没有新建 GitHub Release。
 
-### 无尽者塔拉辛 · Solemnace 1.3.0
-
-| ![塔拉辛的最终 Blender 渲染](assets/Trazyn/previews/Trazyn.png) | ![塔拉辛在单人遭遇战中的最终回归画面](assets/Trazyn/previews/trial-final.png) |
+| ![塔拉辛持无情湮灭杖](assets/Trazyn/previews/Trazyn.png) | ![杀戮罐的五种武器与展示渲染](assets/KillaKans/previews/Kans.png) |
 | --- | --- |
-| 最终可编辑角色工程渲染 | 最终回归的本机单人遭遇战画面（Debug 构建） |
+| 无尽者塔拉辛 · Solemnace **1.4.0** | 杀戮罐 · Killa Kans **1.2.0** |
 
-在单人遭遇战里选择太空死灵，点击带头像的指挥官卡或按 **左 Alt + T**。进入战场后，在古墓要塞的生产列表末尾以 **50 支配力、30 秒** 招募；开局未选择他的玩家看不到这一项。无情湮灭杖为近战 **200 DPS**，默认带 **4+ 特殊保护**；战甲栏可购买 **远古收集者**（30 支配力，传送一队巫妖卫士，120 秒冷却）与 **替身宿主**（40 支配力，由附近己方武士分担伤害）。原版两位死灵指挥官仍可选。
+### 新的补丁 · Friends-Units 2.1.0
 
-模型已按 18 个独立分件接入游戏动作，含三档网格、独立头像/半身像、行走/挥杖/披风与下摆运动。仅单人遭遇战；不支持联机、战役、远征、最后一战、誓约高原或 WaveDefense。旧版 1.0.0 阶段稿已被本目录的 1.3.0 成品替换；新版网格为 SOL4，DLL 与 `Solemnace.mesh` 必须配套。
+**[安装与联机说明](plugins/FriendsUnits/dist/安装与联机.txt)**　·　[完整可复制运行目录与核对器](plugins/FriendsUnits/dist/)　·　[验证、补丁内容与源码说明](plugins/FriendsUnits/README.md)　·　[官方 SHA-256 清单](plugins/FriendsUnits/dist/SHA256SUMS.txt)
 
-[可编辑模型、动作工程与最终预览](assets/Trazyn/)　·　[安装、玩法与完整说明](plugins/Solemnace/README.md)　·　[审查与验证记录](plugins/Solemnace/REVIEW.md)　·　[可复制到游戏的插件目录](plugins/Solemnace/dist/BepInEx/plugins/Solemnace/)
+`Coop Gate Compat` 升至 **2.1.0**，依赖并统一协调 Unit Foundry **2.0.3**、Mek Gunz **2.0.3**、Killa Kans **1.2.0**、Solemnace **1.4.0**。五个插件目录（16 个运行文件）必须整套更新；包内另含 `checks.json`、`联机核对.exe` 和安装说明。本机只读核对记录：基础检查 **`C39560D121259CD6`**，9/9 张自制地图符合参考版本。
 
-### 杀戮罐 · Killa Kans 1.1.0
+新协调器只在已配置的 **私人、非排位多人遭遇战** 放行：在离开大厅前从 `OnGameStarted` / 异步入口捕获一次场景，在 `Game.SetupBattle` 按整局 `BattleSetup`、modes 与当前游戏实例复核；战斗卸载或清理后确认失效。它按固定席位顺序处理生产、科技、已选英雄、杀戮罐武器/扩编和塔拉辛战甲，不自动加入公开房或匹配，不改服务器、反作弊或网络校验。
 
-| ![杀戮罐与五种武器组件预览](assets/KillaKans/previews/Kans.png) | ![四台杀戮罐在单人遭遇战中](assets/KillaKans/previews/test-four-alive.png) |
-| --- | --- |
-| 红漆、黄牙、动力爪与五种武器组件 | 单人遭遇战实机画面 |
+- **无尽者塔拉辛 1.4.0**：在好友房的原版英雄列表、头像卡或左 Alt + T 选择；本机只改自己的席位，远端只读。所有选择塔拉辛的死灵席位分别按序注册技能与生产，替身宿主只找所属玩家 40 格内的己方武士，按实体 ID 决胜。200 DPS 近战无情湮灭杖、4+ 特殊保护、50 支配力/30 秒招募、远古收集者与替身宿主规则见 [插件说明](plugins/Solemnace/README.md)，离线双席位/伤害结算测试与限制见 [REVIEW](plugins/Solemnace/REVIEW.md)。
+- **杀戮罐 1.2.0 · 渲染修复**：1.1.1 起对每套私有车壳、武器、发光材质在 `HDMaterial.ValidateMaterial` 之后设 `renderQueue=2225` 并回读确认；普通与蒙皮渲染器经 `VehicleLayers` 加入车辆层 7、移除地表层 6/10/11，保留照明和轮廓位，修正地面痕迹覆盖机身和武器。不改共享材质、地形或画质，不关闭扬尘。1.2.0 为全体实际选绿皮的席位按序注册武器和扩编，供好友私人房使用；`KillaKans.dll` 已更新，模型贴图未变。
 
-新的绿皮步行机甲小队。选绿皮，在本机废料场生产「杀戮罐」：285 征用、30 电力、20 Waaagh!，18 秒，占 6 人口；出厂两台共 3900 生命。左、中两个武器栏可分别给两台换装，可同装或混装，选项有哒咔、火箭、震荡枪、杀戮锯、喷火器；第三栏「再来两罐！」可把满编扩至四台。选中缺员小队按 **T** 可用原版付费补员，已装武器会随补回的武器手带回；脱战自动回血，阵亡单位需补员。
+**验证边界**：协调器策略/生命周期、双方战甲和替身宿主结算、大厅选将/远端只读/私人与排位判定通过离线模拟；杀戮罐 65536 种渲染层掩码、材质队列回读和实际安装 DLL 的 IL 顺序检查通过。**真实双机/多机同步尚未实测**，上一版单人实机记录不作为好友房验收；首次使用请按安装说明开原版 1v1 私人房逐项验收。
 
-模型依照参考照片重做成红漆、黄牙与金属磨损外观，并额外制作四种武器组件；每台约 5600～6300 个三角面，接入行走、待机、两种近战和火箭等动作。支持普通单人遭遇战，可与本机 2.0.3 的毛哥机甲、技霸炮小车同时使用。DLL 与 `Kans.mesh` 必须一起更新；旧版或其他模组的单位不需要替换。
+### 逐模块入口
 
-[模型工程与预览](assets/KillaKans/)　·　[完整玩法、安装与源码说明](plugins/KillaKans/README.md)　·　[可复制到游戏的插件目录](plugins/KillaKans/dist/BepInEx/plugins/KillaKans/)　·　[1.1.0 插件源码](plugins/KillaKans/src/)
-
-### OrkUnits 2.0.3 · 毛哥机甲与技霸炮小车
-
-| ![毛哥机甲 Ironjaw](assets/Morkanaut/previews/Morkanaut-Ironjaw.png) | ![技霸炮小车与炮手](assets/MekGunz/previews/MekGunz.png) |
-| --- | --- |
-| [毛哥机甲 · 可编辑模型](assets/Morkanaut/) | [技霸炮小车 · 可编辑模型](assets/MekGunz/) |
-
-`Unit Foundry`、`Mek Gunz`、`Coop Gate Compat` 本次同步到 **2.0.3**，三个文件夹仍须整套安装。2.0.3 把两款自制载具的私有材质最终渲染队列固定为游戏车辆驱动材质使用的 **2225** 并校验写入结果，修正地面痕迹/履带叠到车壳的问题；另补齐炮车和机甲恢复渲染、还原落脚配置时的异常隔离与日志，并加入 65536 种渲染层掩码及 HDRP 校验模拟测试。单位、贴图、武器和数值未在 2.0.3 重做。
-
-毛哥机甲在绿皮总部生产，也可选中总部按 F8；技霸炮小车在绿皮废料场生产。该版适用于本机 Steam `7153.120364`、BepInEx `6.0.0-be.793` 和 DoW4 Custom Maps `0.2.0`；誓约高原另需 Oath Guard `4.0.4`。请勿同时启用旧的 RedMork / 独立 Morkanaut。
-
-[安装、单位、2.0.3 改动与验证记录](plugins/OrkUnits/README.md)　·　[可复制到游戏的插件目录](plugins/OrkUnits/dist/)　·　[2.0.3 插件源码](plugins/OrkUnits/src/)
+- **毛哥机甲 / 技霸炮小车**：随新整包提供 2.0.3（含 2.0.3 渲染队列修复）；此前独立包保留在 [plugins/OrkUnits/](plugins/OrkUnits/README.md) 作历史版本，不要与 2.1.0 整包混用。模型原件见 [assets/Morkanaut/](assets/Morkanaut/) 与 [assets/MekGunz/](assets/MekGunz/)。
+- **杀戮罐**：[独立插件目录](plugins/KillaKans/dist/BepInEx/plugins/KillaKans/)、[1.2.0 源码与渲染回归检查](plugins/KillaKans/src/)、[模型与预览](assets/KillaKans/)。独立的旧 1.1.0 模型资源未变，好友联机请用 2.1.0 整包。
+- **塔拉辛**：[独立插件目录](plugins/Solemnace/dist/BepInEx/plugins/Solemnace/)、[源码与验证记录](plugins/Solemnace/src/)、[模型工程与动作回放](assets/Trazyn/)。独立安装可玩单人；好友联机请用 2.1.0 整包。
 
 ## 仅中路地图 · DoW4 Custom Maps 0.2.0
 

@@ -1,0 +1,38 @@
+本机游戏  E:\SteamLibrary\steamapps\common\DawnOfWar4\DawnOfWar4
+四单位好友联机包  2.1.0    本地只读核对
+基础检查通过  C39560D121259CD6
+
+誓约高原 · 四人守城 · 20 波
+    文件符合参考版本  38C8B80E528004DE
+
+仅中路 2v2 高资源 · 工厂突袭
+    文件符合参考版本  BC353561D67D499C
+
+仅中路 3v3 高资源 · 工厂突袭
+    文件符合参考版本  B3073423250EF77A
+
+仅中路 4v4 高资源 · 工厂突袭
+    文件符合参考版本  738476E5642D3279
+
+仅中路 2v2 多资源 · 钢铁熔炉
+    文件符合参考版本  6DDCD9A669752EB3
+
+仅中路 3v3 多资源 · 钢铁熔炉
+    文件符合参考版本  ED5843018561C0F5
+
+仅中路 3v3 · 钢铁熔炉 V2
+    文件符合参考版本  2161F6EFFF444C50
+
+仅中路 4v4 · 钢铁熔炉 V2
+    文件符合参考版本  AD867DE81BA9E1ED
+
+钢铁迷宫 Labyrinth of Steel 4v4
+    文件符合参考版本  0BAC43F177F3CDA0
+
+符合参考版本的自制地图  9 / 9。原版遭遇战无需安装这些地图。
+请比对基础检查码、自制地图码与其他战斗模组，房间设为私人后再选阵营和英雄。
+    CoopRender.dll  1F9CEEC0C293
+    CoopVfx.dll  805A58384395
+    DoW4CustomMaps.dll  5264C89B34DA
+    DoW4MapEditor.dll  2D3D177FD22A
+    OathGuard.dll  F36CAA1726EC

@@ -1,5 +1,7 @@
 #if DEBUG
 using KingArt.Application;
+using KingArt.GameCore.ApplicationState;
+using KingArt.GameCore.ApplicationSequences;
 using KingArt.UI.DataBindingItems.InGameHud;
 using KingArt.BattleLib.Resources;
 using KingArt.BattleLib.Abilities;
@@ -85,7 +87,15 @@ static class Trial {
   try{
    if(count==0)File.Move(Path.Combine(Folder,"test.once"),Path.Combine(Folder,"test.done"),true); if(count%600==0)Info($"Trial {count} step={step} f={f} stage={stage}");
    if(count++>22000){Quit();return;}
-   if(step==0&&count>=780&&count%60==0){
+   if(step==0){
+    // The game can report Offline while the main menu and profile are still
+    // initializing. Never race that sequence or take over an existing match.
+    var game=ServiceLocator.GetService<Game>();
+    if(count>8500||game?.IsGameRunning==true){on=false;return;}
+    if(count%60!=0||game==null||game.State.ToString()!="Offline"||
+       ServiceLocator.GetService<IApplicationStateHandler>()?.CurrentState!=ApplicationState.MainMenu||
+       ServiceLocator.GetService<IApplicationSequenceService>()?.IsDone!=true||
+       ServiceLocator.GetService<ILoadingManager>()?.IsLoading!=false)return;
     var config=ServiceLocator.GetService<KingArt.Serialization.IConfigService>();
     if(config==null||!config.TryGetScenarioConfig("DesertWasteland_BarrenFrontline_BarrenFrontline_Skirmish_2p_01",out var scene,false))return;
     if(!UnitData.DataByName.ContainsKey(Stock)||StructureData.DataByName.Count==0)return;
@@ -93,6 +103,7 @@ static class Trial {
     task=setup.SetupGame(GameSetupType.Skirmish,scene,"",false,null,-1,null,GameDifficulty.Normal);
    }
    if(step==1&&task.IsCompleted){
+    if(!task.Result){on=false;return;}
     Info("setup "+task.Result);step=3;
     foreach(var item in setup.CurrentSetup.SetupSlots)if(item.IsOccupiedByLocalPlayer)item.SwitchFaction(Faction.Ork);
    }
