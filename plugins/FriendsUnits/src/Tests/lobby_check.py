@@ -123,10 +123,15 @@ class Program{
   slot.IsOccupiedByLocalPlayer=false;
   Check(Choices.Visible(slot)&&!Choices.Eligible(slot));
   state=null;Check(!Pick.Prefix(view,new(Lord,""),ref state)&&state==null);
-  config.Visibility=LobbyVisibility.Public;Check(!Choices.Visible(slot));
-  config.Visibility=LobbyVisibility.Private;config.IsRankedGame=true;Check(!Choices.Visible(slot));
+  config.Visibility=LobbyVisibility.Public;Check(Choices.Visible(slot));
+  config.Visibility=LobbyVisibility.Private;Check(Choices.Visible(slot));
+  config.IsRankedGame=true;Check(!Choices.Visible(slot));
   config.IsRankedGame=false;config.SetupType=GameSetupType.Matchmaking;Check(!Choices.Visible(slot));
   config.SetupType=GameSetupType.Multiplayer;
+  config.Scenario=new("Highlands_PrismSite_Custom_Oath20");Check(Choices.Visible(slot));
+  config.Scenario=new("Highlands_PrismSite_Custom_Trinity");Check(Choices.Visible(slot));
+  config.Scenario=new("Highlands_PrismSite_Custom_PrimarchTrial");Check(Choices.Visible(slot));
+  config.Scenario=new("BarrenFrontline");Check(Choices.Visible(slot));
   Slot[] all={slot.BattleSetup,new(2,Faction.Necron,new(){"hero2"}),new(3,Faction.Ork,new()),
    new(4,Faction.Necron,new(){Lord}),new(5,Faction.Ork,new())};
   foreach(int local in new[]{1,2,3,4,5}){
@@ -145,7 +150,7 @@ class Program{
    Check(!Approved(b));Vault.Begin(b,scene);Kans.Prefix(b,true);
    Check(Relics.selected.Length==0 && Kans.slots.Length==0);
   }
-  Console.WriteLine("PASS lobby doubles: native hero list & click, remote read-only, private/public/ranked, five views, lobby discarded, one-shot consent, ordered Ork and Trazyn slots");
+  Console.WriteLine("PASS lobby doubles: native hero list & click, remote read-only, public/private/ranked, all custom maps, five views, lobby discarded, one-shot consent, ordered Ork and Trazyn slots");
  }
 }
 '''

@@ -48,7 +48,10 @@ internal static class Vault {
  }
  internal static bool Local(GameSetupConfig config)=>config!=null && !config.IsMultiplayer && config.SetupType==GameSetupType.Skirmish && Allowed(config.Scenario);
  internal static bool CanChoose(GameSetupConfig config)=>Local(config)||PrivateRoom(config);
- static bool Allowed(ScenarioConfig scenario)=>!string.IsNullOrEmpty(scenario?.Identifier) && !scenario.Identifier.Contains("Oath",StringComparison.OrdinalIgnoreCase)&&!scenario.Identifier.Contains("WaveDefense",StringComparison.OrdinalIgnoreCase);
+ // Every skirmish map is eligible. Map names no longer decide: the shared
+ // Coop Gate checks the battle mode and the non-ranked lobby for multiplayer,
+ // and a solo skirmish is always the player's own game.
+ static bool Allowed(ScenarioConfig scenario)=>!string.IsNullOrEmpty(scenario?.Identifier);
  [HarmonyPatch(typeof(GameSetupService),nameof(GameSetupService.SetupGame))]
  static class Init {
   static void Prefix(GameSetupType __0,ScenarioConfig __1){

@@ -12,7 +12,7 @@ using Microsoft.Win32;
 class Check
 {
     public class FileRef { public string path {get;set;} public string sha256 {get;set;} }
-    public class Map { public string title {get;set;} public bool oath {get;set;} public string code {get;set;}
+    public class Map { public string title {get;set;} public bool oath {get;set;} public string plugin {get;set;} public string code {get;set;}
         public FileRef[] files {get;set;} public FileRef[] output {get;set;} }
     public class Manifest { public string release {get;set;} public string code {get;set;}
         public FileRef[] required {get;set;} public Map[] maps {get;set;} }
@@ -113,12 +113,13 @@ class Check
                 if(map.output.Any(f=>File.Exists(Resolve(f.path))))match=Verify(map.output) && match;
                 else {Warn("    配方图尚未生成。进主菜单后退出，再核对一次。");match=false;}
             }
-            if(map.oath)match=One("OathGuard") && match;
+            string rule=!String.IsNullOrEmpty(map.plugin)?map.plugin:(map.oath?"OathGuard":null);
+            if(rule!=null)match=One(rule) && match;
             if(match){Good("    文件符合参考版本  "+map.code);count++;}
             else Warn("    地图或配套插件不符，先不要开此图。");
         }
         Console.WriteLine("\n符合参考版本的自制地图  {0} / {1}。原版遭遇战无需安装这些地图。",count,m.maps.Length);
-        Console.WriteLine("请比对基础检查码、自制地图码与其他战斗模组，房间设为私人后再选阵营和英雄。");
+        Console.WriteLine("请比对基础检查码、自制地图码与其他战斗模组；随后在多人玩家大厅选阵营和英雄（建议房主设为私人）。");
         foreach(var file in dlls)
             if(!main.Contains(Path.GetFileNameWithoutExtension(file)))
                 Console.WriteLine("    "+Path.GetFileName(file)+"  "+Hash(file).Substring(0,12));

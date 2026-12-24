@@ -1,6 +1,6 @@
 ﻿{
-  "release": "2.1.0",
-  "code": "C39560D121259CD6",
+  "release": "2.2.0",
+  "code": "618F00828CD7A3DA",
   "required": [
     {
       "path": "BepInEx/plugins/UnitFoundry/UnitFoundry.dll",
@@ -28,7 +28,7 @@
     },
     {
       "path": "BepInEx/plugins/CoopGateCompat/CoopGateCompat.dll",
-      "sha256": "5acfc827a1b40d07597f1ddac59c9f2df649febda7ed5cce84a13c9659ba483c"
+      "sha256": "045cb150b45c518840b686713b157a851335ed222089db3c71817195d47f57e0"
     },
     {
       "path": "BepInEx/plugins/KillaKans/KillaKans.dll",
@@ -52,7 +52,7 @@
     },
     {
       "path": "BepInEx/plugins/Solemnace/Trazyn.dll",
-      "sha256": "92c556737cbedde7c52efdc137f6028f9fe5f07febbe45bf1ebf2fe3752de7a5"
+      "sha256": "83902a4ae646c00f0049717b79d4e13cb77aaf1b4c26231dd3854602a3ebb7ae"
     },
     {
       "path": "BepInEx/plugins/Solemnace/Solemnace.mesh",
@@ -251,7 +251,84 @@
       ],
       "output": [],
       "code": "38C8B80E528004DE",
-      "oath": true
+      "oath": true,
+      "plugin": "OathGuard"
+    },
+    {
+      "id": "Highlands_PrismSite_Custom_PrimarchTrial",
+      "title": "原体试兵场 · 三位忠嗣",
+      "files": [
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_PrimarchTrial/battlefield.json",
+          "sha256": "f436d375d4777d72989b990bd20150894e77c182395ddff42340d7a63a45a38d"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_PrimarchTrial/battleplan.json",
+          "sha256": "0a1ee974dcd0591fa799793f1b809b5dbb28876f1d0b247aa098912da2f14e83"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_PrimarchTrial/config/ScriptingTemplates/BaseTemplates/HL_PS_PT_3H_BP_01.json",
+          "sha256": "aef54b3db9c2b97cb8fae5107be26c07c84976de3c0b92360693c2ff1f99cf30"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_PrimarchTrial/meta.json",
+          "sha256": "1cb3bd8ee7a9b4d1cc9c82df213b9c30a5149355a75fdd3a5874f3fb4df549bd"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_PrimarchTrial/scenario.json",
+          "sha256": "da10b562c7c86971605b3f4a38f2d1da0d16dfe74706e78b6199804c1e5a8e97"
+        },
+        {
+          "path": "BepInEx/plugins/PrimarchAtelier/PrimarchAtelier.dll",
+          "sha256": "833511344d1a831237cc377ddc29ae467157e6ad310c85e6e6ad3e19c700510f"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/DoW4CustomMaps.dll",
+          "sha256": "5264c89b34da476b58433a9a8ff7ed2d7478342346e725718a7223ba966d94aa"
+        }
+      ],
+      "output": [],
+      "code": "A57BC674FD691E2E",
+      "oath": false,
+      "plugin": "PrimarchAtelier"
+    },
+    {
+      "id": "Highlands_PrismSite_Custom_Trinity",
+      "title": "誓约高原 · 三原体围城",
+      "files": [
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Trinity/battlefield.json",
+          "sha256": "9aaad06d27e886638496b82b57c9323ad82f09ca36c2c0d942e75021773f4235"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Trinity/battleplan.json",
+          "sha256": "d440bfc83c6261b5c91d836aefc99f5bd8f49c207d5d6d852e01b5618d0b7425"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Trinity/config/ScriptingTemplates/BaseTemplates/Highlands_PrismSite_Custom_Trinity_BP_Template_01.json",
+          "sha256": "c510fd16c50399686f86e22b197fc03da148e4890388530e7a6c0fcb8ae2f0b4"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Trinity/meta.json",
+          "sha256": "95dc266a639b3670859ab1068fe5e5313e1c8c657e4a4acbff262abb283f0e90"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Trinity/scenario.json",
+          "sha256": "ab09f7ff177f445ab0d5ad6750bfa24036463dffbbd4661012ec4f3bed0500fb"
+        },
+        {
+          "path": "BepInEx/plugins/TrinityGuard/TrinityGuard.dll",
+          "sha256": "4049c7a2591cc6bf5461388ac017d615cfde4cb5bb1a5d1933a3ba8e358c7238"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/DoW4CustomMaps.dll",
+          "sha256": "5264c89b34da476b58433a9a8ff7ed2d7478342346e725718a7223ba966d94aa"
+        }
+      ],
+      "output": [],
+      "code": "FA909E326164B02A",
+      "oath": false,
+      "plugin": "TrinityGuard"
     },
     {
       "id": "Highlands_Scrapyard_Custom_FactoryMid_4P",
@@ -284,7 +361,8 @@
       ],
       "output": [],
       "code": "BC353561D67D499C",
-      "oath": false
+      "oath": false,
+      "plugin": null
     },
     {
       "id": "Highlands_Scrapyard_Custom_FactoryMid_6P",
@@ -317,7 +395,8 @@
       ],
       "output": [],
       "code": "B3073423250EF77A",
-      "oath": false
+      "oath": false,
+      "plugin": null
     },
     {
       "id": "Highlands_Scrapyard_Custom_FactoryMid_8P",
@@ -350,7 +429,8 @@
       ],
       "output": [],
       "code": "738476E5642D3279",
-      "oath": false
+      "oath": false,
+      "plugin": null
     },
     {
       "id": "HiveCity_Manufactorum_Custom_MidRich_4P",
@@ -383,7 +463,8 @@
       ],
       "output": [],
       "code": "6DDCD9A669752EB3",
-      "oath": false
+      "oath": false,
+      "plugin": null
     },
     {
       "id": "HiveCity_Manufactorum_Custom_MidRich_6P",
@@ -416,7 +497,8 @@
       ],
       "output": [],
       "code": "ED5843018561C0F5",
-      "oath": false
+      "oath": false,
+      "plugin": null
     },
     {
       "id": "HiveCity_Manufactorum_Custom_SinglePass_6P",
@@ -449,7 +531,8 @@
       ],
       "output": [],
       "code": "2161F6EFFF444C50",
-      "oath": false
+      "oath": false,
+      "plugin": null
     },
     {
       "id": "HiveCity_Manufactorum_Custom_SinglePass_8P",
@@ -482,7 +565,8 @@
       ],
       "output": [],
       "code": "AD867DE81BA9E1ED",
-      "oath": false
+      "oath": false,
+      "plugin": null
     },
     {
       "id": "HiveCity_Manufactorum_Custom_Labyrinth_8P",
@@ -516,7 +600,8 @@
         }
       ],
       "code": "0BAC43F177F3CDA0",
-      "oath": false
+      "oath": false,
+      "plugin": null
     }
   ]
 }

@@ -16,30 +16,32 @@ using Cart=MekGunz.Plugin;
 
 namespace CoopGateCompat;
 
-[BepInPlugin("local.dow4.coopgate","Coop Gate Compat","2.1.0")]
+[BepInPlugin("local.dow4.coopgate","Coop Gate Compat","2.2.0")]
 [BepInProcess("DawnOfWar4.exe")]
 [BepInDependency("local.dow4.unitfoundry","2.0.3")]
 [BepInDependency("local.orks.mekgunz","2.0.3")]
 [BepInDependency("local.orks.killakans","1.2.0")]
-[BepInDependency("local.necron.solemnace","1.4.0")]
+[BepInDependency("local.necron.solemnace","1.4.1")]
 public sealed class Plugin:BasePlugin
 {
     static ManualLogSource log;
     static readonly Pair lifecycle=new();
     static string startingScene;
-    static BattleSetup privateBattle;
-    static bool ThisBattle(BattleSetup setup) => setup!=null && privateBattle!=null &&
-        setup.Pointer==privateBattle.Pointer && lifecycle.Active;
+    static BattleSetup playerBattle;
+    static bool ThisBattle(BattleSetup setup) => setup!=null && playerBattle!=null &&
+        setup.Pointer==playerBattle.Pointer && lifecycle.Active;
 
     // CurrentVisibility alone defaults to Private even when there is no lobby.
+    // A hosted player room is accepted whether it is private or public: the
+    // host chose to start this non-ranked lobby. Matchmaking and ranked games
+    // have a different setup/lobby type and never reach this decision.
     static bool Friends(GameSetupConfig config)
     {
         if(config==null || config.SetupType!=GameSetupType.Multiplayer || config.IsRankedGame)return false;
         var scene=config.Scenario;
         var settings=config.KaosManager?.Lobby?.Settings;
         return scene!=null && settings!=null && Policy.Lobby(scene.Identifier,(int)scene.ScenarioType,
-            config.IsMultiplayer,config.IsRankedGame,settings.Type==LobbyType.Multiplayer,
-            settings.Visibility==LobbyVisibility.Private);
+            config.IsMultiplayer,config.IsRankedGame,settings.Type==LobbyType.Multiplayer);
     }
 
     // Both start paths may discard the lobby before the simulation is created.
@@ -50,7 +52,7 @@ public sealed class Plugin:BasePlugin
         try{
             var cfg=__instance.CurrentSetup;
             if(Friends(cfg))startingScene=cfg.Scenario.Identifier;
-            log.LogInfo("Lobby start: "+(startingScene??"not a private skirmish"));
+            log.LogInfo("Lobby start: "+(startingScene??"not a player lobby"));
         }catch(Exception e){log.LogWarning(e);}
     }
     static void Forget() => startingScene=null;
@@ -78,13 +80,13 @@ public sealed class Plugin:BasePlugin
             h.Patch(setup,prefix:new HarmonyMethod(typeof(Plugin),nameof(Prepare)){priority=Priority.High});
             Kans.FriendBattle=Vault.FriendBattle=ThisBattle;
             Vault.FriendLobby=Friends;
-            log.LogInfo("Coop v2.1.0 ready | Game.SetupBattle | private skirmishes");
+            log.LogInfo("Coop v2.2.0 ready | Game.SetupBattle | skirmish + player lobbies");
         }catch(Exception ex){log.LogError("Coop startup failed: "+ex);}
     }
 
     static void Prepare(Game __instance,ScenarioConfig __1,BattlefieldConfig __2,BattleSetup __4,bool __5,bool __6)
     {
-        privateBattle=null;
+        playerBattle=null;
         string confirmed=startingScene;
         Forget();
         try{
@@ -99,15 +101,15 @@ public sealed class Plugin:BasePlugin
                 if(__6)confirmed=null;
             }
             bool allowed=__instance!=null && Policy.Allowed(scene,field,mode,__5,confirmed);
-            log.LogInfo($"SetupBattle scene={scene} field={field} modes={mode} network={network} private={confirmed} allowed={allowed}");
+            log.LogInfo($"SetupBattle scene={scene} field={field} modes={mode} network={network} lobby={confirmed} allowed={allowed}");
             lifecycle.Begin(allowed,()=>{
                 Mork.Bind();
                 Cart.Bind();
                 Mork.StartBattle(__instance);
                 Cart.StartBattle();
             },Cart.StopBattle,Mork.StopBattle);
-            if(lifecycle.Active && network)privateBattle=__4;
-            if(lifecycle.Active)log.LogInfo("Coop v2.1.0 ACTIVE | Morkanaut + Mek Gunz | "+scene);
+            if(lifecycle.Active && network)playerBattle=__4;
+            if(lifecycle.Active)log.LogInfo("Coop v2.2.0 ACTIVE | Morkanaut + Mek Gunz | "+scene);
         }catch(Exception e){
             log.LogError("Coop setup failed. Stop the match and compare logs. "+e);
             End();
@@ -117,8 +119,8 @@ public sealed class Plugin:BasePlugin
     static void End()
     {
         try{
-            privateBattle=null;
-            if(lifecycle.Active)log.LogInfo("Coop v2.1.0 unloading production options");
+            playerBattle=null;
+            if(lifecycle.Active)log.LogInfo("Coop v2.2.0 unloading production options");
             lifecycle.Stop(Cart.StopBattle,Mork.StopBattle);
         }catch(Exception e){log.LogError("Coop cleanup failed. Restart required. "+e);}
     }

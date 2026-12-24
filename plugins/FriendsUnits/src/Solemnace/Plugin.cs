@@ -15,7 +15,7 @@ global using Updater=KingArt.GameCore.Internal.ApplicationUpdater.ApplicationUpd
 global using static Solemnace.Plugin;
 namespace Solemnace;
 
-[BepInPlugin("local.necron.solemnace","Solemnace","1.4.0")]
+[BepInPlugin("local.necron.solemnace","Solemnace","1.4.1")]
 public class Plugin:BasePlugin {
  public static Func<BattleSetup,bool> FriendBattle { private get; set; }
  public static Func<Assets.Code.GameSetup.GameSetupConfig,bool> FriendLobby { private get; set; }
