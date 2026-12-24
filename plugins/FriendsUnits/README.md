@@ -35,7 +35,7 @@
 ## 已执行的验证
 
 - 导出目录官方 `SHA256SUMS.txt` 列出的 19 个文件逐字节核对通过（清单本身不计入，压缩包共 20 项）；16 个运行文件与本机安装版本、KillaKans/Trazyn 的 release 目录一致。`verification.txt` 记录的只读核对结果为 **基础检查通过 `618F00828CD7A3DA`**，11 张自制地图全部符合参考版本（含原体试兵场、三原体围城及对应的 Primarch Atelier 1.3.0 / Trinity Guard 5.1.1）；该记录列出本机其他常驻渲染/地图/誓约插件的摘要。
-- 从本仓库 `src/` 用 .NET SDK 9.0.304 重建 `CoopGateCompat` 及四个被引用单位项目：相关 Release DLL 全部生成，0 警告、0 错误。验证产物写入 `dist` 前与本机安装逐字节一致。
+- 从本仓库 `src/` 用 .NET SDK 9.0.304 重建 `CoopGateCompat` 及四个被引用单位项目：五个 Release DLL 全部生成，0 警告、0 错误。新的 `CoopGateCompat.dll` 与 `Trazyn.dll` 同本机安装、`dist` 逐字节一致；UnitFoundry、MekGunz 的源码重建产物同已验证的安装二进制不同，发行时保留 2.1.0 时已核对的原 2.0.3 二进制，未用重建产物覆盖。
 - 协调器离线测试 `Tests/Tests.csproj`：`PASS policy + lifecycle: 52870`；`PASS UnitFoundry 65536 masks, 8 material loads and queue write failure`；`PASS MekGunz 65536 masks, 8 material loads and queue write failure`；`PASS Relics hooks: two owners, other faction, no HUD, reversed entities, tied distances, spillover, unload`。策略测试覆盖 11 张自制地图（含 Trinity、PrimarchTrial、Oath20）、原版图、公开/私人/排位与模式位。
 - 大厅双打测试 `Tests/lobby_check.py`：`PASS lobby doubles: native hero list & click, remote read-only, public/private/ranked, all custom maps, five views, lobby discarded, one-shot consent, ordered Ork and Trazyn slots`。它从实际源码截取逻辑，在隔离的 C# 替身上执行，不启动游戏或连接大厅。
 - 2026-12-24 本机《战争黎明 IV》7153.120364 单人实机回归：`Highlands_PrismSite_Custom_Trinity` 与 `Highlands_PrismSite_Custom_Oath20` 里 `SetupBattle ... allowed=True`，`bdg_ork_hq_s1` 出现 `unit_ork_morkanaut_kustom_default`，`bdg_ork_production3_s1` 出现 `unit_ork_mekgunz_kustom_default` 与 `unit_ork_killakans_default`；两图死灵单人 `Vault.CanChoose=True`、`Solemnace attached ... selected=1`；三原体围城星际战士单人出现 `unit_spm_phantomtitan_default` 生产项。该测试用临时离线探针触发单人开局并在核对后移除探针；没有联网。
