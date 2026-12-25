@@ -2,9 +2,10 @@
 
 《战争黎明 IV》玩家自制的合作地图、可动兵模和插件。正式四人守城与三原体试兵场各自独立。
 
-## 2026-12-24 更新 · Friends-Units 2.2.0：所有自制遭遇战地图放行
+## 2026-12-24 更新 · Friends-Units 2.2.0 与 Phantom Titan 1.1.0：所有自制遭遇战地图放行
 
 - **Friends-Units 2.2.0**：`Coop Gate Compat` 2.2.0 不再维护九图白名单或 `Oath` / `WaveDefense` / `CoopPlateau` 名称关键字；所有原版与自制遭遇战地图都可用（本机 11 张，含原体试兵场、三原体围城）。支持单人遭遇战和非排位多人玩家大厅（公开或私人，推荐私人）；不会自动创建或加入任何大厅。`Solemnace` 1.4.1 同时移除塔拉辛的 `Oath` / `WaveDefense` 名称排除；独立的 Phantom Titan 1.1.0 同步放行。
+- **Phantom Titan（幽冥泰坦）1.1.0 已上传**：[插件目录与说明](plugins/PhantomTitan/README.md)（[运行文件](plugins/PhantomTitan/dist/BepInEx/plugins/PhantomTitan/)、[源码](plugins/PhantomTitan/src/)、[预览](plugins/PhantomTitan/previews/)）。独立安装，不依赖四单位整包；自己的 `Policy.cs` 同步放行所有原版/自制遭遇战地图与非排位玩家大厅。星际战士总部生产，1500 征用 + 250 电力 / 60 秒，15500 生命、25% 特殊保护，扭曲重炮、脉冲光矛与泰坦践踏。
 - 安装目录、核对器与说明：[plugins/FriendsUnits/dist/](plugins/FriendsUnits/dist/)；只读核对 **基础检查 `618F00828CD7A3DA`**，11/11 张自制地图符合参考版本（新增原体试兵场与三原体围城，及对应 Primarch Atelier 1.3.0 / Trinity Guard 5.1.1）。详情与验证边界见 [plugins/FriendsUnits/README.md](plugins/FriendsUnits/README.md)。
 - 2026-12-24 本机 7153.120364 单人实机回归：三原体围城与 20 波誓约高原中毛哥机甲、技霸炮小车、杀戮罐、塔拉辛入口，以及三原体围城的 Phantom Titan 均已确认。真实双机/多机同步尚未实测。
 
@@ -36,6 +37,7 @@
 - **毛哥机甲 / 技霸炮小车**：随新整包提供 2.0.3（含 2.0.3 渲染队列修复）；此前独立包保留在 [plugins/OrkUnits/](plugins/OrkUnits/README.md) 作历史版本，不要与 2.1.0 整包混用。模型原件见 [assets/Morkanaut/](assets/Morkanaut/) 与 [assets/MekGunz/](assets/MekGunz/)。
 - **杀戮罐**：[独立插件目录](plugins/KillaKans/dist/BepInEx/plugins/KillaKans/)、[1.2.0 源码与渲染回归检查](plugins/KillaKans/src/)、[模型与预览](assets/KillaKans/)。独立的旧 1.1.0 模型资源未变，好友联机请用 2.1.0 整包。
 - **塔拉辛**：[独立插件目录](plugins/Solemnace/dist/BepInEx/plugins/Solemnace/)、[源码与验证记录](plugins/Solemnace/src/)、[模型工程与动作回放](assets/Trazyn/)。独立安装可玩单人；好友联机请用 2.1.0 整包。
+- **幽冥泰坦 / Phantom Titan**：[1.1.0 插件目录、运行文件与说明](plugins/PhantomTitan/README.md)、[源码](plugins/PhantomTitan/src/)、[预览与实机截图](plugins/PhantomTitan/previews/)。
 
 ## 仅中路地图 · DoW4 Custom Maps 0.2.0
 

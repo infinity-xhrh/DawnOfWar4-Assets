@@ -1,0 +1,192 @@
+[Message: Preloader] BepInEx 6.0.0-be.793 - DawnOfWar4 (2026/12/18 11:36:30)
+[Message: Preloader] Built from commit dbc82f05b8ea34833de5b6a723eb60dd8398e0b1
+[Info   :   BepInEx] System platform: Windows 10 64-bit
+[Info   :   BepInEx] Process bitness: 64-bit (x64)
+[Info   :   BepInEx] Running under Unity 6000.3.23f1
+[Info   :   BepInEx] Runtime version: 6.0.7
+[Info   :   BepInEx] Runtime information: .NET 6.0.7
+[Info   : Preloader] 0 patcher plugins loaded
+[Info   : Preloader] 0 assemblies discovered
+[Message:AssemblyPatcher] Executing 0 patch(es)
+[Message:   BepInEx] Chainloader initialized
+[Info   :   BepInEx] 13 plugins to load
+[Info   :   BepInEx] Loading [Unit Foundry 2.0.3]
+[Info   :Unit Foundry] Waiting for Coop Gate Compat 2.0.3.
+[Info   :   BepInEx] Loading [Mek Gunz 2.0.3]
+[Info   :  Mek Gunz] Waiting for Coop Gate Compat 2.0.3.
+[Info   :   BepInEx] Loading [Killa Kans 1.2.0]
+[Info   :Killa Kans] Killa Kans ready. Private matches require Coop Gate Compat 2.1.
+[Info   :   BepInEx] Loading [Solemnace 1.4.0]
+[Info   : Solemnace] Vault ready
+[Info   :   BepInEx] Loading [Coop Gate Compat 2.1.0]
+[Info   :Coop Gate Compat] Coop v2.1.0 ready | Game.SetupBattle | private skirmishes
+[Info   :   BepInEx] Loading [RTS VFX 1.0.0]
+[Info   :   RTS VFX] Ready. No change to Unity logging or combat rules.
+[Info   :   BepInEx] Loading [Oath Guard 4.0.4]
+[Info   :Oath Guard] OG4 four-seat defence lobby enabled.
+[Info   :Oath Guard] OG4 local draft input ready.
+[Info   :Oath Guard] OG4 local unit badges ready.
+[Info   :Oath Guard] OG4 projection mode 2 (local graphics).
+[Info   :Oath Guard] OG4 ready for Oath Guard. Only Highlands_PrismSite_Custom_Oath20 is enabled.
+[Info   :   BepInEx] Loading [RTS Scale 1.0.1]
+[Info   : RTS Scale] Waiting for battle camera. config/coop-vanilla.flag suspends all render overrides.
+[Info   :   BepInEx] Loading [RTS Post 1.0.1]
+[Info   :   BepInEx] Loading [RTS Shadows 1.0.1]
+[Info   :   BepInEx] Loading [Phantom Titan 1.0.0]
+[Info   :Phantom Titan] Phantom Titan ready | solo + private skirmish
+[Info   :   BepInEx] Loading [DoW4 Custom Maps 0.2.0]
+[Info   :DoW4 Custom Maps] Custom maps armed: 9 map(s): Highlands_PrismSite_Custom_Oath20, Highlands_Scrapyard_Custom_FactoryMid_4P, Highlands_Scrapyard_Custom_FactoryMid_6P, Highlands_Scrapyard_Custom_FactoryMid_8P, HiveCity_Manufactorum_Custom_MidRich_4P, HiveCity_Manufactorum_Custom_MidRich_6P, HiveCity_Manufactorum_Custom_SinglePass_6P, HiveCity_Manufactorum_Custom_SinglePass_8P, HiveCity_Manufactorum_Custom_Labyrinth_8P
+[Info   :   BepInEx] Loading [DoW4 Map Editor 0.1.0]
+[Info   :DoW4 Map Editor] Map editor ready: Ctrl+Shift+E during a single-player match.
+[Message:   BepInEx] Chainloader startup complete
+[Info   :Phantom Titan] Trial T1 frame=1 stage=0 tick=0
+[Info   :Phantom Titan] Trial T1 frame=901 stage=0 tick=0
+[Info   :DoW4 Custom Maps] Custom map registered: Highlands_PrismSite_Custom_Oath20
+[Info   :DoW4 Custom Maps] Custom map registered: Highlands_Scrapyard_Custom_FactoryMid_4P
+[Info   :DoW4 Custom Maps] Custom map registered: Highlands_Scrapyard_Custom_FactoryMid_6P
+[Info   :DoW4 Custom Maps] Custom map registered: Highlands_Scrapyard_Custom_FactoryMid_8P
+[Info   :DoW4 Custom Maps] Custom map registered: HiveCity_Manufactorum_Custom_MidRich_4P
+[Info   :DoW4 Custom Maps] Custom map registered: HiveCity_Manufactorum_Custom_MidRich_6P
+[Info   :DoW4 Custom Maps] Custom map registered: HiveCity_Manufactorum_Custom_SinglePass_6P
+[Info   :DoW4 Custom Maps] Custom map registered: HiveCity_Manufactorum_Custom_SinglePass_8P
+[Warning:DoW4 Custom Maps] Custom map HiveCity_Manufactorum_Custom_Labyrinth_8P: the game's map data differs from the version this recipe was written for (a game update?). The map is built anyway; if it misbehaves, look for an updated recipe.
+[Info   :DoW4 Custom Maps] Custom map registered: HiveCity_Manufactorum_Custom_Labyrinth_8P
+[Info   : Solemnace] prototype wpn_nec_chronomancuniq_aeonstave_range type=Ranged enabled=True dmg=100 dpm=False cd=0 0
+[Info   : Solemnace] prototype wpn_nec_chronomancuniq_aeonstave_melee type=Melee enabled=True dmg=2250 dpm=True cd=0 0
+[Info   : Solemnace] prototype wpn_nec_chronomancuniq_timefreeze_single type=Special enabled=True dmg=7 dpm=False cd=10 10
+[Info   : Solemnace] upgrade upg_nec_trazyn_obliterator slot=weapon cost=free name=upg_nec_trazyn_obliterator_name desc=upg_nec_trazyn_obliterator_description
+[Info   : Solemnace] ability abi_nec_trazyn_ward Passive Self range=0 cd=0 0 steps abi_nec_trazyn_ward_name abi_nec_trazyn_ward_description
+[Info   : Solemnace] upgrade upg_nec_trazyn_ward slot=DefaultAbility cost=free name=upg_nec_trazyn_ward_name desc=upg_nec_trazyn_ward_description
+[Info   : Solemnace] ability abi_nec_trazyn_collector Active Free range=-1 cd=120 1 steps abi_nec_trazyn_collector_name abi_nec_trazyn_collector_description
+[Info   : Solemnace] upgrade upg_nec_trazyn_collector slot=equipment cost=ResourceCost(Dominion: 30) name=upg_nec_trazyn_collector_name desc=upg_nec_trazyn_collector_description
+[Info   : Solemnace] ability abi_nec_trazyn_host Passive Self range=0 cd=0 0 steps abi_nec_trazyn_host_name abi_nec_trazyn_host_description
+[Info   : Solemnace] upgrade upg_nec_trazyn_host slot=trait cost=ResourceCost(Dominion: 40) name=upg_nec_trazyn_host_name desc=upg_nec_trazyn_host_description
+[Info   : Solemnace] registered unit_nec_trazyn_default True stats 2000 6 save=0.5 style=Melee range=0 vehicle=md_nec_trazyn attack=wpn_nec_trazyn_obliterator DPM=12000 original=0.4
+[Info   :Phantom Titan] Singleplayer setup done
+[Info   :Phantom Titan] Trial T1 frame=1801 stage=2 tick=0
+[Info   :Phantom Titan] Trial T1 frame=2701 stage=3 tick=0
+[Info   :Phantom Titan] Trial T1 frame=3601 stage=3 tick=0
+[Info   :Coop Gate Compat] SetupBattle scene=DesertWasteland_BarrenFrontline_BarrenFrontline_Skirmish_2p_01 field=DesertWasteland_BarrenFrontline_BarrenFrontline_Skirmish_2p_01 modes=9 network=False private= allowed=True
+[Info   :Unit Foundry] Bound 15 battle callbacks.
+[Info   :  Mek Gunz] Bound 7 battle callbacks.
+[Info   :Unit Foundry] Mobile shield shi_ork_morkanaut_mobile_10000 HP 10000, radius 40, delay 10, regeneration 100, restart 0.5.
+[Info   :Unit Foundry] Cloned unit_ork_gorkanaut_megashoota_default 5  7
+[Info   :Unit Foundry] Weapon sockets: eye=6, claw=4, shoulder=1, distinct IDs=True.
+[Info   :Unit Foundry] Register vehicle ork_morkanaut_kustom 
+[Info   :Unit Foundry] vehicle registered True sim True 9
+[Info   :Unit Foundry] Weapon links: wpn_ork_morkanaut_eye, wpn_ork_morkanaut_quad, wpn_adm_knightcastellan_plasmadecimator.
+[Info   :Unit Foundry] weapon count 8 upgrades 1 build ork_morkanaut_kustom
+[Info   :Unit Foundry] unit registered True sim True 5
+[Info   :Unit Foundry] Gork production hidden=True hideOnFail=False structure=False base=unit_ork_gorkanaut_base
+[Info   :Unit Foundry] Build before 20 / 20 / 8 / 16
+[Info   :Unit Foundry] Build after 21 / 21 / 9 / 17 60
+[Info   :Unit Foundry] Armour 512px, mip levels=10, normal=False, opaque validated=True/True, queues=2225/2225/2225, depth=1, decals=0, MV=True.
+[Info   :Unit Foundry] Quality LOD2-4, maps 512, shadows=False, system mip limit 2, setup 267ms.
+[Info   :  Mek Gunz] New light cart unit_ork_mekgunz_kustom_default, 2350 HP, armor 3, speed 10.5, pop 5, weapon wpn_ork_mekgunz_kustommegakannon, projectile prjctl_ork_mekgun_kustommegakannon
+[Info   :  Mek Gunz] bdg_ork_production3_s1 build options 4 -> 5, 18s. 3 resources
+[Info   :Coop Gate Compat] Coop v2.1.0 ACTIVE | Morkanaut + Mek Gunz | DesertWasteland_BarrenFrontline_BarrenFrontline_Skirmish_2p_01
+[Info   :Killa Kans] Kans network=False Ork slots=2
+[Info   :Killa Kans] wpn_ork_killakan_dakka dmg=2160 dpm=True AP=5 max=48
+[Info   :Killa Kans] wpn_ork_killakan_klaw dmg=2160 dpm=True AP=6 max=-1
+[Info   :Killa Kans] Rokkit blast=20, base=5
+[Info   :Killa Kans] wpn_ork_killakan_rokkit dmg=0 dpm=False AP=8 max=48
+[Info   :Killa Kans] wpn_ork_killakan_shokk dmg=54 dpm=False AP=8 max=42
+[Info   :Killa Kans] wpn_ork_killakan_saw dmg=5280 dpm=True AP=8 max=-1
+[Info   :Killa Kans] wpn_ork_killakan_skorcha dmg=0 dpm=False AP=5 max=26
+[Info   :Killa Kans] Squad order abi_ork_general_unit_reinforcement_slow
+[Info   :Killa Kans] unit_ork_killakans_default HP=3900 armor=4 save=0.16666667 slots=2+1
+[Info   :Killa Kans] Scrap yard 5 -> 6, build=18s
+[Info   :Phantom Titan] SPM slots 1 on DesertWasteland_BarrenFrontline_BarrenFrontline_Skirmish_2p_01
+[Info   :Phantom Titan] Phantom registered | 15500 HP, distortion cannon, pulsar, stomp
+[Info   :Phantom Titan] HQ bdg_spm_hq_s1 production 5 -> 6
+[Info   : RTS Scale] Battle camera warmup.
+[Info   :Unit Foundry] Battle frame callback: shield service
+[Info   :   RTS VFX] Spawn log changes: managerOff=False poolOff=False. Spatial cooldown: impacts=unchanged, decals=unchanged.
+[Info   : RTS Scale] Mode OPTIMIZED
+[Info   : RTS Scale] Battle ready CAM_Ingame_RTS at 2560x1440.
+[Info   : RTS Scale] Camera=CAM_Ingame_RTS asset=DoW_Quality_02_Medium scale=skipped (camera already permits upscaling) shadowsOff=True postLite=True
+[Info   :Phantom Titan] Trial T1 frame=4501 stage=3 tick=0
+[Info   : RTS Scale] RTS output=2560x1440 dynamic=True shadows=False motionBlur=False aa=None/Medium
+[Info   :Unit Foundry] Shield simulation online at tick 0.
+[Info   :Unit Foundry] Mork producer 217 bdg_ork_hq_s1 side 2 model 15 unit_ork_morkanaut_kustom_default Visible structure False costs 3
+[Info   :Killa Kans] Registered weapons and expansion for Ork slots 1
+[Info   :Phantom Titan] HQ 212 (385.4186, -61.67993) slot 1
+[Info   :Phantom Titan] HQ option unit_spm_phoboscptuniq_default 480 Visible pop=0
+[Info   :Phantom Titan] HQ option unit_spm_chaplainuniq_default 640 Visible pop=0
+[Info   :Phantom Titan] HQ option unit_spm_chflibruniq_default 480 Visible pop=0
+[Info   :Phantom Titan] HQ option unit_spm_termcptuniq_default 640 Visible pop=0
+[Info   :Phantom Titan] HQ option unit_spm_infiltrat_boltcarbine_default 240 Visible pop=5
+[Info   :Phantom Titan] HQ option unit_spm_phantomtitan_default 960 Visible pop=24
+[Info   :Phantom Titan] low funds: 灵族幻影泰坦 missing=True
+[Info   :Phantom Titan] PAID Requisition 350 Production entity=212
+[Info   :Phantom Titan] Photo hq
+[Info   :Phantom Titan] button 灵族幻影泰坦 active=True locked=False missing=False
+[Info   :Phantom Titan] PAID Requisition 1500 Production entity=212
+[Info   :Phantom Titan] PAID Power 250 Production entity=212
+[Info   :Phantom Titan] queued 1
+[Info   :Phantom Titan] Photo queue
+[Info   :Phantom Titan] Trial T1 frame=5401 stage=4 tick=564
+[Info   :Phantom Titan] Trial T1 frame=6301 stage=4 tick=1464
+[Info   :Phantom Titan] Trial T1 frame=7201 stage=4 tick=2364
+[Info   :Phantom Titan] Trial T1 frame=8101 stage=4 tick=3264
+[Info   :Phantom Titan] Trial T1 frame=9001 stage=4 tick=4164
+[Info   :Phantom Titan] Phantom art: 30553 triangles, 88 vertices with 3+ weights, 67 joints, 6 motions + 2 recoil. HDRP queues 2225,2225,2225,2225,2225,2225,2225,2225,2225,2225
+[Info   :Phantom Titan] Hull rendering layers 0x200 -> 0x280, excluding ground 0xC40.
+[Info   :Phantom Titan] Phantom assembled for 417, vehicle 418, scale (1.00, 1.00, 1.00)
+[Info   :Phantom Titan] PRODUCED 417 after 75.03542s HP=15500 at=(378.096, -61.92076)
+[Info   :Phantom Titan] Pose #417 root (370.97, 0.33, 62.09), stride=1.00, melee=0.00, L=True R=True aim=0.00
+[Info   :Phantom Titan] PAID Requisition 200 Construction entity=419
+[Info   :Phantom Titan] Photo idle
+[Info   :Phantom Titan] Pose #417 root (362.34, 0.09, 62.29), stride=0.90, melee=0.00, L=True R=True aim=0.00
+[Info   :Phantom Titan] Pose #417 root (357.11, -0.13, 62.98), stride=0.33, melee=0.00, L=True R=True aim=0.00
+[Info   :Phantom Titan] Pose #417 root (356.36, -0.44, 70.26), stride=1.00, melee=0.00, L=True R=True aim=0.00
+[Info   :Phantom Titan] Photo walk
+[Info   :Phantom Titan] Pose #417 root (355.55, -0.36, 78.14), stride=1.00, melee=0.00, L=True R=True aim=0.00
+[Info   :Phantom Titan] Pose #417 root (354.74, -0.71, 86.08), stride=1.00, melee=0.00, L=True R=True aim=0.00
+[Info   :Phantom Titan] Trial T1 frame=9901 stage=8 tick=5064
+[Info   :Phantom Titan] Pose #417 root (353.93, -0.44, 93.89), stride=1.00, melee=0.00, L=True R=True aim=0.00
+[Info   :Phantom Titan] Photo walk2
+[Info   :Phantom Titan] Attack 426 at (316.2553, -113.799) HP=5000
+[Info   :Phantom Titan] Shot 0 at (315.57, 0.11, 114.08), socket (345.40, 6.75, 104.19)
+[Info   :Phantom Titan] Pose #417 root (353.60, -0.21, 97.15), stride=0.00, melee=0.00, L=True R=True aim=1.00
+[Info   :Phantom Titan] enemy HP=5000 Titan (353.5986, -97.15083)
+[Info   :Phantom Titan] Photo battle0
+[Info   :Phantom Titan] enemy HP=4345.7515 Titan (353.5986, -97.15083)
+[Info   :Phantom Titan] Photo battle1
+[Info   :Phantom Titan] Pose #417 root (353.60, -0.21, 97.15), stride=0.00, melee=0.00, L=True R=True aim=1.00
+[Info   :Phantom Titan] enemy HP=4287.4214 Titan (353.5986, -97.15083)
+[Info   :Phantom Titan] Photo battle2
+[Info   :Phantom Titan] Pose #417 root (353.60, -0.21, 97.15), stride=0.00, melee=0.00, L=True R=True aim=1.00
+[Info   :Phantom Titan] enemy HP=4211.5923 Titan (353.5986, -97.15083)
+[Info   :Phantom Titan] Photo battle3
+[Info   :Phantom Titan] Shot 0 at (314.79, 0.23, 106.98), socket (343.70, 6.65, 102.40)
+[Info   :Phantom Titan] Pose #417 root (353.60, -0.21, 97.15), stride=0.00, melee=0.00, L=True R=True aim=1.00
+[Info   :Phantom Titan] enemy HP=3584.9287 Titan (353.5986, -97.15083)
+[Info   :Phantom Titan] Photo battle4
+[Info   :Phantom Titan] enemy HP=3348.2588 Titan (353.5986, -97.15083)
+[Info   :Phantom Titan] Photo battle5
+[Info   :Phantom Titan] Pose #417 root (353.60, -0.21, 97.15), stride=0.00, melee=0.00, L=True R=True aim=1.00
+[Info   :Phantom Titan] enemy HP=3231.5889 Titan (353.5986, -97.15083)
+[Info   :Phantom Titan] Photo battle6
+[Info   :Phantom Titan] Pose #417 root (353.60, -0.21, 97.15), stride=0.00, melee=0.00, L=True R=True aim=1.00
+[Info   :Phantom Titan] enemy HP=3114.919 Titan (353.5986, -97.15083)
+[Info   :Phantom Titan] Photo battle7
+[Info   :Phantom Titan] enemy HP=2494.0825 Titan (353.5986, -97.15083)
+[Info   :Phantom Titan] Photo battle8
+[Info   :Phantom Titan] Pose #417 root (353.60, -0.21, 97.15), stride=0.00, melee=0.00, L=True R=True aim=1.00
+[Info   :Phantom Titan] Shot 0 at (314.79, 0.23, 106.98), socket (343.57, 6.97, 102.20)
+[Info   :Phantom Titan] enemy HP=2257.4126 Titan (353.5986, -97.15083)
+[Info   :Phantom Titan] Photo battle9
+[Info   :Phantom Titan] Pose #417 root (353.60, -0.21, 97.15), stride=0.00, melee=0.00, L=True R=True aim=1.00
+[Info   :Phantom Titan] enemy HP=2140.7427 Titan (353.5986, -97.15083)
+[Info   :Phantom Titan] Photo battle10
+[Info   :Phantom Titan] Pose #417 root (353.60, -0.21, 97.15), stride=0.00, melee=0.00, L=True R=True aim=1.00
+[Info   :Phantom Titan] Trial T1 frame=10801 stage=11 tick=5964
+[Info   :Phantom Titan] Test ended complete
+[Info   :   RTS VFX] Released VFX options.
+[Info   : RTS Scale] Released camera overrides.
+[Info   :Killa Kans] Restored yard options 5
+[Info   :Coop Gate Compat] Coop v2.1.0 unloading production options
+[Info   :  Mek Gunz] Scrap yard restored: 4
+[Info   :Unit Foundry] Build restored 20 / 20 / 8 / 16
+[Info   :Phantom Titan] Restored Space Marine HQ

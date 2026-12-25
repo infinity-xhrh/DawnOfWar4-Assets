@@ -1,10 +1,11 @@
 # 文件校验
 
-## 2026-12-23 更新
+## 2026-12-24 更新
 
 以下清单的路径相对各自所在目录，SHA-256 使用小写十六进制。它们核对的是本次提交到仓库的模型、插件安装文件及其配套源码；不是 GitHub Release 附件清单。
 
-- [Friends-Units 2.1.0 完整补丁目录](plugins/FriendsUnits/dist/SHA256SUMS.txt) — 官方导出清单，含 16 个运行文件、核对器、说明与 checks.json，共 19 项
+- [Friends-Units 2.2.0 完整补丁目录](plugins/FriendsUnits/dist/SHA256SUMS.txt) — 官方导出清单，含 16 个运行文件、核对器、说明与 checks.json，共 19 项
+- [Phantom Titan 1.1.0 运行文件](plugins/PhantomTitan/SHA256SUMS.txt) — PhantomTitan.dll、Phantom.mesh、Phantom.tex、portrait.png、bust.png
 - [塔拉辛模型、预览与制作脚本](assets/Trazyn/SHA256SUMS.txt) — 资源未随 1.4.0 更换
 - [Solemnace 1.4.0 运行文件](plugins/Solemnace/SHA256SUMS.txt)
 - [杀戮罐模型、预览与制作脚本](assets/KillaKans/SHA256SUMS.txt) — 资源未随 1.2.0 更换

@@ -1,0 +1,8 @@
+E:\SteamLibrary\steamapps\common\DawnOfWar4\PhantomTitan\render.py:19: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat=bpy.data.materials.new(name);mat.use_nodes=True;me.materials.append(mat)
+00:04.047  render           | Saved: 'E:\SteamLibrary\steamapps\common\DawnOfWar4\PhantomTitan\payload\bust.png'
+00:05.968  render           | Saved: 'E:\SteamLibrary\steamapps\common\DawnOfWar4\PhantomTitan\payload\portrait.png'
+00:15.593  render           | Saved: 'E:\SteamLibrary\steamapps\common\DawnOfWar4\PhantomTitan\Phantom.png'
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
