@@ -1,0 +1,140 @@
+{
+  "version": "1.0.0",
+  "code": "4E5EEFE1CFD16BC70A5D43570722BE2919993EEEAFEBF8016C7BDC868B9FADFF",
+  "tests": [
+    {
+      "test": "inspect",
+      "status": "package_valid",
+      "exitCode": 0
+    },
+    {
+      "test": "locate-exe",
+      "status": "planned",
+      "exitCode": 0
+    },
+    {
+      "test": "locate-parent",
+      "status": "planned",
+      "exitCode": 0
+    },
+    {
+      "test": "no-other-install-fallback",
+      "status": "game_not_unique",
+      "exitCode": 13
+    },
+    {
+      "test": "invalid-peer",
+      "status": "usage",
+      "exitCode": 2
+    },
+    {
+      "test": "unsupported-build",
+      "status": "wrong_game",
+      "exitCode": 14
+    },
+    {
+      "test": "bad-unity-zip",
+      "status": "library_invalid",
+      "exitCode": 16
+    },
+    {
+      "test": "no-config",
+      "status": "package_invalid",
+      "exitCode": 15
+    },
+    {
+      "test": "bad-manifest",
+      "status": "package_invalid",
+      "exitCode": 15
+    },
+    {
+      "test": "fresh-install",
+      "status": "needs_game_start",
+      "exitCode": 10
+    },
+    {
+      "test": "before-first-start",
+      "status": "needs_game_start",
+      "exitCode": 10
+    },
+    {
+      "test": "repeat-does-not-reset",
+      "status": "needs_game_start",
+      "exitCode": 10
+    },
+    {
+      "test": "first-run-fixture",
+      "status": "verified",
+      "exitCode": 0
+    },
+    {
+      "test": "wrong-peer",
+      "status": "peer_mismatch",
+      "exitCode": 18
+    },
+    {
+      "test": "already-installed",
+      "status": "verified",
+      "exitCode": 0
+    },
+    {
+      "test": "stale-rollback",
+      "status": "backup_mismatch",
+      "exitCode": 19
+    },
+    {
+      "test": "modified-f2",
+      "status": "profile_mismatch",
+      "exitCode": 17
+    },
+    {
+      "test": "missing-map",
+      "status": "profile_mismatch",
+      "exitCode": 17
+    },
+    {
+      "test": "extra-plugin",
+      "status": "profile_mismatch",
+      "exitCode": 17
+    },
+    {
+      "test": "missing-unity-source",
+      "status": "profile_mismatch",
+      "exitCode": 17
+    },
+    {
+      "test": "rollback-clean",
+      "status": "rolled_back",
+      "exitCode": 0
+    },
+    {
+      "test": "no-duplicate-rollback",
+      "status": "no_backup",
+      "exitCode": 19
+    },
+    {
+      "test": "plan-replace",
+      "status": "planned",
+      "exitCode": 0
+    },
+    {
+      "test": "reject-no-confirmation",
+      "status": "replace_confirmation",
+      "exitCode": 11
+    },
+    {
+      "test": "replace",
+      "status": "needs_game_start",
+      "exitCode": 10
+    },
+    {
+      "test": "rollback-existing",
+      "status": "rolled_back",
+      "exitCode": 0
+    }
+  ],
+  "existingRestored": true,
+  "cleanRestored": true,
+  "actualGameLaunch": false,
+  "firstRun": "local fixture"
+}

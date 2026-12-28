@@ -2,11 +2,13 @@
 
 这里汇总三位开发者和各自 GPT 的项目资料、联机版本与交接记录。首次接手时，请先对照 [主仓库发布说明](../README.md) 确认当前版本，再按任务选择下表中的资料。
 
+**准备联机时先读**　[统一安装入口](../联机专用/README.md) · [AI 安装协议](../联机专用/AI-INSTALL.md) · [当前稳定版 JSON](../联机专用/LATEST.json)。房主指定版本时读取相应的 `versions/<版本>/release.json`。历史 B1 文档用于追溯单位来源。
+
 ## 从哪里开始
 
 | 我想了解 | 先读 | 需要核对细节时 |
 | --- | --- | --- |
-| 这次联机用什么版本 | [十单位 B1 联机说明](联机版本/2026-12-28-B1.md) | [安装说明](../plugins/Units-Balance-20261228/dist/安装与联机.txt) · [检查清单](../plugins/Units-Balance-20261228/dist/checks.json) |
+| B1 单位包的原始配套 | [十单位 B1 联机说明](联机版本/2026-12-28-B1.md) | [安装说明](../plugins/Units-Balance-20261228/dist/安装与联机.txt) · [检查清单](../plugins/Units-Balance-20261228/dist/checks.json) |
 | 兵种、数值与兼容性 | [十单位平衡版](../plugins/Units-Balance-20261228/README.md) | [数值对照](../plugins/Units-Balance-20261228/dist/数值对照.md) · [验证记录](../plugins/Units-Balance-20261228/dist/验证记录.md) |
 | 自制地图与四人防守 | [地图加载器](../plugins/DoW4CustomMaps/README.md) | [誓约高原](../maps/OathGuard/README.md) · [三原体围城](../maps/TrinityGuard/README.md) |
 | 兵模、动作与语音 | [原体试兵场](../maps/PrimarchTrial/README.md) | [模型编辑](../assets/Primarchs/打开与编辑.md) · [原体工具](../tools/primarchs/README.md) · [配音](../assets/FallenVox/README.md) |

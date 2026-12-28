@@ -2,6 +2,12 @@
 
 《战争黎明 IV》玩家自制的合作地图、可动兵模和插件。正式四人守城与三原体试兵场各自独立。
 
+## 和朋友联机
+
+[**下载联机专用 1.0.0**](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/coop-v1.0.0/DoW4-Coop-v1.0.0-win-x64.zip) · [安装与回退](联机专用/安装指南.md) · [版本清单](联机专用/LATEST.json) · [让其他 AI 安装](联机专用/AI-INSTALL.md)
+
+Steam Windows `7153.120364` 的玩家请使用[联机专用目录](联机专用/)。同一个 ZIP 已带 11 张地图、10 个单位、F2、画面优化、配套加载器和核对工具。全员切换到同版后再创建私人遭遇战。下方保留各模块的独立发布记录，整合包用户无需逐项叠装。
+
 ## 2026-12-28 十单位平衡版 · B1
 
 **[下载与安装十单位整包](plugins/Units-Balance-20261228/)** · [可直接复制的运行目录](plugins/Units-Balance-20261228/dist/) · [原版参照与数值变化](plugins/Units-Balance-20261228/dist/数值对照.md) · [单人实测](plugins/Units-Balance-20261228/dist/验证记录.md) · [文件校验](plugins/Units-Balance-20261228/dist/SHA256SUMS.txt)
