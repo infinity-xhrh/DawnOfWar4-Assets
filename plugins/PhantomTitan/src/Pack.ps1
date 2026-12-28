@@ -15,8 +15,9 @@ New-Item -ItemType Directory -Force -Path $dest|Out-Null
 $payload='PhantomTitan.dll','Phantom.mesh','Phantom.tex','portrait.png','bust.png'
 Copy-Item -LiteralPath '.\bin\Release\net6.0\PhantomTitan.dll' -Destination $dest
 foreach($file in $payload[1..4]){Copy-Item -LiteralPath ".\payload\$file" -Destination $dest}
-Copy-Item -LiteralPath '.\Checks\Check.ps1' -Destination "$out\Check-Phantom.ps1"
-Copy-Item -LiteralPath '.\Checks\Check-Phantom.cmd','.\Phantom-README.txt' -Destination $out
+Copy-Item -LiteralPath '.\Checks\PhantomCheck.cs','.\Phantom-README.txt' -Destination $out
+& "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /optimize+ /codepage:65001 /r:System.Web.Extensions.dll "/out:$out\PhantomCheck.exe" "$out\PhantomCheck.cs"
+if($LASTEXITCODE){throw 'Checker build failed'}
 function Read-Digest($base,$rel){[ordered]@{path=$rel;sha256=(Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $base $rel)).Hash}}
 $required=@(
  foreach($file in $payload){Read-Digest $out "$plugin\$file"}
@@ -28,24 +29,32 @@ $required=@(
    [ordered]@{path="BepInEx\interop\$file.dll";sha256=''}
  }
 )
+$version=([xml](Get-Content -LiteralPath '.\PhantomTitan.csproj' -Raw)).Project.PropertyGroup.Version
+$assembly=[Reflection.AssemblyName]::GetAssemblyName("$dest\PhantomTitan.dll")
+if($assembly.Version.ToString(3) -ne $version){throw 'Version mismatch'}
+$ref=Get-Content -LiteralPath '..\_exports\Friends-Units-2.2.0\checks.json' -Encoding UTF8 -Raw | ConvertFrom-Json
 $ma='BepInEx\plugins\DoW4CustomMaps'
-$maps=@(foreach($dir in Get-ChildItem -LiteralPath "$game\$ma\maps" -Directory|Sort-Object Name){
- $files=@(foreach($f in Get-ChildItem -LiteralPath $dir.FullName -Recurse -File|Sort-Object FullName){
-    Read-Digest $game ($f.FullName.Substring($game.Length+1))
- })
- [ordered]@{id=$dir.Name;files=$files}
+$maps=@(foreach($m in $ref.maps){
+ $source=if($m.output.Count){"$ma\recipes\$($m.id).json"}else{"$ma\maps\$($m.id)"}
+ $files=@($m.files)+@($m.output)
+ foreach($f in $files){
+    if((Read-Digest $game $f.path).sha256 -ne $f.sha256){throw "Map or rule plugin has changed: $($f.path)"}
+ }
+ [ordered]@{id=$m.id;title=$m.title;source=$source;files=$files}
 })
-if($maps.Count -ne 9){throw 'Review new map list'}
-[ordered]@{version='1.0.0';payload=$payload;required=$required;loader=@(Read-Digest $game "$ma\DoW4CustomMaps.dll");maps=$maps}|ConvertTo-Json -Depth 8|Set-Content -LiteralPath "$out\Phantom-files.json" -Encoding UTF8
+$ids=@((Get-ChildItem -LiteralPath "$game\$ma\maps" -Directory).Name)+@((Get-ChildItem -LiteralPath "$game\$ma\recipes" -Filter *.json -File).BaseName)
+if(Compare-Object $ids $maps.id){throw 'Review new map list'}
+[ordered]@{version=$version;payload=$payload;required=$required;maps=$maps}|ConvertTo-Json -Depth 8|Set-Content -LiteralPath "$out\Phantom-files.json" -Encoding UTF8
 $all=@(Get-ChildItem -LiteralPath $out -File -Recurse)
 if($all.Count -ne 9 -or (Get-ChildItem -LiteralPath $dest -File|Where-Object Name -NotIn $payload)){throw 'Review staging files'}
-$zip=Join-Path $PSScriptRoot 'PhantomTitan-1.0.0.zip'
+$zip=Join-Path $PSScriptRoot "PhantomTitan-$version.zip"
 Compress-Archive -Path "$out\*" -DestinationPath $zip -Force
 Get-FileHash -LiteralPath $zip|Format-List
 if($Install){
  if(Get-ChildItem -Path "$game\$plugin\trial.*" -ErrorAction SilentlyContinue){throw 'Trial is pending or its results have not been collected.'}
  New-Item -ItemType Directory -Force -Path "$game\$plugin"|Out-Null
  foreach($file in $payload){Copy-Item -LiteralPath "$dest\$file" -Destination "$game\$plugin\$file"}
- & "$out\Check-Phantom.ps1" -Game $game
+ & "$out\PhantomCheck.exe" $game --no-pause
+ if($LASTEXITCODE){throw 'Installed files do not match'}
  & '..\KillaKans\Checks\VerifySurface.ps1'
 }

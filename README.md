@@ -2,6 +2,24 @@
 
 《战争黎明 IV》玩家自制的合作地图、可动兵模和插件。正式四人守城与三原体试兵场各自独立。
 
+## 2026-12-27 单位更新
+
+**[安装、合包与好友核对](plugins/Units-20261227/)** · [文件清单](CHECKSUMS.md) · [原四单位好友包 2.2.0](plugins/FriendsUnits/)
+
+新增五个单位，并把灵族幻影泰坦更新到 **1.1.1**。可单独安装，也可与原四单位包一起使用。游戏版本为 Steam Windows x64 `7153.120364`。
+
+| [![特战小子](plugins/Kommandos/previews/Kommando.png)](plugins/Kommandos/) | [![坦爆小子](plugins/Tankbustas/previews/Tankbusta.png)](plugins/Tankbustas/) | [![疯狂机甲](plugins/MadDread/previews/MadDread.png)](plugins/MadDread/) |
+| :---: | :---: | :---: |
+| [特战小子 1.0.0](plugins/Kommandos/) | [坦爆小子 1.1.0](plugins/Tankbustas/) | [疯狂机甲 1.0.0](plugins/MadDread/) |
+
+| [![帝国骑士·圣骑士型](plugins/ImperialPaladin/previews/Paladin.png)](plugins/ImperialPaladin/) | [![帝国骑士·索拉利亚](plugins/Solaria/previews/Solaria.png)](plugins/Solaria/) | [![灵族幻影泰坦](plugins/PhantomTitan/previews/Phantom.png)](plugins/PhantomTitan/) |
+| :---: | :---: | :---: |
+| [帝国骑士·圣骑士型 1.0.0](plugins/ImperialPaladin/) | [帝国骑士·索拉利亚 1.0.0](plugins/Solaria/) | [灵族幻影泰坦 1.1.1](plugins/PhantomTitan/) |
+
+兽人在**小子堡垒**训练特战小子与坦爆小子，在**废料堆**生产疯狂机甲。星际战士在**战团堡垒**生产两台帝国骑士与幻影泰坦。坦爆小子可从 6 人扩编到 10 人，已修正生产卡队列和扩编后生命条未及时刷新。幻影泰坦修正面甲、涂装和后坐表现。
+
+联机请全员安装同一份文件，在非排位私人遭遇战中各自选阵营和英雄。本机已核对六个单位、依赖与 11 张自制地图的文件，尚未实测跨电脑同步。
+
 ## 2026-12-24 更新 · Friends-Units 2.2.0 与 Phantom Titan 1.1.0：所有自制遭遇战地图放行
 
 - **Friends-Units 2.2.0**：`Coop Gate Compat` 2.2.0 不再维护九图白名单或 `Oath` / `WaveDefense` / `CoopPlateau` 名称关键字；所有原版与自制遭遇战地图都可用（本机 11 张，含原体试兵场、三原体围城）。支持单人遭遇战和非排位多人玩家大厅（公开或私人，推荐私人）；不会自动创建或加入任何大厅。`Solemnace` 1.4.1 同时移除塔拉辛的 `Oath` / `WaveDefense` 名称排除；独立的 Phantom Titan 1.1.0 同步放行。

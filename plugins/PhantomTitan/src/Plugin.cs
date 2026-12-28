@@ -25,7 +25,7 @@ using KingArt.Application;
 using Assets.Code.GameSetup;
 using KingArt.OnlineServices.ClientApi.SignalR.Data;
 
-[BepInPlugin(Id,"Phantom Titan","1.1.0")]
+[BepInPlugin(Id,"Phantom Titan","1.1.1")]
 [BepInProcess("DawnOfWar4.exe")]
 public sealed class Plugin:BasePlugin {
  internal const string Id="local.spm.phantomtitan";
@@ -95,7 +95,7 @@ public sealed class Plugin:BasePlugin {
    Hook(typeof(Game),"UnloadBattle",nameof(End));
    Hook(typeof(ServiceGame),"CleanUp",nameof(End));
    Hook(typeof(Game),"SetupBattle",nameof(Prepare),Priority.Last-10);
-   Info("Phantom Titan 1.1.0 ready | skirmish + player lobbies");
+   Info("Phantom Titan 1.1.1 ready | skirmish + player lobbies");
   }catch(Exception e){Msg.LogError(e);h.UnpatchSelf();}
  }
 }

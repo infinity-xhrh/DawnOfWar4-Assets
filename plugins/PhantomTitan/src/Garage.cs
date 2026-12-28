@@ -83,14 +83,15 @@ static class Garage {
     mat.SetFloat("_NormalScale",.62f);
     mat.SetFloat("_MetallicRemapMin",0);mat.SetFloat("_MetallicRemapMax",1);
     mat.SetFloat("_SmoothnessRemapMin",0);mat.SetFloat("_SmoothnessRemapMax",1);
-   }else col=new Color(r.ReadByte()/255f,r.ReadByte()/255f,r.ReadByte()/255f,1).linear;
+   }else col=new Color(r.ReadByte()/255f,r.ReadByte()/255f,r.ReadByte()/255f,1);
+   // HDRP _BaseColor accepts sRGB input. Only the light contribution is linear.
    mat.SetColor("_BaseColor",col);
    mat.SetFloat("_Metallic",i==5?.72f:i==4?.1f:.25f);mat.SetFloat("_Smoothness",i==5?.64f:.43f);
    HullSurface.Seal(mat);
    if(i<3){mat.EnableKeyword("_MASKMAP");mat.EnableKeyword("_NORMALMAP");mat.EnableKeyword("_NORMALMAP_TANGENT_SPACE");}
    if(i==0 || i==3 || i==8){
     if(i==0)mat.EnableKeyword("_EMISSIVE_COLOR_MAP");
-    mat.SetColor("_EmissiveColor", i==0?new Color(.0012f,.014f,.021f,1):col*.037f);
+    mat.SetColor("_EmissiveColor", i==0?new Color(.0012f,.014f,.021f,1):col.linear*.049f);
     if(mat.HasProperty("_EmissiveExposureWeight"))mat.SetFloat("_EmissiveExposureWeight",0);
    }
    if(i==7||i==9){

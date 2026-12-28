@@ -113,11 +113,15 @@ static class Trial{
     var u=Find(UnitKey,(int)side);if(u==null)return;
     actor=u.EntityId;Info($"PRODUCED {actor} after {Time.time-at}s HP={Battle.CombatSystem.GetDamageModel(u.DamageModelId).CurrentHealth} at={u.Position}");
     g.Select(KingArt.BattleLib.Control.Commands.SelectMode.Replace,actor,side);
-    cam.RotateYToEuler(145);at=Time.time;stage=5;
+    cam.RotateYToEuler(121);at=Time.time;stage=5;
    }
    if(!Battle.UnitSystem.TryGetUnit(actor,out Squad titan)){Finish("lost");return;}
    var p=titan.Position;float t=Time.time-at;
-   if(tick%8==0){cam.MoveTo(new Vector3(p.X+3.9f,0,-p.Y-5.5f));cam.SetZoomRaw(t<4?.83f:t<12?.73f:t<21?.8f:.86f);}
+   if(tick%8==0){
+    if(t>5)cam.RotateYToEuler(147);
+    cam.MoveTo(new Vector3(p.X+(t>5?4.8f:7.6f),0,-p.Y-(t>5?7.1f:4.4f)));
+    cam.SetZoomRaw(t<4?.7f:t<12?.73f:t<21?.69f:.93f);
+   }
    if(stage==5&&t>2.8f){Capture("idle");stage++;}
    if(stage==6&&t>4){g.Move(new V(site.X-40,site.Y-54),new V(-.43f,-.903f),-1,false);stage++;}
    if(stage==7&&t>7){Capture("walk");stage++;}

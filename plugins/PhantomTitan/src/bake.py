@@ -68,13 +68,20 @@ def loft(k,color,sections,steps=20,axis=(1,0,0)):
  n=len(pos)
  for j in range(1,steps-1):tri.extend([(0,j+1,j),(n-steps,n-steps+j,n-steps+j+1)])
  pos=np.array(pos);tri=np.array(tri)
+ if k==18:
+  # A Wraithknight's face is on the crown of the sloped helmet. The new
+  # mask sits in front. Align the shell to the animated head pivot once.
+  a=-38.5*pi/180
+  m=np.array([[1,0,0],[0,cos(a),-sin(a)],[0,sin(a),cos(a)]])
+  pivot=bind[18,:3,3]
+  pos=((pos-pivot)*[1.06,1.05,1.04])@m.T+pivot+[0,.14,.065]
  addmat(color,pos,tri,norm(pos,tri),np.tile([.5,.5],(n,1)),np.tile([k,0,0,0],(n,1)),np.tile([255,0,0,0],(n,1)))
 def jewel(k,color,c,r):
  loft(k,color,[([c[0],c[1]+sin(t)*r[1],c[2]],r[0]*cos(t),r[2]*cos(t)) for t in np.linspace(-1.53,1.53,10)],16)
 # teal, bone, gold, carbon, glow, dark teal, ruby
-paint=[(12,144,156),(239,235,211),(200,146,70),(19,37,50),(82,249,255),(10,76,88),(184,22,38)]
+paint=[(12,144,156),(239,235,211),(200,146,70),(19,37,50),(82,249,255),(14,110,124),(184,22,38)]
 loft(18,8,[([0,y,z],x,r) for y,z,x,r in [(12.47,-.14,.33,.39),(12.69,-.16,.57,.65),(13.27,-.26,.67,.78),(13.65,-.44,.64,.88),(14,-.63,.54,.87),(14.45,-1,.31,.53),(14.72,-1.23,.045,.14)]],32)
-loft(18,4,[([0,y,z],x,r) for y,z,x,r in [(12.48,.48,.19,.08),(12.61,.49,.41,.17),(13.08,.48,.49,.21),(13.32,.45,.55,.19),(13.43,.43,.44,.1)]],28)
+loft(18,4,[([0,y,z],x,r) for y,z,x,r in [(12.40,.50,.17,.075),(12.58,.51,.41,.17),(13.08,.495,.5,.215),(13.32,.45,.55,.19),(13.43,.43,.44,.1)]],28)
 for side in [-1,1]:
  def wing(k,color,rows,steps=16,axis=(0,0,1)):
   loft(k,color,[([side*x,y,z],r,w) for x,y,z,r,w in rows],steps,axis)

@@ -42,7 +42,9 @@ sealed class Walker:IDisposable {
    if(aim!=null)target=aim.RangedHitPosition;
    float stamp=channel?.FireControlModule?.LastShotTime??-1;
    bool shot=channel!=null&&(channel._visualState&VisualWeaponState.Shooting)!=0;
-   bool fired=shotTime>=0&&stamp>shotTime;
+   // Persistent beams can refresh the shot timestamp for every damage tick.
+   // The barrel should kick once at the start of a sustained burst.
+   bool fired=shotTime>=0&&stamp>shotTime&&(side==0||stamp-shotTime>.34f);
    shotTime=stamp;
    if(kick>=.534f&&(fired||shot&&!firing)){
     kick=.18f;

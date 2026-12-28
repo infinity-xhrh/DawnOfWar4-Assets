@@ -1,11 +1,22 @@
 # 文件校验
 
+## 2026-12-27 五个新单位与幻影泰坦补丁
+
+以下清单相对于各单位目录，覆盖各自完整的 `dist`，含运行文件、说明、联机核对器及其数据。幻影泰坦清单还包含可编辑的 GLB。合包的 `SHA256SUMS.txt` 使用包内路径，详见[安装与打包](plugins/Units-20261227/)。
+
+- [特战小子 1.0.0](plugins/Kommandos/SHA256SUMS.txt)
+- [坦爆小子 1.1.0](plugins/Tankbustas/SHA256SUMS.txt)
+- [疯狂机甲 1.0.0](plugins/MadDread/SHA256SUMS.txt)
+- [帝国骑士·圣骑士型 1.0.0](plugins/ImperialPaladin/SHA256SUMS.txt)
+- [帝国骑士·索拉利亚 1.0.0](plugins/Solaria/SHA256SUMS.txt)
+- [灵族幻影泰坦 1.1.1](plugins/PhantomTitan/SHA256SUMS.txt)
+
 ## 2026-12-24 更新
 
 以下清单的路径相对各自所在目录，SHA-256 使用小写十六进制。它们核对的是本次提交到仓库的模型、插件安装文件及其配套源码；不是 GitHub Release 附件清单。
 
 - [Friends-Units 2.2.0 完整补丁目录](plugins/FriendsUnits/dist/SHA256SUMS.txt) — 官方导出清单，含 16 个运行文件、核对器、说明与 checks.json，共 19 项
-- [Phantom Titan 1.1.0 运行文件](plugins/PhantomTitan/SHA256SUMS.txt) — PhantomTitan.dll、Phantom.mesh、Phantom.tex、portrait.png、bust.png
+- [Phantom Titan 1.1.0 运行文件](https://github.com/infinity-xhrh/DawnOfWar4-Assets/blob/19ab590b37fbf5cf395457086723d7e60711b0fd/plugins/PhantomTitan/SHA256SUMS.txt) — PhantomTitan.dll、Phantom.mesh、Phantom.tex、portrait.png、bust.png
 - [塔拉辛模型、预览与制作脚本](assets/Trazyn/SHA256SUMS.txt) — 资源未随 1.4.0 更换
 - [Solemnace 1.4.0 运行文件](plugins/Solemnace/SHA256SUMS.txt)
 - [杀戮罐模型、预览与制作脚本](assets/KillaKans/SHA256SUMS.txt) — 资源未随 1.2.0 更换
