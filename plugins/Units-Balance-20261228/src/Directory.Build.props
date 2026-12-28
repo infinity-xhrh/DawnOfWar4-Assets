@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <NuGetAudit>false</NuGetAudit>
+    <LangVersion>latest</LangVersion>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(Base)' != ''">
+    <Reference Include="$(Base)/core/BepInEx.Core.dll;$(Base)/core/0Harmony.dll;$(Base)/core/BepInEx.Unity.IL2CPP.dll;$(Base)/core/Il2CppInterop.Runtime.dll;$(Base)/interop/*.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="CheckGameReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(Base)' == '' or !Exists('$(Base)/core/BepInEx.Core.dll') or !Exists('$(Base)/interop')"
+           Text="Set -p:Base to the game's BepInEx directory with core and generated interop assemblies." />
+  </Target>
+</Project>

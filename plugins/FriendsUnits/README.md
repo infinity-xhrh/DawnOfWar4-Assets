@@ -1,5 +1,7 @@
 # 四单位好友联机包 · Friends-Units 2.2.0
 
+> 本目录保留四单位旧版。新版杀戮罐和技霸枪需要 Coop Gate Compat 2.2.1，请使用[十单位平衡版 B1](../Units-Balance-20261228/)，不要与本目录的联机组件混用。
+
 [仓库首页](../../README.md)　·　[完整安装目录与官方校验清单](dist/SHA256SUMS.txt)　·　[安装与联机说明](dist/安装与联机.txt)　·　[本机只读核对记录](verification.txt)　·　[完整源码](src/)
 
 | ![无尽者塔拉辛](../../assets/Trazyn/previews/Trazyn.png) | ![杀戮罐武器与展示渲染](../../assets/KillaKans/previews/Kans.png) |

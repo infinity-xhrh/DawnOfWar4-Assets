@@ -1,0 +1,2 @@
+# The published checksum list includes the Windows CRLF line endings.
+dist/* -text whitespace=cr-at-eol

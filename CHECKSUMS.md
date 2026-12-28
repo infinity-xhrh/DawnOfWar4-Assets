@@ -1,5 +1,16 @@
 # 文件校验
 
+## 2026-12-28 十单位平衡版 · B1
+
+[完整目录](plugins/Units-Balance-20261228/dist/)共 54 个文件。[SHA256SUMS.txt](plugins/Units-Balance-20261228/dist/SHA256SUMS.txt) 列出了其余 53 个文件的 SHA-256，路径相对 `dist`。其中 48 个插件和资源文件还可通过[联机核对工具](plugins/Units-Balance-20261228/dist/联机核对.exe)与[安装清单](plugins/Units-Balance-20261228/dist/checks.json)检查。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `dist/SHA256SUMS.txt` | `df9ae20b5a76a1187437e2a3da6958ae56ac9a37f2edf35599837dfa5655a006` |
+| 本机由[打包脚本](plugins/Units-Balance-20261228/Pack.py)生成的 `DoW4-Units-Balance-20261228.zip` | `76c825810877c63a73d74858da5c7b604260b352796c6dbeb83964168d098696` |
+
+可按[安装和打包说明](plugins/Units-Balance-20261228/)只取本次发布目录。旧版各自保留原校验清单。
+
 ## 2026-12-28 灵族幻影泰坦 1.2.0
 
 [当前清单](plugins/PhantomTitan/SHA256SUMS.txt) 覆盖独立安装目录的 9 个文件与新版 [GLB](plugins/PhantomTitan/model/PhantomTitan-1.2.0.glb)。更新时不要混用旧网格、贴图和 DLL。其他五个单位的清单不变，见下方。
