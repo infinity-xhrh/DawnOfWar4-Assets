@@ -2,11 +2,13 @@
 
 《战争黎明 IV》玩家自制的合作地图、可动兵模和插件。正式四人守城与三原体试兵场各自独立。
 
-## 2026-12-27 单位更新
+## 2026-12-28 灵族幻影泰坦 1.2.0 · 蓝金模型更新
 
 **[安装、合包与好友核对](plugins/Units-20261227/)** · [文件清单](CHECKSUMS.md) · [原四单位好友包 2.2.0](plugins/FriendsUnits/)
 
-新增五个单位，并把灵族幻影泰坦更新到 **1.1.1**。可单独安装，也可与原四单位包一起使用。游戏版本为 Steam Windows x64 `7153.120364`。
+[灵族幻影泰坦 1.2.0](plugins/PhantomTitan/) 换用阿莱托克蓝金涂装、无眼面罩和双背鳍，双炮随手腕转动。升级请整套替换[五个运行文件](plugins/PhantomTitan/dist/BepInEx/plugins/PhantomTitan/)，并使用[新版核对器和清单](plugins/PhantomTitan/dist/)。[下载可编辑 GLB](plugins/PhantomTitan/model/PhantomTitan-1.2.0.glb) · [游戏内预览](plugins/PhantomTitan/previews/trial-idle.png)
+
+游戏版本为 Steam Windows x64 `7153.120364`。下列六个单位可单独安装，也可与原四单位包一起使用。其他五个单位版本未变。
 
 | [![特战小子](plugins/Kommandos/previews/Kommando.png)](plugins/Kommandos/) | [![坦爆小子](plugins/Tankbustas/previews/Tankbusta.png)](plugins/Tankbustas/) | [![疯狂机甲](plugins/MadDread/previews/MadDread.png)](plugins/MadDread/) |
 | :---: | :---: | :---: |
@@ -14,9 +16,9 @@
 
 | [![帝国骑士·圣骑士型](plugins/ImperialPaladin/previews/Paladin.png)](plugins/ImperialPaladin/) | [![帝国骑士·索拉利亚](plugins/Solaria/previews/Solaria.png)](plugins/Solaria/) | [![灵族幻影泰坦](plugins/PhantomTitan/previews/Phantom.png)](plugins/PhantomTitan/) |
 | :---: | :---: | :---: |
-| [帝国骑士·圣骑士型 1.0.0](plugins/ImperialPaladin/) | [帝国骑士·索拉利亚 1.0.0](plugins/Solaria/) | [灵族幻影泰坦 1.1.1](plugins/PhantomTitan/) |
+| [帝国骑士·圣骑士型 1.0.0](plugins/ImperialPaladin/) | [帝国骑士·索拉利亚 1.0.0](plugins/Solaria/) | [灵族幻影泰坦 1.2.0](plugins/PhantomTitan/) |
 
-兽人在**小子堡垒**训练特战小子与坦爆小子，在**废料堆**生产疯狂机甲。星际战士在**战团堡垒**生产两台帝国骑士与幻影泰坦。坦爆小子可从 6 人扩编到 10 人，已修正生产卡队列和扩编后生命条未及时刷新。幻影泰坦修正面甲、涂装和后坐表现。
+兽人在**小子堡垒**训练特战小子与坦爆小子，在**废料堆**生产疯狂机甲。星际战士在**战团堡垒**生产两台帝国骑士与幻影泰坦。坦爆小子可从 6 人扩编到 10 人，已修正生产卡队列和扩编后生命条未及时刷新。幻影泰坦的生产费用和战斗数值保持不变。
 
 联机请全员安装同一份文件，在非排位私人遭遇战中各自选阵营和英雄。本机已核对六个单位、依赖与 11 张自制地图的文件，尚未实测跨电脑同步。
 

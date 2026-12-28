@@ -10,12 +10,12 @@ def read(fmt):
     return struct.unpack('<'+fmt,mesh.read(struct.calcsize('<'+fmt)))
 def floats(shape):
     return np.frombuffer(mesh.read(int(np.prod(shape))*4),'<f4').reshape(shape).copy()
-assert read('4siii')==(b'PHT1',67,6,10)
+assert read('4siii')==(b'PHT1',67,6,3)
 bones=[read('32si3f') for i in range(67)]
 pos=np.array([b[2:] for b in bones])
 clips=[floats((read('i')[0],67,7)) for i in range(6)]
 gun=[floats((23,)) for _ in range(2)]
-g={'asset':{'version':'2.0','generator':'Phantom Titan 1.1.1 / model study'},'scene':0,
+g={'asset':{'version':'2.0','generator':'Phantom Titan 1.2.0 / model study'},'scene':0,
    'scenes':[{'name':'Phantom Titan','nodes':[0,67]}],
    'nodes':[],'meshes':[{'name':'Phantom Titan','primitives':[]}],
    'materials':[],'textures':[],'images':[],'skins':[],'animations':[],
@@ -51,7 +51,7 @@ append('nodes',dict(name='Phantom Titan',mesh=0,skin=0))
 ibm=np.repeat(np.eye(4)[None,:,:],67,axis=0)
 ibm[:,3,:3]=-pos # glTF uses column-major storage
 append('skins',dict(name='Walker',joints=list(range(67)),skeleton=0,inverseBindMatrices=acc(ibm,'MAT4')))
-labels=['Wraithbone','Distortion cannon','Pulsar','Shoulders','Ivory','Gold','Obsidian','Optics','Jade','Spirit stones']
+labels=['Alaitoc Standard','Wraithcannon L','Wraithcannon R']
 tris=triples=0
 for i,label in enumerate(labels):
     n,m=read('ii')
@@ -67,19 +67,20 @@ for i,label in enumerate(labels):
     g['meshes'][0]['primitives'].append(dict(attributes=attr,indices=acc(ix,'SCALAR','<u2'),material=i))
     tris+=m//3
     triples+=int((sk[:,6]>0).sum())
+folder=Path("Checks/Original/base")
+g['extensionsUsed']=['KHR_materials_clearcoat']
 for i,label in enumerate(labels):
-    pbr=dict(metallicFactor=.72 if i==5 else .12 if i==4 else .3,roughnessFactor=.32 if i==5 else .49)
-    if i<3:
-        image=append('images',dict(name=label,bufferView=buffer(Path(f'preview{i}.png').read_bytes()),mimeType='image/png'))
-        pbr['baseColorTexture']=dict(index=append('textures',dict(source=image)))
-    else:
-        rgb=np.array(read('3B'))/255
-        pbr['baseColorFactor']=[*np.where(rgb<=.04045,rgb/12.92,((rgb+.055)/1.055)**2.4).tolist(),1.]
-    mat=dict(name=label,pbrMetallicRoughness=pbr)
-    if i==7:mat['emissiveFactor']=[.07,.85,1]
-    if i==9:mat['emissiveFactor']=[.32,.007,.005]
+    def ppm(key,path):
+        image=append('images',dict(name=label+' / '+key,bufferView=buffer(path.read_bytes()),mimeType='image/png'))
+        return dict(index=append('textures',dict(source=image)))
+    pbr=dict(metallicFactor=1.,roughnessFactor=1.,baseColorTexture=ppm('Paint',Path(f'preview{i}.png')),
+             metallicRoughnessTexture=ppm('Metallic Roughness',folder/f'metalrough{i}.png'))
+    mat=dict(name=label,pbrMetallicRoughness=pbr,
+             normalTexture=dict(**ppm('Tangent normal',folder/f'normal{i}.png'),scale=.84),
+             emissiveTexture=ppm('Glow',folder/f'emission{i}.png'),emissiveFactor=[1.,1.,1.],
+             extensions={'KHR_materials_clearcoat':{'clearcoatFactor':.2,'clearcoatRoughnessFactor':.03}})
     append('materials',mat)
-assert not mesh.read() and tris==30553 and triples==88
+assert not mesh.read() and tris==18518 and triples==88
 for j,barrel in enumerate((25,48)):
     clip=clips[5][:17].copy()
     axis=gun[j][3:6]
@@ -101,6 +102,6 @@ g['buffers']=[dict(byteLength=len(data))]
 def pad(s,c):return s+c*((-len(s))%4)
 raw=pad(json.dumps(g,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode(),' '.encode())
 binpart=pad(bytes(data),b'\0')
-out=Path('PhantomTitan-1.1.1.glb')
+out=Path('PhantomTitan-1.2.0.glb')
 out.write_bytes(struct.pack('<4sIIII',b'glTF',2,28+len(raw)+len(binpart),len(raw),0x4e4f534a)+raw+struct.pack('<II',len(binpart),0x004e4942)+binpart)
 print(out,out.stat().st_size,'bytes',tris,'triangles',triples,'triple weights',len(clips),'clips')

@@ -1,4 +1,4 @@
-# 五个新单位与幻影泰坦补丁
+# 六单位合包 · 2026-12-28 幻影泰坦模型更新
 
 [仓库首页](../../README.md) · [安装说明](安装与联机.txt) · [离线打包脚本](Pack.ps1) · [六项核对入口](Check-All.cmd)
 
@@ -11,9 +11,11 @@
 | [疯狂机甲](../MadDread/) | 1.0.0 | 兽人 · 废料堆 | [安装文件](../MadDread/dist/) · [核对清单](../MadDread/SHA256SUMS.txt) |
 | [帝国骑士·圣骑士型](../ImperialPaladin/) | 1.0.0 | 星际战士 · 战团堡垒 | [安装文件](../ImperialPaladin/dist/) · [核对清单](../ImperialPaladin/SHA256SUMS.txt) |
 | [帝国骑士·索拉利亚](../Solaria/) | 1.0.0 | 星际战士 · 战团堡垒 | [安装文件](../Solaria/dist/) · [核对清单](../Solaria/SHA256SUMS.txt) |
-| [灵族幻影泰坦](../PhantomTitan/) | 1.1.1 | 星际战士 · 战团堡垒 | [安装文件](../PhantomTitan/dist/) · [核对清单](../PhantomTitan/SHA256SUMS.txt) |
+| [灵族幻影泰坦](../PhantomTitan/) | 1.2.0 | 星际战士 · 战团堡垒 | [安装文件](../PhantomTitan/dist/) · [核对清单](../PhantomTitan/SHA256SUMS.txt) |
 
 ## 直接安装
+
+**只更新幻影泰坦**时，整目录替换 [PhantomTitan](../PhantomTitan/dist/BepInEx/plugins/PhantomTitan/)，同时更新核对器和清单。1.2.0 使用新的网格、贴图、头像和 DLL，其他五个单位仍沿用 12 月 27 日的版本。
 
 下载仓库后退出游戏。把旧版同名单位目录完整移出 `BepInEx/plugins`，再把所选单位的 `dist/BepInEx` 合并到含 `DawnOfWar4.exe` 的目录。保留其他模组。无需复制 `src`、`previews` 或 `model`。不要把两个同名核对工具合并到一起。
 
@@ -21,7 +23,7 @@
 
 ## 给朋友打同一份安装包
 
-在仓库根目录用 PowerShell 7 运行以下命令。脚本从六份已发布的 `dist` 读取文件，先核对 SHA-256，再创建 `DoW4-Units-20261227.zip`。不联网，不改游戏目录，也不覆盖已有压缩包。
+在仓库根目录用 PowerShell 7 运行以下命令。脚本从六份已发布的 `dist` 读取文件，先核对 SHA-256，再创建 `DoW4-Units-20261228.zip`。不联网，不改游戏目录，也不覆盖已有压缩包。
 
 ```powershell
 pwsh -NoProfile -File .\plugins\Units-20261227\Pack.ps1
@@ -35,7 +37,7 @@ pwsh -NoProfile -File .\plugins\Units-20261227\Pack.ps1
 
 ## 测试和构建
 
-六个单位共有 32 个运行文件，已对照各自发布包和本机安装文件。六个核对器均通过，11 张自制图的文件符合参考版本。离线检查覆盖原版地图样本、11 张自制图的开局条件和渲染队列。单人实机记录见各单位页。**尚未实测跨电脑同步**，也未逐张进行完整对局。
+六个单位共有 32 个运行文件，已对照各自发布包并在独立安装副本中核对。六个核对器均通过，11 张自制图的文件符合参考版本。离线检查覆盖原版地图样本、11 张自制图的开局条件和渲染队列。单人实机记录见各单位页。**尚未实测跨电脑同步**，也未逐张进行完整对局。
 
 维护者可用 .NET SDK 9 和 .NET 6 目标包从 `src` 重建。下例将 `$bep` 指向本机已生成 `interop` 的 BepInEx 路径。在仓库根目录执行，输出到临时目录。核对工具独立于游戏插件，`Trial.cs` 只用于调试，发行构建排除它。
 

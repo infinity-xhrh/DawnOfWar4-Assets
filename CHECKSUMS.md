@@ -1,5 +1,9 @@
 # 文件校验
 
+## 2026-12-28 灵族幻影泰坦 1.2.0
+
+[当前清单](plugins/PhantomTitan/SHA256SUMS.txt) 覆盖独立安装目录的 9 个文件与新版 [GLB](plugins/PhantomTitan/model/PhantomTitan-1.2.0.glb)。更新时不要混用旧网格、贴图和 DLL。其他五个单位的清单不变，见下方。
+
 ## 2026-12-27 五个新单位与幻影泰坦补丁
 
 以下清单相对于各单位目录，覆盖各自完整的 `dist`，含运行文件、说明、联机核对器及其数据。幻影泰坦清单还包含可编辑的 GLB。合包的 `SHA256SUMS.txt` 使用包内路径，详见[安装与打包](plugins/Units-20261227/)。
@@ -9,7 +13,7 @@
 - [疯狂机甲 1.0.0](plugins/MadDread/SHA256SUMS.txt)
 - [帝国骑士·圣骑士型 1.0.0](plugins/ImperialPaladin/SHA256SUMS.txt)
 - [帝国骑士·索拉利亚 1.0.0](plugins/Solaria/SHA256SUMS.txt)
-- [灵族幻影泰坦 1.1.1](plugins/PhantomTitan/SHA256SUMS.txt)
+- [灵族幻影泰坦 1.1.1 历史清单](https://github.com/infinity-xhrh/DawnOfWar4-Assets/blob/974c67409d22d41e0b2e9688e6b7f8188916db7d/plugins/PhantomTitan/SHA256SUMS.txt)
 
 ## 2026-12-24 更新
 

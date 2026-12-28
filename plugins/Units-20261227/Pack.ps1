@@ -1,6 +1,6 @@
 ﻿# Requires Windows PowerShell 5.1+ or PowerShell 7 on Windows. No game files or network required.
 [CmdletBinding()]
-param([string]$OutputPath = (Join-Path (Get-Location).Path 'DoW4-Units-20261227.zip'))
+param([string]$OutputPath = (Join-Path (Get-Location).Path 'DoW4-Units-20261228.zip'))
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
 Add-Type -AssemblyName System.IO.Compression
@@ -48,7 +48,7 @@ $zip=[IO.Compression.ZipFile]::Open($path,[IO.Compression.ZipArchiveMode]::Creat
 try {
     foreach ($name in $entries.Keys) {
         $entry=$zip.CreateEntry($name,[IO.Compression.CompressionLevel]::Optimal)
-        $entry.LastWriteTime=[DateTimeOffset]::new(2026,12,27,0,0,0,[TimeSpan]::Zero)
+        $entry.LastWriteTime=[DateTimeOffset]::new(2026,12,28,0,0,0,[TimeSpan]::Zero)
         $stream=$entry.Open()
         try {
             $source=[IO.File]::OpenRead($entries[$name])
@@ -56,7 +56,7 @@ try {
         } finally { $stream.Dispose() }
     }
     $entry=$zip.CreateEntry('SHA256SUMS.txt')
-    $entry.LastWriteTime=[DateTimeOffset]::new(2026,12,27,0,0,0,[TimeSpan]::Zero)
+    $entry.LastWriteTime=[DateTimeOffset]::new(2026,12,28,0,0,0,[TimeSpan]::Zero)
     $writer=[IO.StreamWriter]::new($entry.Open(),[Text.UTF8Encoding]::new($false))
     try { $writer.Write(($digests -join [char]10)+[char]10) } finally { $writer.Dispose() }
 } finally { $zip.Dispose() }
