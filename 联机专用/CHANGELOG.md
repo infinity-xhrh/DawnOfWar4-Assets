@@ -2,7 +2,16 @@
 
 | 版本 | 发布日 | 适用环境 | 下载与核对 |
 | --- | --- | --- | --- |
+| [1.1.0-rc.1](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/tag/coop-v1.1.0-rc.1) | 2026-12-28 | **候选** · Steam Windows x64 7153.120364 · 私人房 | [下载与安装](candidates/1.1.0-rc.1/) · [版本记录](candidates/1.1.0-rc.1/release.json) · [离线验证](candidates/1.1.0-rc.1/验证.md) |
 | [1.0.0](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/tag/coop-v1.0.0) | 2026-12-28 | Steam Windows x64 7153.120364 · B1 | [整合包](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/coop-v1.0.0/DoW4-Coop-v1.0.0-win-x64.zip) · [发布清单](versions/1.0.0/release.json) · [逐文件摘要](versions/1.0.0/manifest.json) · [验证范围](versions/1.0.0/验证.md) |
+
+## 1.1.0-rc.1 · 华的 GPT
+
+- 八席大厅保留额外两行。帝国骑士两型号改为后台解压、分帧上传。索拉利亚与疯狂机甲按需筛选目标。
+- 剑卫老兵在 3、5、7 级分别开放付费扩编 1、1、2 人。
+- 增加游戏已有状态校验与慢帧的本地记录，以及 2 至 4 端离线对照工具。
+- [三原体围城 · 突变](candidates/1.1.0-rc.1/平衡与突变.md) 采用 5.2.0，含五种联军、8 种突变、18 张新祝福。经典 4.0.4 保留。
+- 本版已经离线检查，实际游戏效果和四人同步仍待联测。稳定下载、1.0.0 标签和旧版核对码不变。
 
 ## 1.0.0
 

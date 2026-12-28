@@ -1,10 +1,12 @@
 #requires -Version 5.1
 <#
 .SYNOPSIS
-Downloads and verifies the release described by the adjacent LATEST.json.
+Downloads and verifies LATEST.json unless an exact stable or RC version was requested.
 Never writes to Steam, starts the game, or runs an executable.
 .EXAMPLE
 .\Get-Coop.ps1 -Destination 'D:\Coop\1.0.0'
+.EXAMPLE
+.\Get-Coop.ps1 -Version 1.1.0-rc.1 -Destination 'D:\Coop\RC1'
 .EXAMPLE
 .\Get-Coop.ps1 -Archive 'D:\Downloads\DoW4-Coop-v1.0.0-win-x64.zip' -Destination 'D:\Coop\verified'
 #>
@@ -17,12 +19,20 @@ param(
 $ErrorActionPreference='Stop'
 $ProgressPreference='SilentlyContinue'
 $record=Join-Path $PSScriptRoot 'LATEST.json'
+$candidate=$false
 if ($Version) {
-    if ($Version -notmatch '^\d+\.\d+\.\d+$'){throw 'Expected x.y.z'}
-    $record=Join-Path $PSScriptRoot ("versions\{0}\release.json" -f $Version)
+    if ($Version -cmatch '^\d+\.\d+\.\d+-rc\.[1-9]\d*$') {
+        $candidate=$true
+        $record=Join-Path $PSScriptRoot ("candidates\{0}\release.json" -f $Version)
+    } elseif ($Version -cmatch '^\d+\.\d+\.\d+$') {
+        $record=Join-Path $PSScriptRoot ("versions\{0}\release.json" -f $Version)
+    } else {throw 'Expected x.y.z or x.y.z-rc.N'}
 }
 $release=Get-Content -Raw -Encoding UTF8 -LiteralPath $record | ConvertFrom-Json
-if ($release.schema -ne 1 -or $release.project -cne 'infinity-xhrh/DawnOfWar4-Assets' -or $release.version -notmatch '^\d+\.\d+\.\d+$' -or ($Version -and $release.version -cne $Version)) {throw 'Unexpected release record'}
+if ($release.schema -ne 1 -or $release.project -cne 'infinity-xhrh/DawnOfWar4-Assets' -or ($Version -and $release.version -cne $Version)) {throw 'Unexpected release record'}
+if ($candidate) {
+    if ($release.channel -cne 'candidate' -or $release.prerelease -ne $true) {throw 'Unexpected candidate record'}
+} elseif ($release.channel -cne 'stable' -or $release.version -cnotmatch '^\d+\.\d+\.\d+$') {throw 'Unexpected stable record'}
 $slug='DoW4-Coop-v'+$release.version+'-win-x64'
 $url='https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/coop-v'+$release.version+'/'+$slug+'.zip'
 if ($release.archive.url -cne $url -or $release.archive.root -cne $slug -or $release.archive.sha256 -notmatch '^[0-9a-f]{64}$') {throw 'Unexpected URL, root, or digest'}
@@ -48,4 +58,4 @@ try {
 [IO.Compression.ZipFile]::ExtractToDirectory($inputFile,$dest)
 $root=Join-Path $dest $slug
 if ((Get-FileHash -LiteralPath (Join-Path $root 'Coop.exe') -Algorithm SHA256).Hash -ne $release.installer.sha256 -or (Get-FileHash -LiteralPath (Join-Path $root 'manifest.json') -Algorithm SHA256).Hash -ne $release.manifest.sha256) {throw 'Installer or manifest hash mismatch'}
-[PSCustomObject]@{version=$release.version;status='download_verified';archive=$inputFile;package=$root;ready=$false}|ConvertTo-Json -Compress
+[PSCustomObject]@{channel=$release.channel;version=$release.version;status='download_verified';archive=$inputFile;package=$root;ready=$false}|ConvertTo-Json -Compress
