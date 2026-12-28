@@ -1,0 +1,641 @@
+{
+  "schema": 1,
+  "version": "1.1.0-rc.2",
+  "tag": "coop-v1.1.0-rc.2",
+  "sourceCommit": "043530ce8bb85b7fc04f39032b89828c20d9f97a",
+  "channel": "candidate",
+  "verification": "offline regression + local skirmish component trials + Steam clean start",
+  "gameBuild": "7153.120364",
+  "gameStarted": true,
+  "multiplayerTested": false,
+  "pending": [
+    "eight-seat private lobby with other players",
+    "simultaneous and repeated knight deployments",
+    "casualty replacement and population",
+    "matching traces from multiple clients",
+    "four-player 20-wave clear and difficulty"
+  ],
+  "reproducibility": {
+    "identicalBuilds": 2,
+    "archiveSha256": "305b65d8b8a154f262ed6cfd22a1d994f7dafd9adcfe21603b0dbe3dc1446869",
+    "archiveEntries": 46,
+    "payloadFiles": 328,
+    "generatedMapFiles": 10,
+    "installedFiles": 338,
+    "assemblySha256": {
+      "ImperialPaladin.dll": "a0d90187aa6e5f904e983c04df3da2dadd4733f0a71fe26ef6c3ed70021b9291",
+      "Solaria.dll": "72fe1bf927153d35167bc5007a2bead02b0cbfb723dfef1f9b04a59d7ed1024d",
+      "Kommandos.dll": "ac48c1e1a9da8d02ede5ce062549e692f13bc2c17cc1ae53ef6756f96c49a5b4",
+      "Tankbustas.dll": "b49ed6de4a2e37ab43a572244e61525e74b4da5e09be9c1c36b6412280c33183",
+      "MadDread.dll": "3a7ab07a314fb5d4cd9262d4a9df70cec822d8a5f875f7e36cc9cf582c27ab24",
+      "TrinityGuard.dll": "1ae8c0b526c93bc146c0d70d828eafd1d4e10c88924c0f002ec9e43d4c77cf3b",
+      "HuaCoop.dll": "98349103264a06d00b3d66f2f82dbf86f5937d202dccd36a8eb2c2603fe05016"
+    }
+  },
+  "logic": {
+    "lobbyRefreshes": 2000,
+    "bladeguardLevelCases": 55,
+    "slotResetCycles": 5,
+    "reserveCycles": 6,
+    "knights": {
+      "ImperialPaladin": {
+        "meshes": 3,
+        "frames": 2762,
+        "textures": 9
+      },
+      "Solaria": {
+        "meshes": 5,
+        "frames": 4093,
+        "textures": 15
+      }
+    },
+    "syntheticTraceCases": 13,
+    "drafts": {
+      "matches": 12000,
+      "seats": 48000,
+      "choices": 912000,
+      "rerolls": 124552,
+      "pathUnlocks": 145502,
+      "expirations": 378707,
+      "autoTroopRewards": 0,
+      "distinctOpeningOrders": 162
+    },
+    "pressureProfiles": 81920,
+    "effectLifecycles": 80,
+    "wavePlan": {
+      "waves": 20,
+      "spawnGroupsUnchanged": 311,
+      "modelsOld": 904,
+      "modelsNew": 879,
+      "peakOld": 101,
+      "peakNew": 97,
+      "replacementSlots": {
+        "unit_ork_kommando_default": 3,
+        "unit_ork_tankbustas_default": 3,
+        "unit_ork_maddread_default": 6,
+        "unit_spm_imperialpaladin_default": 3,
+        "unit_spm_solaria_default": 4
+      },
+      "mutationCounts": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "lobbyViewportStableUpdates": 2000,
+    "interopExternalReferences": 3140,
+    "harmonyPatchTargets": 70,
+    "resolvedBuffKeysAtStart": 11
+  },
+  "installer": {
+    "version": "1.1.0-rc.2",
+    "code": "CD69C7E6660FA49DA187DE8A5086E841A0666EB79987930539EE725EF094A011",
+    "tests": [
+      {
+        "test": "inspect",
+        "status": "package_valid",
+        "exitCode": 0
+      },
+      {
+        "test": "locate-exe",
+        "status": "planned",
+        "exitCode": 0
+      },
+      {
+        "test": "locate-parent",
+        "status": "planned",
+        "exitCode": 0
+      },
+      {
+        "test": "no-other-install-fallback",
+        "status": "game_not_unique",
+        "exitCode": 13
+      },
+      {
+        "test": "invalid-peer",
+        "status": "usage",
+        "exitCode": 2
+      },
+      {
+        "test": "unsupported-build",
+        "status": "wrong_game",
+        "exitCode": 14
+      },
+      {
+        "test": "bad-unity-zip",
+        "status": "library_invalid",
+        "exitCode": 16
+      },
+      {
+        "test": "no-config",
+        "status": "package_invalid",
+        "exitCode": 15
+      },
+      {
+        "test": "bad-manifest",
+        "status": "package_invalid",
+        "exitCode": 15
+      },
+      {
+        "test": "fresh-install",
+        "status": "needs_game_start",
+        "exitCode": 10
+      },
+      {
+        "test": "before-first-start",
+        "status": "needs_game_start",
+        "exitCode": 10
+      },
+      {
+        "test": "repeat-does-not-reset",
+        "status": "needs_game_start",
+        "exitCode": 10
+      },
+      {
+        "test": "first-run-fixture",
+        "status": "verified",
+        "exitCode": 0
+      },
+      {
+        "test": "wrong-peer",
+        "status": "peer_mismatch",
+        "exitCode": 18
+      },
+      {
+        "test": "already-installed",
+        "status": "verified",
+        "exitCode": 0
+      },
+      {
+        "test": "modified-HuaCoop",
+        "status": "profile_mismatch",
+        "exitCode": 17
+      },
+      {
+        "test": "modified-TrinityGuard",
+        "status": "profile_mismatch",
+        "exitCode": 17
+      },
+      {
+        "test": "modified-ImperialPaladin",
+        "status": "profile_mismatch",
+        "exitCode": 17
+      },
+      {
+        "test": "modified-Solaria",
+        "status": "profile_mismatch",
+        "exitCode": 17
+      },
+      {
+        "test": "modified-Kommandos",
+        "status": "profile_mismatch",
+        "exitCode": 17
+      },
+      {
+        "test": "modified-Tankbustas",
+        "status": "profile_mismatch",
+        "exitCode": 17
+      },
+      {
+        "test": "modified-MadDread",
+        "status": "profile_mismatch",
+        "exitCode": 17
+      },
+      {
+        "test": "diagnostic-not-in-code",
+        "status": "verified",
+        "exitCode": 0
+      },
+      {
+        "test": "stale-rollback",
+        "status": "backup_mismatch",
+        "exitCode": 19
+      },
+      {
+        "test": "modified-f2",
+        "status": "profile_mismatch",
+        "exitCode": 17
+      },
+      {
+        "test": "missing-map",
+        "status": "profile_mismatch",
+        "exitCode": 17
+      },
+      {
+        "test": "extra-plugin",
+        "status": "profile_mismatch",
+        "exitCode": 17
+      },
+      {
+        "test": "map-config-after-boot",
+        "status": "verified",
+        "exitCode": 0
+      },
+      {
+        "test": "map-config-no-dumps",
+        "status": "profile_mismatch",
+        "exitCode": 17
+      },
+      {
+        "test": "map-config-no-localization",
+        "status": "profile_mismatch",
+        "exitCode": 17
+      },
+      {
+        "test": "map-config-duplicate",
+        "status": "profile_mismatch",
+        "exitCode": 17
+      },
+      {
+        "test": "map-config-section",
+        "status": "profile_mismatch",
+        "exitCode": 17
+      },
+      {
+        "test": "map-config-missing-key",
+        "status": "profile_mismatch",
+        "exitCode": 17
+      },
+      {
+        "test": "map-config-absent",
+        "status": "profile_mismatch",
+        "exitCode": 17
+      },
+      {
+        "test": "missing-unity-source",
+        "status": "profile_mismatch",
+        "exitCode": 17
+      },
+      {
+        "test": "rollback-clean",
+        "status": "rolled_back",
+        "exitCode": 0
+      },
+      {
+        "test": "no-duplicate-rollback",
+        "status": "no_backup",
+        "exitCode": 19
+      },
+      {
+        "test": "plan-replace",
+        "status": "planned",
+        "exitCode": 0
+      },
+      {
+        "test": "reject-no-confirmation",
+        "status": "replace_confirmation",
+        "exitCode": 11
+      },
+      {
+        "test": "replace",
+        "status": "needs_game_start",
+        "exitCode": 10
+      },
+      {
+        "test": "rollback-existing",
+        "status": "rolled_back",
+        "exitCode": 0
+      }
+    ],
+    "existingRestored": true,
+    "cleanRestored": true,
+    "actualGameLaunch": false,
+    "firstRun": "local fixture"
+  },
+  "crossVersion": {
+    "stable": "4E5EEFE1CFD16BC70A5D43570722BE2919993EEEAFEBF8016C7BDC868B9FADFF",
+    "candidate": "CD69C7E6660FA49DA187DE8A5086E841A0666EB79987930539EE725EF094A011",
+    "tests": [
+      {
+        "test": "stable-install",
+        "status": "needs_game_start",
+        "exitCode": 10
+      },
+      {
+        "test": "stable-verified",
+        "status": "verified",
+        "exitCode": 0
+      },
+      {
+        "test": "upgrade-plan",
+        "status": "planned",
+        "exitCode": 0
+      },
+      {
+        "test": "no-silent-switch",
+        "status": "replace_confirmation",
+        "exitCode": 11
+      },
+      {
+        "test": "upgrade",
+        "status": "needs_game_start",
+        "exitCode": 10
+      },
+      {
+        "test": "candidate-verified",
+        "status": "verified",
+        "exitCode": 0
+      },
+      {
+        "test": "old-code-rejected",
+        "status": "peer_mismatch",
+        "exitCode": 18
+      },
+      {
+        "test": "old-tool-cannot-undo-candidate",
+        "status": "backup_mismatch",
+        "exitCode": 19
+      },
+      {
+        "test": "candidate-revert",
+        "status": "rolled_back",
+        "exitCode": 0
+      },
+      {
+        "test": "stable-code-restored",
+        "status": "verified",
+        "exitCode": 0
+      },
+      {
+        "test": "stable-revert",
+        "status": "rolled_back",
+        "exitCode": 0
+      }
+    ],
+    "stableRestored": true,
+    "originalRestored": true,
+    "gameStarted": false
+  },
+  "fromRC1": {
+    "stable": "81B0C2733FB226807213BCA1E19EEED45CB1935A7C1266CE53BF043C789B5DBC",
+    "candidate": "CD69C7E6660FA49DA187DE8A5086E841A0666EB79987930539EE725EF094A011",
+    "tests": [
+      {
+        "test": "stable-install",
+        "status": "needs_game_start",
+        "exitCode": 10
+      },
+      {
+        "test": "stable-verified",
+        "status": "verified",
+        "exitCode": 0
+      },
+      {
+        "test": "upgrade-plan",
+        "status": "planned",
+        "exitCode": 0
+      },
+      {
+        "test": "no-silent-switch",
+        "status": "replace_confirmation",
+        "exitCode": 11
+      },
+      {
+        "test": "upgrade",
+        "status": "needs_game_start",
+        "exitCode": 10
+      },
+      {
+        "test": "candidate-verified",
+        "status": "verified",
+        "exitCode": 0
+      },
+      {
+        "test": "old-code-rejected",
+        "status": "peer_mismatch",
+        "exitCode": 18
+      },
+      {
+        "test": "old-tool-cannot-undo-candidate",
+        "status": "backup_mismatch",
+        "exitCode": 19
+      },
+      {
+        "test": "candidate-revert",
+        "status": "rolled_back",
+        "exitCode": 0
+      },
+      {
+        "test": "stable-code-restored",
+        "status": "verified",
+        "exitCode": 0
+      },
+      {
+        "test": "stable-revert",
+        "status": "rolled_back",
+        "exitCode": 0
+      }
+    ],
+    "stableRestored": true,
+    "originalRestored": true,
+    "gameStarted": false
+  },
+  "localTrials": {
+    "mode": "local skirmish with three AI allies, controlled setup",
+    "customStart": {
+      "testOnly": true,
+      "delaySeconds": 245,
+      "preplacedBladeguardLevels": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "releaseDelaySeconds": 120,
+      "qaPluginInRelease": false
+    },
+    "lobby": {
+      "eightSlotsVisible": true,
+      "lastSeatFactionChange": true,
+      "nativeSixRowsRestored": true,
+      "fourSeatDefense": true
+    },
+    "knights": {
+      "sample": "One first spawn per model per version, headquarters in view, Paladin then Solaria. Sample window +/- 16 simulation ticks around puppet creation, threshold >=100ms. Runs differ in player actions, seed and lobby UI.",
+      "originalB1": {
+        "spm_imperialpaladin": {
+          "tick": 1125,
+          "samples": 153,
+          "unityMs": {
+            "median": 11.49,
+            "p95": 25.87,
+            "max": 12514.98,
+            "over100": 2
+          },
+          "wallMs": {
+            "median": 11.55,
+            "p95": 26.27,
+            "max": 12509.05,
+            "over100": 2
+          }
+        },
+        "spm_solaria": {
+          "tick": 2004,
+          "samples": 169,
+          "unityMs": {
+            "median": 11.09,
+            "p95": 13.62,
+            "max": 20820.44,
+            "over100": 2
+          },
+          "wallMs": {
+            "median": 10.96,
+            "p95": 14.3,
+            "max": 20819.95,
+            "over100": 2
+          }
+        }
+      },
+      "candidate": {
+        "spm_imperialpaladin": {
+          "tick": 1074,
+          "samples": 175,
+          "unityMs": {
+            "median": 11.09,
+            "p95": 13.7,
+            "max": 52.62,
+            "over100": 0
+          },
+          "wallMs": {
+            "median": 11.0,
+            "p95": 13.97,
+            "max": 40.31,
+            "over100": 0
+          }
+        },
+        "spm_solaria": {
+          "tick": 1953,
+          "samples": 165,
+          "unityMs": {
+            "median": 11.95,
+            "p95": 14.79,
+            "max": 33.87,
+            "over100": 0
+          },
+          "wallMs": {
+            "median": 11.92,
+            "p95": 14.9,
+            "max": 29.89,
+            "over100": 0
+          }
+        }
+      },
+      "bindMs": [
+        14.5,
+        5.42
+      ],
+      "peakUploadStepMs": [
+        39.9,
+        27.22
+      ]
+    },
+    "bladeguard": {
+      "availableSlots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sameSquad": [
+        {
+          "tick": 64,
+          "count": 3,
+          "level": 7
+        },
+        {
+          "tick": 1136,
+          "count": 4,
+          "level": 7
+        },
+        {
+          "tick": 1248,
+          "count": 5,
+          "level": 7
+        },
+        {
+          "tick": 1408,
+          "count": 7,
+          "level": 7
+        }
+      ],
+      "level5DirectSecond": true,
+      "finalCard": "7/7"
+    },
+    "defense": {
+      "wavesCleared": 2,
+      "wave3Arrived": 12,
+      "wave3Veterans": 12,
+      "hostileKommando": true,
+      "selected": [
+        "Spec22",
+        "Spec20"
+      ],
+      "automaticAPChoice": "Spec02",
+      "singleUnitProbe": {
+        "unit": "Infiltrator",
+        "ap": [
+          1,
+          3
+        ],
+        "fireRateMultiplier": [
+          1,
+          2
+        ],
+        "armour": [
+          3,
+          4
+        ],
+        "healthCap": [
+          1100,
+          1155
+        ],
+        "baselineRestored": true
+      }
+    }
+  },
+  "steam": {
+    "steamLaunch": true,
+    "customTestMap": false,
+    "qaPlugin": false,
+    "installExitCode": 10,
+    "verifyExitCode": 0,
+    "status": "verified",
+    "ready": true,
+    "mapsPassed": 11,
+    "code": "CD69C7E6660FA49DA187DE8A5086E841A0666EB79987930539EE725EF094A011",
+    "rollback": "rolled_back",
+    "restoredPreexistingFiles": 824,
+    "differentFiles": 0,
+    "customMapsRegistered": 11,
+    "interopAssembliesGenerated": 369,
+    "labyrinthFilesMatched": 4,
+    "eightSeatsLabyrinth": true,
+    "defenderFaction": "Adeptus Mechanicus",
+    "humanPlayers": 1,
+    "alliedAIPlayers": 3,
+    "alliedUnitReplacements": 19,
+    "enemyUnitTypesRegistered": 5,
+    "typedEffectsReady": 11,
+    "firstWaveStartTick": 1924,
+    "firstWaveArrivals": 4,
+    "firstWaveCleared": false,
+    "firstDraftAnswered": false
+  }
+}

@@ -4,10 +4,10 @@
   "channel": "candidate",
   "prerelease": true,
   "baseVersion": "1.0.0",
-  "sourceCommit": "e466d5b3fd4202fd675f5cfa491d36db1b7128f8",
-  "version": "1.1.0-rc.1",
-  "tag": "coop-v1.1.0-rc.1",
-  "released": "2026-12-28",
+  "sourceCommit": "043530ce8bb85b7fc04f39032b89828c20d9f97a",
+  "version": "1.1.0-rc.2",
+  "tag": "coop-v1.1.0-rc.2",
+  "released": "2026-12-29",
   "target": "private-skirmish",
   "platform": "windows-x64",
   "game": {
@@ -19,15 +19,15 @@
     "bepinex": "6.0.0-be.793+dbc82f0"
   },
   "archive": {
-    "name": "DoW4-Coop-v1.1.0-rc.1-win-x64.zip",
-    "url": "https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/coop-v1.1.0-rc.1/DoW4-Coop-v1.1.0-rc.1-win-x64.zip",
-    "bytes": 201956160,
-    "sha256": "391a09b94a2c35c5e2b6fc8dc2dcf0b89de582556c2d37d109cad8ec407a29ea",
-    "root": "DoW4-Coop-v1.1.0-rc.1-win-x64"
+    "name": "DoW4-Coop-v1.1.0-rc.2-win-x64.zip",
+    "url": "https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/coop-v1.1.0-rc.2/DoW4-Coop-v1.1.0-rc.2-win-x64.zip",
+    "bytes": 201959980,
+    "sha256": "305b65d8b8a154f262ed6cfd22a1d994f7dafd9adcfe21603b0dbe3dc1446869",
+    "root": "DoW4-Coop-v1.1.0-rc.2-win-x64"
   },
   "installer": {
     "path": "Coop.exe",
-    "sha256": "582529f1b680defd3b3d36df93bdcd136e59e541b22a7978013dd55b2283d41b",
+    "sha256": "577d3c53db9cbbae57e8e43b03f8269cfb9c930f8448f8fdc1b1ebe961959ba9",
     "format": "UTF-8 JSON",
     "commands": [
       "inspect",
@@ -47,12 +47,12 @@
   },
   "manifest": {
     "path": "manifest.json",
-    "url": "https://raw.githubusercontent.com/infinity-xhrh/DawnOfWar4-Assets/coop-v1.1.0-rc.1/%E8%81%94%E6%9C%BA%E4%B8%93%E7%94%A8/candidates/1.1.0-rc.1/manifest.json",
-    "sha256": "dd3ba71248a44298042f94863ce0ef56e6ec09557e20e18a90c97338df303019"
+    "url": "https://raw.githubusercontent.com/infinity-xhrh/DawnOfWar4-Assets/coop-v1.1.0-rc.2/%E8%81%94%E6%9C%BA%E4%B8%93%E7%94%A8/candidates/1.1.0-rc.2/manifest.json",
+    "sha256": "17a6d400cd46e640b0fbbbc3bddfc45d7951c8c372db14e67f384aa556fbfd58"
   },
   "instructions": {
-    "human": "https://raw.githubusercontent.com/infinity-xhrh/DawnOfWar4-Assets/coop-v1.1.0-rc.1/%E8%81%94%E6%9C%BA%E4%B8%93%E7%94%A8/candidates/1.1.0-rc.1/%E5%AE%89%E8%A3%85%E6%8C%87%E5%8D%97.md",
-    "agent": "https://raw.githubusercontent.com/infinity-xhrh/DawnOfWar4-Assets/coop-v1.1.0-rc.1/%E8%81%94%E6%9C%BA%E4%B8%93%E7%94%A8/candidates/1.1.0-rc.1/AI-INSTALL.md"
+    "human": "https://raw.githubusercontent.com/infinity-xhrh/DawnOfWar4-Assets/coop-v1.1.0-rc.2/%E8%81%94%E6%9C%BA%E4%B8%93%E7%94%A8/candidates/1.1.0-rc.2/%E5%AE%89%E8%A3%85%E6%8C%87%E5%8D%97.md",
+    "agent": "https://raw.githubusercontent.com/infinity-xhrh/DawnOfWar4-Assets/coop-v1.1.0-rc.2/%E8%81%94%E6%9C%BA%E4%B8%93%E7%94%A8/candidates/1.1.0-rc.2/AI-INSTALL.md"
   },
   "unity": {
     "version": "6000.3.23",
@@ -63,7 +63,7 @@
   },
   "scope": {
     "units": 10,
-    "unitRelease": "2026.12.28-B1+hua.rc1",
+    "unitRelease": "2026.12.28-B1+hua.rc2",
     "maps": 11,
     "dlls": 19,
     "pluginFiles": 109,
@@ -77,7 +77,7 @@
       "generated interop"
     ]
   },
-  "expectedCode": "81B0C2733FB226807213BCA1E19EEED45CB1935A7C1266CE53BF043C789B5DBC",
+  "expectedCode": "CD69C7E6660FA49DA187DE8A5086E841A0666EB79987930539EE725EF094A011",
   "codeAlgorithm": "B1 / SHA-256, 64 hexadecimal digits",
   "verifiedWhen": {
     "command": "verify",
@@ -85,7 +85,7 @@
     "status": "verified",
     "ready": true,
     "mapsPassed": 11,
-    "code": "81B0C2733FB226807213BCA1E19EEED45CB1935A7C1266CE53BF043C789B5DBC"
+    "code": "CD69C7E6660FA49DA187DE8A5086E841A0666EB79987930539EE725EF094A011"
   },
   "waitingForSteamStart": {
     "exitCode": 10,

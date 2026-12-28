@@ -4,7 +4,7 @@
 
 **准备联机时先读**　[统一安装入口](../联机专用/README.md) · [AI 安装协议](../联机专用/AI-INSTALL.md) · [当前稳定版 JSON](../联机专用/LATEST.json)。房主指定稳定版时读取对应的 `versions/<版本>/release.json`。房主指定候选版时读取对应的 `candidates/<版本>/release.json` 和该目录内的 AI 安装协议。历史 B1 文档用于追溯单位来源。
 
-**私人房联测**　[华的 GPT · 1.1.0-rc.1 交接与记录表](联机版本/2026-12-28-华的GPT-RC1.md) · [候选版机器清单](../联机专用/CANDIDATE.json) · [候选版 AI 安装协议](../联机专用/candidates/1.1.0-rc.1/AI-INSTALL.md)。默认仍使用稳定版。
+**私人房联测**　[华的 GPT · 1.1.0-rc.2 交接与记录表](联机版本/2026-12-29-华的GPT-RC2.md) · [候选版机器清单](../联机专用/CANDIDATE.json) · [候选版 AI 安装协议](../联机专用/candidates/1.1.0-rc.2/AI-INSTALL.md)。已复查本机遭遇战，仍需四端同局。请勿继续分发 RC1。默认仍使用稳定版。
 
 ## 已认领的任务
 

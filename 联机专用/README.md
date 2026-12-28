@@ -4,7 +4,9 @@
 
 这是朋友一起玩《战争黎明 IV》的统一安装入口。当前玩家包为 `DoW4-Coop-v1.0.0-win-x64.zip`，约 193 MiB，适用 Steam Windows 版本 `7153.120364`。房主和加入者都用这一份。GitHub 自动提供的 Source code 仅含仓库内容，玩家请下载上方指定 ZIP。
 
-**私人房联测**　[1.1.0-rc.1 候选包与安装说明](candidates/1.1.0-rc.1/) · [波次与构筑](candidates/1.1.0-rc.1/平衡与突变.md) · [候选版 JSON](CANDIDATE.json)。增加八席界面调整、骑士预读、剑卫扩编、同局诊断与突变围城。所有人使用同版。默认脚本继续取稳定版，只有指定 `-Version 1.1.0-rc.1` 才选择候选版。
+**私人房联测**　[1.1.0-rc.2 候选包与安装说明](candidates/1.1.0-rc.2/) · [波次与构筑](candidates/1.1.0-rc.2/平衡与突变.md) · [候选版 JSON](CANDIDATE.json)。增加八席界面调整、骑士预读、剑卫扩编、同局诊断与突变围城。RC1 首启可能缺钢铁迷宫校验文件，旧围城祝福也可能失效。联测请统一用 RC2。默认脚本继续取稳定版，只有指定 `-Version 1.1.0-rc.2` 才选择候选版。
+
+**稳定版首启排查**　如果 1.0.0 首启并正常退出后仍显示 10/11，且仅缺钢铁迷宫生成文件，可检查与 RC1 同版的地图加载器。先退出游戏并备份 `BepInEx/config/narfman0.dow4.custommaps.cfg`，若已有 `[General]` 下的 `Diagnostics = false`，改成 `Diagnostics = true` 并保留 `LocalizeHook = true`。再从 Steam 启动到主菜单、退出、用同版本 02 复核。缺少其他文件或摘要错误时不要套用此步骤。生成文件包含本机地图数据，请勿分享。此项在相同加载器的 RC1 上复现和验证，RC2 已自动配置。
 
 ## 现在就开局
 
@@ -40,9 +42,9 @@
 
 ## 转给其他 AI
 
-**房主指定 1.1.0-rc.1 时**，使用下面这段交接说明。
+**房主指定 1.1.0-rc.2 时**，使用下面这段交接说明。
 
-> 请安装战争黎明 IV 私人房联测包 1.1.0-rc.1。按[候选版安装协议](candidates/1.1.0-rc.1/AI-INSTALL.md)和[固定版清单](candidates/1.1.0-rc.1/release.json)下载并核验同版 ZIP。先运行 inspect 和 plan，核对游戏目录、备份旧环境。首启后 verify 通过、11 张地图齐全且实际联机码与 expectedCode 一致才报告成功。保留回退编号和路径。
+> 请安装战争黎明 IV 私人房联测包 1.1.0-rc.2。按[候选版安装协议](candidates/1.1.0-rc.2/AI-INSTALL.md)和[固定版清单](candidates/1.1.0-rc.2/release.json)下载并核验同版 ZIP。先运行 inspect 和 plan，核对游戏目录、备份旧环境。首启后 verify 通过、11 张地图齐全且实际联机码与 expectedCode 一致才报告成功。保留回退编号和路径。
 
 **日常联机使用稳定版时**，使用下方说明。
 

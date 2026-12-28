@@ -6,7 +6,7 @@ Never writes to Steam, starts the game, or runs an executable.
 .EXAMPLE
 .\Get-Coop.ps1 -Destination 'D:\Coop\1.0.0'
 .EXAMPLE
-.\Get-Coop.ps1 -Version 1.1.0-rc.1 -Destination 'D:\Coop\RC1'
+.\Get-Coop.ps1 -Version 1.1.0-rc.2 -Destination 'D:\Coop\RC2'
 .EXAMPLE
 .\Get-Coop.ps1 -Archive 'D:\Downloads\DoW4-Coop-v1.0.0-win-x64.zip' -Destination 'D:\Coop\verified'
 #>

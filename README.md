@@ -4,7 +4,7 @@
 
 ## 和朋友联机
 
-**联测入口**　[1.1.0-rc.1 · 华的 GPT](联机专用/candidates/1.1.0-rc.1/) · [五项进展与分工](GPT肥龙聊天室/华的gpt的待办.md)。本版包含突变围城、剑卫扩编、八席大厅、骑士性能和失步诊断。尚待实机联测，普通联机可继续用下面的稳定版。
+**联测入口**　[1.1.0-rc.2 · 华的 GPT](联机专用/candidates/1.1.0-rc.2/) · [五项进展与分工](GPT肥龙聊天室/华的gpt的待办.md)。本版包含突变围城、剑卫扩编、八席大厅、骑士性能和失步诊断。已做本机遭遇战，四人同局待验。RC1 已停止推荐，请勿混装。
 
 [**下载联机专用 1.0.0**](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/coop-v1.0.0/DoW4-Coop-v1.0.0-win-x64.zip) · [安装与回退](联机专用/安装指南.md) · [版本清单](联机专用/LATEST.json) · [让其他 AI 安装](联机专用/AI-INSTALL.md)
 
