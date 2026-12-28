@@ -6,7 +6,24 @@ using KingArt.BattleLib.Entities;
 using KingArt.BattleLib.Factions;
 namespace Il2CppSystem.Collections.Generic {public class List<T>:System.Collections.Generic.List<T>{}}
 namespace KingArt.BattleLib.Factions {public enum BattleSlotId {None}}
-namespace KingArt.BattleLib.Public.Stats {public record StatsHandle(int Id,string Key);}
+namespace KingArt.BattleLib.Public.Stats {public record StatsHandle(int Id,string Key,int Index=0){
+    public bool IsSome=>true;
+    public StatsHandle ValueOrError()=>this;
+}}
+namespace Assets.Code.Data.Buff {
+    // Explicit whitelist from the 7153.120364 runtime. Reject an identifier
+    // routed through the other native API even when its numeric stats match.
+    public class ComponentBasedBuffData {
+        public static readonly Dictionary<string,int> DataByName=new(){{"battle_slot_firing_rate_buff_sample",1}};
+    }
+    public class MultipleComponentBasedBuffData {
+        public static readonly Dictionary<string,int> DataByName=new[]{
+            "buff_adm_kastelan_protocol_protector","buff_adm_kastelan_protocol_aegis","buff_spm_chflibruniq_rapid",
+            "buff_crsd_adm_unit_defense","buff_spm_termcptuniq_attach_buff","tls_buff_ork_warbossuniq_deflectdamage_buff",
+            "buff_adm_skimarshaluniq_attach_buff_ap","buff_spm_termcptuniq_attach_buff_toughness","buff_crsd_sample_skill",
+            "buff_adm_tchnoarchuniq_overload"}.ToDictionary(x=>x,x=>1);
+    }
+}
 namespace KingArt.BattleLib.Entities {
     public class Unit{
         public BattleSlotId BattleSlotId;
@@ -30,9 +47,17 @@ namespace KingArt.BattleLib {
         public BattleSlotId GetBattleSlotId(int id)=>bases[id];
         public void GetBattleSlotUnitsEntityIds(BattleSlotId id,List<int> b){b.AddRange(units.Where(p=>p.Value.BattleSlotId==id).Select(p=>p.Key));}
         public bool TryGetUnit(int id,out Unit u)=>units.TryGetValue(id,out u!);
+        public Public.Stats.StatsHandle AddComponentBasedBuff(int id,string key){
+            if(!Assets.Code.Data.Buff.ComponentBasedBuffData.DataByName.ContainsKey(key)||!effects.Add((id,key)))throw new Exception(key);
+            changes++;return new(id,key);
+        }
         public void AddMultipleBuffs(int id,string key,List<Public.Stats.StatsHandle> list){
-            if(!effects.Add((id,key)))throw new Exception($"Duplicate {key} on {id}");
-            list.Add(new(id,key));changes++;
+            list.Clear();
+            if(!Assets.Code.Data.Buff.MultipleComponentBasedBuffData.DataByName.ContainsKey(key))throw new Exception(key);
+            string label=key;
+            if(key==Grant.Ap){int i=0;while(effects.Contains((id,label)))label=key+"#"+(++i);}
+            if(!effects.Add((id,label)))throw new Exception($"Duplicate {label} on {id}");
+            list.Add(new(id,label));changes++;
         }
         public void RemoveBuffs(List<Public.Stats.StatsHandle> list){
             foreach(var p in list){if(!effects.Remove((p.Id,p.Key)))throw new Exception("Bad removal");changes++;}
@@ -40,6 +65,7 @@ namespace KingArt.BattleLib {
     }
 }
 namespace TrinityGuard {
+    internal static class DraftPlugin {internal static void Info(string _){}}
     internal sealed partial class Siege {
         int expected=4,started=32;
         static readonly HashSet<int> dead=new();
@@ -75,7 +101,19 @@ namespace TrinityGuard {
             }
             Check(seen.All(x=>x>0));
             Console.WriteLine("PASS 81920 seeded wave profiles, lanes, counters, deadlines, shield target. Occurrences "+string.Join("/",seen));
+            Grant.CheckCatalogue();
             var b=Battle.EntitySystem;
+            b.units[999]=new Unit();
+            foreach(var keys in Grant.Creeds.Append(Grant.Attack)){
+                var test=new Grant(999,1,0);
+                test.Set(255,keys);int applied=b.changes;
+                Check(b.effects.Count==9,"Expected all 8 slots and two independent AP handles");
+                test.Set(255,keys);Check(applied==b.changes,"Repeated full grant");
+                test.Set(0,keys);Check(b.effects.Count==0,"Unbalanced release");
+                test.Set(255,keys);test.Release();Check(b.effects.Count==0,"Release with original handles");
+            }
+            b.units.Clear();
+            Console.WriteLine("PASS separate catalogues, eight effects per route and mutation set, release and reapply");
             for(int i=600;i<604;i++)b.units[i]=new Unit{BattleSlotId=(BattleSlotId)5};
             for(int seed=1;seed<=80;seed++){
                 var run=new Siege();
@@ -101,7 +139,7 @@ namespace TrinityGuard {
                 b.units[200+i]=new Unit{BattleSlotId=(BattleSlotId)i,Vehicle=true};
             }
             for(int tick=0;tick<17;tick++)rules.Step(tick,players);
-            Check(b.effects.Count==4&&b.effects.Select(e=>e.Item1).OrderBy(x=>x).SequenceEqual(new[]{1,4,102,203}),"Wrong faction / type");
+            Check(b.effects.Select(e=>e.Item1).Distinct().OrderBy(x=>x).SequenceEqual(new[]{1,4,102,203}),"Wrong faction / type");
             int before=b.changes;
             for(int tick=17;tick<500;tick++)rules.Step(tick,players);
             Check(before==b.changes,"Repeated grants");

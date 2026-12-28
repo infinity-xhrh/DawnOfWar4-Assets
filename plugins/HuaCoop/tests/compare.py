@@ -2,7 +2,7 @@
 import json,sys,tempfile,subprocess
 from pathlib import Path
 exe=Path(sys.argv[1]).resolve()
-head='HUA1\t1.1.0-rc.1\t7153.120364\tHighlands_Scrapyard_Custom_FactoryMid_6P\t421\n'
+head='HUA1\t1.1.0-rc.2\t7153.120364\tHighlands_Scrapyard_Custom_FactoryMid_6P\t421\n'
 a='C\t6\t000000A1\tEntitySystem=00000011\tResourceSystem=00000061\n'
 b='C\t7\t000000A2\tEntitySystem=00000012\tResourceSystem=00000062\n'
 event='A\t7\t27\n'
@@ -27,7 +27,7 @@ with tempfile.TemporaryDirectory() as tmp:
     test('game_reported',head+event,head+a+b+event)
     test('insufficient',head+a,head+b)
     test('different_match',head+a,head.replace('421','422')+a)
-    test('different_match',head+a,head.replace('1.1.0-rc.1','1.0.0')+a)
+    test('different_match',head+a,head.replace('1.1.0-rc.2','1.0.0')+a)
     test('invalid_trace',head+a,head+a+a)
     test('invalid_trace',head+a,'no data')
     test('invalid_trace',head+a,head+'C\t6\t00000XX1\n')

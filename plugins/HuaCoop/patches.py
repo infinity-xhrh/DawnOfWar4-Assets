@@ -1,7 +1,7 @@
 """Local source patches for the pinned B1 modules. Fail on ambiguous anchors."""
 GUARD='Highlands_PrismSite_Custom_Trinity'
 B1={'ImperialPaladin':'1.1.1','Solaria':'1.1.1','Kommandos':'1.1.1','Tankbustas':'1.2.1','MadDread':'1.1.1'}
-VERSIONS={**B1,'TrinityGuard':'5.2.0','HuaCoop':'1.1.0'}
+VERSIONS={**B1,'TrinityGuard':'5.2.1','HuaCoop':'1.1.1'}
 
 def once(s,old,new):
     if s.count(old)!=1:raise ValueError('Source changed at '+str(old)[:64])

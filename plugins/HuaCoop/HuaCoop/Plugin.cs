@@ -17,7 +17,7 @@ using KingArt.OnlineServices.ClientApi.SignalR.Data;
 
 namespace HuaCoop;
 
-[BepInPlugin(Id,"华 · 联机协作","1.1.0")]
+[BepInPlugin(Id,"华 · 联机协作","1.1.1")]
 [BepInDependency("narfman0.dow4.custommaps","0.2.0")]
 [BepInProcess("DawnOfWar4.exe")]
 public sealed class Plugin:BasePlugin {
@@ -84,8 +84,8 @@ public sealed class Plugin:BasePlugin {
             Before(typeof(Game),"SetupBattle",nameof(Prepare),Priority.Last-110);
             Before(typeof(Game),"UnloadBattle",nameof(End));
             Before(typeof(ServiceGame),"CleanUp",nameof(End));
-            Log.LogInfo("华 · 联机协作 1.1.0 | 八席大厅、剑卫老兵、对局诊断");
+            Log.LogInfo("华 · 联机协作 1.1.1 | 八席大厅、剑卫老兵、对局诊断");
         }catch(Exception e){hooks.UnpatchSelf();Log.LogError("协作组件挂接失败 "+e);}
     }
-    public override bool Unload(){End();hooks?.UnpatchSelf();return true;}
+    public override bool Unload(){SeatViewport.Restore();End();hooks?.UnpatchSelf();return true;}
 }

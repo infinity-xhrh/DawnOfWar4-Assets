@@ -122,6 +122,8 @@ class UpgradeData:Ptr{
     public void Register()=>DataByName.Add(_identifier,this);
 }
 static class Copy{
+    public static readonly PartyLobbyView Only=new();
+    public static T[] FindObjectsOfType<T>()=>new[]{(T)(object)Only};
     public static UpgradeData Instantiate(UpgradeData src){
         var data=new UpgradeData();
         data.UpgradeEffects._list.Add(new());
@@ -297,5 +299,5 @@ class ModelTests {
         Check(rejected&&nodes.Select(n=>n.UnitIdentifier).SequenceEqual(Reserves.Orders.Select(r=>r.Old)),"partial swap");
         Console.WriteLine("PASS 19 reserved spawns, 6 play/revert cycles and rejection of a changed battle plan");
     }
-    static void Main(){Seats();Upgrade();Waves();}
+    static void Main(){Seats();ViewportChecks.Run();Upgrade();Waves();}
 }

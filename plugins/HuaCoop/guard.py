@@ -66,12 +66,12 @@ def draft(s):
     return s
 
 def plugin(s):
-    s=once(s,'"Trinity Guard","5.1.1"','"Trinity Guard","5.2.0"')
-    s=s.replace('TG5 5.1.1','TG5 5.2.0')
+    s=once(s,'"Trinity Guard","5.1.1"','"Trinity Guard","5.2.1"')
+    s=s.replace('TG5 5.1.1','TG5 5.2.1')
     s=once(s,'private Siege? siege;', 'private Siege? siege;\n    private readonly Boons boons=new();')
     s=once(s,'var action=new CallNamedTriggerAction','if(Creeds.Special(key))return;\n        var action=new CallNamedTriggerAction')
     s=once(s,'if(c.Mode=="U"&&!deck.Contains','if(Creeds.Special(c.Key))continue;\n            if(c.Mode=="U"&&!deck.Contains')
-    s=once(s,'siege=new Siege();','siege=new Siege(seed);')
+    s=once(s,'siege=new Siege();','Grant.CheckCatalogue(); siege=new Siege(seed);')
     s=once(s,'if(cleared<0||cleared<wave','''if(boonsActive)try{boons.Step(tick,seats);}
         catch(Exception ex){boonsActive=false;DraftPlugin.Error("TG5 typed blessings disabled after error "+ex);}
         if(cleared<0||cleared<wave''')

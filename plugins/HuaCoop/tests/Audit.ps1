@@ -21,7 +21,7 @@ function Get-CandidateTypes($Type){
     foreach($child in $Type.NestedTypes){Get-CandidateTypes $child}
 }
 $versions=@{
-    HuaCoop='1.1.0';ImperialPaladin='1.1.1';Solaria='1.1.1';TrinityGuard='5.2.0'
+    HuaCoop='1.1.1';ImperialPaladin='1.1.1';Solaria='1.1.1';TrinityGuard='5.2.1'
     Kommandos='1.1.1';Tankbustas='1.2.1';MadDread='1.1.1'
 }
 $assemblyCount=0

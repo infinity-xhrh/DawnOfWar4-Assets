@@ -32,7 +32,7 @@ def main():
         d=Path(root)
         (d/'Usings.cs').write_text(GLOBAL)
         if not a.group or 'models' in a.group:
-            case(a,d,'Models',[test/'Models.cs']+[HERE/'HuaCoop'/n for n in ('Tier.cs','Lobby.cs','Bladeguard.cs','Reserves.cs')])
+            case(a,d,'Models',[test/'Models.cs',test/'Viewport.cs']+[HERE/'HuaCoop'/n for n in ('Tier.cs','Lobby.cs','SeatViewport.cs','Bladeguard.cs','Reserves.cs')])
         if not a.group or 'knights' in a.group:
             for mod,stem,defs in [('ImperialPaladin','Paladin',['PALADIN']),('Solaria','Solaria',[])]:
                 (d/(stem+'.mesh')).write_bytes(gzip.compress(b'broken header'))

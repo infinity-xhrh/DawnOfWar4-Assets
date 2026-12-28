@@ -52,7 +52,8 @@ def build(a,mod):
     hasvers=any('AssemblyVersion(' in p.read_text(encoding='utf-8-sig') for _,p in lines)
     if not hasvers:
         text+='\n[assembly:System.Reflection.AssemblyVersion("'+versions[mod]+'.0")]\n'
-    text+='\n[assembly:System.Reflection.AssemblyInformationalVersion("'+versions[mod]+'+coop.1.1.0.rc.1")]\n'
+    build_id='2' if mod in ('TrinityGuard','HuaCoop') else '1'
+    text+='\n[assembly:System.Reflection.AssemblyInformationalVersion("'+versions[mod]+'+coop.1.1.0.rc.'+build_id+'")]\n'
     meta=temp/'Release.cs'
     meta.write_bytes(text.encode())
     refs=sorted(a.ref.glob('*.dll'))+[a.core/name for name in

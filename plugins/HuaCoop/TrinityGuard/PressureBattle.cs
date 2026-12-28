@@ -12,16 +12,53 @@ namespace TrinityGuard;
 // Reapplying the same mask never adds an extra stack.
 internal sealed class Grant {
     public const string Damage="buff_adm_kastelan_protocol_protector",Aegis="buff_adm_kastelan_protocol_aegis",
-        Ap2="battle_slot_armor_penetration_buff_scoped_sample",Rapid="buff_spm_chflibruniq_rapid",
+        Ap2="TG5_two_ap_applications",Rapid="buff_spm_chflibruniq_rapid",
         Steel="buff_crsd_adm_unit_defense",Cross="buff_spm_termcptuniq_attach_buff",
         Fort="tls_buff_ork_warbossuniq_deflectdamage_buff",Storm="battle_slot_firing_rate_buff_sample",
         Ap="buff_adm_skimarshaluniq_attach_buff_ap",Save="buff_spm_termcptuniq_attach_buff_toughness",
-        Armor="buff_crsd_sample_skill",Gamble="buff_adm_tchnoarchuniq_overload",Late="buff_global_sp_dmg_strong";
+        Armor="buff_crsd_sample_skill",Gamble="buff_adm_tchnoarchuniq_overload",Late=Damage;
     static string[] Line(string four,string eight)=>new[]{Damage,Aegis,Ap2,Rapid,Steel,Cross,four,eight};
     internal static readonly string[][] Creeds={Line(Fort,Storm),Line(Ap,Save),Line(Armor,Storm)};
     internal static readonly string[] Attack={Aegis,Armor,Fort,Rapid,Ap2,Late,Gamble,Cross};
     internal readonly int Id,Seat,Group;
     readonly Pack?[] slots=new Pack?[8];
+    // Single component entries and multiple component entries live in distinct
+    // IL2CPP catalogues. A battle-slot scoped AP buff cannot target one squad.
+    // Use two independent +1 grants. Keep the actual handles for both.
+    static readonly HashSet<string> reported=new(StringComparer.Ordinal);
+    internal static void CheckCatalogue(){
+        reported.Clear();
+        var required=new SortedSet<string>(StringComparer.Ordinal);
+        foreach(var line in Creeds)foreach(var name in line)required.Add(name);
+        foreach(var name in Attack)required.Add(name);
+        required.Remove(Ap2);required.Add(Ap);
+        foreach(string name in required){
+            bool ok=name==Storm
+                ?Assets.Code.Data.Buff.ComponentBasedBuffData.DataByName.ContainsKey(name)
+                :Assets.Code.Data.Buff.MultipleComponentBasedBuffData.DataByName.ContainsKey(name);
+            if(!ok)throw new System.InvalidOperationException("Missing Trinity effect "+name);
+        }
+        DraftPlugin.Info("TG5 typed effects confirmed="+required.Count);
+    }
+    Pack Install(string name){
+        var pack=new Pack();
+        if(name==Storm){
+            var one=Battle.BuffSystem.AddComponentBasedBuff(Id,Storm);
+            if(one.IsSome)pack.Add(one.ValueOrError());
+        }else if(name==Ap2){
+            Battle.BuffSystem.AddMultipleBuffs(Id,Ap,pack);
+            var next=new Pack();
+            try{
+                Battle.BuffSystem.AddMultipleBuffs(Id,Ap,next);
+                for(int i=0;i<next.Count;i++)pack.Add(next[i]);
+            }catch{
+                if(pack.Count>0)Battle.BuffSystem.RemoveBuffs(pack);
+                throw;
+            }
+        }else Battle.BuffSystem.AddMultipleBuffs(Id,name,pack);
+        if(reported.Add(name))DraftPlugin.Info($"TG5 grant {name} handles={pack.Count}");
+        return pack;
+    }
     int active;
     internal Grant(int id,int seat,int group){Id=id;Seat=seat;Group=group;}
     internal void Set(int mask,string[] names){
@@ -31,9 +68,7 @@ internal sealed class Grant {
             int bit=1<<j;
             if((changes&bit)==0)continue;
             if((mask&bit)!=0){
-                var pack=new Pack();
-                Battle.BuffSystem.AddMultipleBuffs(Id,names[j],pack);
-                slots[j]=pack;active|=bit;
+                slots[j]=Install(names[j]);active|=bit;
             }else{
                 var pack=slots[j];
                 if(pack!=null&&pack.Count>0)Battle.BuffSystem.RemoveBuffs(pack);

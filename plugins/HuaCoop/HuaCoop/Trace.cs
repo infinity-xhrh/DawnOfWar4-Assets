@@ -7,7 +7,7 @@ namespace HuaCoop;
 // Read existing game checksums only. This code never asks a validator to run,
 // changes a checksum, broadcasts anything, touches orders or sets debug flags.
 internal static class Trace {
-    const string Version="1.1.0-rc.1";
+    const string Version="1.1.0-rc.2";
     static volatile Session current;
     static int last=-1,frame=-1,clock=-1;
     internal static string Label(string value){
