@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "project": "infinity-xhrh/DawnOfWar4-Assets",
+  "stable": "1.0.0",
+  "candidate": "1.1.0-rc.2",
+  "packages": [
+    {
+      "version": "1.0.0",
+      "channel": "stable",
+      "released": "2026-12-28",
+      "gameBuild": "7153.120364",
+      "maps": 11,
+      "units": 10,
+      "record": "联机专用/versions/1.0.0/release.json",
+      "expectedCode": "4E5EEFE1CFD16BC70A5D43570722BE2919993EEEAFEBF8016C7BDC868B9FADFF",
+      "play": {
+        "tag": "coop-v1.0.0",
+        "name": "DoW4-Coop-v1.0.0-win-x64.zip",
+        "url": "https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/coop-v1.0.0/DoW4-Coop-v1.0.0-win-x64.zip",
+        "bytes": 201901654,
+        "sha256": "26de0270905c04b5c1ef246896a20c1e05f0955d76bb0c3cb7f27bd4ae047c8e",
+        "root": "DoW4-Coop-v1.0.0-win-x64",
+        "installerSha256": "c48d2444a36898e4a71da9ccc4bd4549e853454dba171ccd47378eb1ca211886",
+        "manifestSha256": "41e006881a53f0a4c1c550d5c6e2b01046f224877db82e6c5c392b431c6dcee1"
+      },
+      "dev": {
+        "tag": "dev-v1.0.0",
+        "name": "DoW4-Dev-v1.0.0-src.zip",
+        "url": "https://github.com/infinity-xhrh/DawnOfWar4-Assets/archive/refs/tags/dev-v1.0.0.zip",
+        "root": "DawnOfWar4-Assets-dev-v1.0.0",
+        "commit": "2fd4ae701fa702411ce8daa6e2a3008a63fba39f",
+        "releaseCommit": "1586132b34a0f73a2345e12ee20391e31474eb35",
+        "manifestSha256": "b8e7be2c4307adb8c70d62c17414c51367e8fda37d2f8c1a16cd3d655499b25c",
+        "files": 252
+      }
+    },
+    {
+      "version": "1.1.0-rc.2",
+      "channel": "candidate",
+      "released": "2026-12-29",
+      "gameBuild": "7153.120364",
+      "maps": 11,
+      "units": 10,
+      "record": "联机专用/candidates/1.1.0-rc.2/release.json",
+      "expectedCode": "CD69C7E6660FA49DA187DE8A5086E841A0666EB79987930539EE725EF094A011",
+      "play": {
+        "tag": "coop-v1.1.0-rc.2",
+        "name": "DoW4-Coop-v1.1.0-rc.2-win-x64.zip",
+        "url": "https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/coop-v1.1.0-rc.2/DoW4-Coop-v1.1.0-rc.2-win-x64.zip",
+        "bytes": 201959980,
+        "sha256": "305b65d8b8a154f262ed6cfd22a1d994f7dafd9adcfe21603b0dbe3dc1446869",
+        "root": "DoW4-Coop-v1.1.0-rc.2-win-x64",
+        "installerSha256": "577d3c53db9cbbae57e8e43b03f8269cfb9c930f8448f8fdc1b1ebe961959ba9",
+        "manifestSha256": "17a6d400cd46e640b0fbbbc3bddfc45d7951c8c372db14e67f384aa556fbfd58"
+      },
+      "dev": {
+        "tag": "dev-v1.1.0-rc.2",
+        "name": "DoW4-Dev-v1.1.0-rc.2-src.zip",
+        "url": "https://github.com/infinity-xhrh/DawnOfWar4-Assets/archive/refs/tags/dev-v1.1.0-rc.2.zip",
+        "root": "DawnOfWar4-Assets-dev-v1.1.0-rc.2",
+        "commit": "cd80ac9098fc554f4a60d218e52a8c057927905a",
+        "releaseCommit": "28a478b92f96beb22dbee7f46d2a43cdd19db90c",
+        "manifestSha256": "928db57c68fefb76bd8455ea8654f047d0d53cf00595bd7da9e2dadce4b3305d",
+        "files": 283
+      }
+    }
+  ],
+  "archived": [
+    {
+      "version": "1.1.0-rc.1",
+      "released": "2026-12-28",
+      "record": "联机专用/candidates/1.1.0-rc.1/release.json"
+    }
+  ]
+}

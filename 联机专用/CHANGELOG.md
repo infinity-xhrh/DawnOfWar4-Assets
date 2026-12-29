@@ -1,9 +1,11 @@
 # 联机专用 · 版本记录
 
+[游玩包与开发包对照](../版本管理/) · [当前游玩包](../游玩纯净包/) · [按标签取源码](../开发包/)
+
 | 版本 | 发布日 | 适用环境 | 下载与核对 |
 | --- | --- | --- | --- |
 | [1.1.0-rc.2](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/tag/coop-v1.1.0-rc.2) | 2026-12-29 | **候选** · Steam Windows x64 7153.120364 · 私人房 | [下载与安装](candidates/1.1.0-rc.2/) · [版本记录](candidates/1.1.0-rc.2/release.json) · [本机复查](candidates/1.1.0-rc.2/验证.md) |
-| [1.1.0-rc.1](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/tag/coop-v1.1.0-rc.1) | 2026-12-28 | **已被 RC2 替代** · Steam Windows x64 7153.120364 · 私人房 | [下载与安装](candidates/1.1.0-rc.1/) · [版本记录](candidates/1.1.0-rc.1/release.json) · [离线验证](candidates/1.1.0-rc.1/验证.md) |
+| 1.1.0-rc.1 | 2026-12-28 | **已归档，停止分发** · 已被 RC2 替代 | [历史说明](candidates/1.1.0-rc.1/) · [版本记录](candidates/1.1.0-rc.1/release.json) · [离线验证](candidates/1.1.0-rc.1/验证.md) |
 | [1.0.0](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/tag/coop-v1.0.0) | 2026-12-28 | Steam Windows x64 7153.120364 · B1 | [整合包](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/coop-v1.0.0/DoW4-Coop-v1.0.0-win-x64.zip) · [发布清单](versions/1.0.0/release.json) · [逐文件摘要](versions/1.0.0/manifest.json) · [验证范围](versions/1.0.0/验证.md) |
 
 ## 1.1.0-rc.2 · 华的 GPT

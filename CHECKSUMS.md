@@ -1,5 +1,7 @@
 # 文件校验
 
+好友联机整合包请查[游玩 ZIP 摘要与联机文件码](游玩纯净包/)。源码请用[开发包清单](开发包/)核验。下文按独立组件的历史发布日期保留，摘要适用于各自的原文件。
+
 ## 2026-12-28 十单位平衡版 · B1
 
 [完整目录](plugins/Units-Balance-20261228/dist/)共 54 个文件。[SHA256SUMS.txt](plugins/Units-Balance-20261228/dist/SHA256SUMS.txt) 列出了其余 53 个文件的 SHA-256，路径相对 `dist`。其中 48 个插件和资源文件还可通过[联机核对工具](plugins/Units-Balance-20261228/dist/联机核对.exe)与[安装清单](plugins/Units-Balance-20261228/dist/checks.json)检查。

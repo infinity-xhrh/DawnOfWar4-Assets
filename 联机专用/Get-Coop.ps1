@@ -1,7 +1,7 @@
 #requires -Version 5.1
 <#
 .SYNOPSIS
-Downloads and verifies LATEST.json unless an exact stable or RC version was requested.
+Downloads and verifies LATEST.json unless an exact stable version or the active RC was requested.
 Never writes to Steam, starts the game, or runs an executable.
 .EXAMPLE
 .\Get-Coop.ps1 -Destination 'D:\Coop\1.0.0'
@@ -24,6 +24,13 @@ if ($Version) {
     if ($Version -cmatch '^\d+\.\d+\.\d+-rc\.[1-9]\d*$') {
         $candidate=$true
         $record=Join-Path $PSScriptRoot ("candidates\{0}\release.json" -f $Version)
+        $active=Join-Path $PSScriptRoot 'CANDIDATE.json'
+        if (!(Test-Path -LiteralPath $active -PathType Leaf) -or
+            !(Test-Path -LiteralPath $record -PathType Leaf) -or
+            (Get-FileHash -LiteralPath $active -Algorithm SHA256).Hash -ne
+            (Get-FileHash -LiteralPath $record -Algorithm SHA256).Hash) {
+            throw 'Inactive or unverified candidate. See CANDIDATE.json or use the stable version.'
+        }
     } elseif ($Version -cmatch '^\d+\.\d+\.\d+$') {
         $record=Join-Path $PSScriptRoot ("versions\{0}\release.json" -f $Version)
     } else {throw 'Expected x.y.z or x.y.z-rc.N'}

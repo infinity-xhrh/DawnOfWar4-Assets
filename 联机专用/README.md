@@ -1,5 +1,7 @@
 # 联机专用  ·  1.0.0
 
+[按版本选游玩纯净包](../游玩纯净包/) · [对应开发包](../开发包/) · [全部版本和下载工具](../版本管理/)
+
 [**下载 Windows x64 联机整合包**](https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/coop-v1.0.0/DoW4-Coop-v1.0.0-win-x64.zip)　·　[安装与回退](安装指南.md)　·　[给其他 AI 的安装协议](AI-INSTALL.md)　·　[版本记录](CHANGELOG.md)
 
 这是朋友一起玩《战争黎明 IV》的统一安装入口。当前玩家包为 `DoW4-Coop-v1.0.0-win-x64.zip`，约 193 MiB，适用 Steam Windows 版本 `7153.120364`。房主和加入者都用这一份。GitHub 自动提供的 Source code 仅含仓库内容，玩家请下载上方指定 ZIP。
