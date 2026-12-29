@@ -1,0 +1,1282 @@
+[
+  {
+    "wave": 1,
+    "prep": 120,
+    "lane": "中路",
+    "delay": 0,
+    "unit": "unit_nec_warrior_gaussflayer_default",
+    "name": "死灵战士",
+    "count": 2,
+    "size": 10
+  },
+  {
+    "wave": 1,
+    "prep": 120,
+    "lane": "左路",
+    "delay": 8,
+    "unit": "unit_nec_warrior_gaussflayer_default",
+    "name": "死灵战士",
+    "count": 1,
+    "size": 10
+  },
+  {
+    "wave": 1,
+    "prep": 120,
+    "lane": "右路",
+    "delay": 8,
+    "unit": "unit_nec_warrior_gaussflayer_default",
+    "name": "死灵战士",
+    "count": 1,
+    "size": 10
+  },
+  {
+    "wave": 2,
+    "prep": 42,
+    "lane": "左路",
+    "delay": 0,
+    "unit": "unit_nec_warrior_gaussflayer_default",
+    "name": "死灵战士",
+    "count": 2,
+    "size": 10
+  },
+  {
+    "wave": 2,
+    "prep": 42,
+    "lane": "右路",
+    "delay": 0,
+    "unit": "unit_nec_warrior_gaussflayer_default",
+    "name": "死灵战士",
+    "count": 2,
+    "size": 10
+  },
+  {
+    "wave": 2,
+    "prep": 42,
+    "lane": "中路",
+    "delay": 12,
+    "unit": "unit_nec_immortal_gaussblaster_default",
+    "name": "不朽者",
+    "count": 2,
+    "size": 5
+  },
+  {
+    "wave": 3,
+    "prep": 38,
+    "lane": "中路",
+    "delay": 0,
+    "unit": "unit_nec_warrior_gaussflayer_default",
+    "name": "死灵战士",
+    "count": 3,
+    "size": 10
+  },
+  {
+    "wave": 3,
+    "prep": 38,
+    "lane": "中路",
+    "delay": 6,
+    "unit": "unit_nec_immortal_gaussblaster_default",
+    "name": "不朽者",
+    "count": 2,
+    "size": 5
+  },
+  {
+    "wave": 3,
+    "prep": 38,
+    "lane": "右路",
+    "delay": 16,
+    "unit": "unit_nec_destroyerskorpekh_blades_default",
+    "name": "蝎形毁灭者",
+    "count": 2,
+    "size": 3
+  },
+  {
+    "wave": 4,
+    "prep": 36,
+    "lane": "左路",
+    "delay": 0,
+    "unit": "unit_nec_immortal_gaussblaster_default",
+    "name": "不朽者",
+    "count": 2,
+    "size": 5
+  },
+  {
+    "wave": 4,
+    "prep": 36,
+    "lane": "右路",
+    "delay": 0,
+    "unit": "unit_nec_warrior_gaussflayer_default",
+    "name": "死灵战士",
+    "count": 3,
+    "size": 10
+  },
+  {
+    "wave": 4,
+    "prep": 36,
+    "lane": "右路",
+    "delay": 6,
+    "unit": "unit_nec_immortal_gaussblaster_default",
+    "name": "不朽者",
+    "count": 1,
+    "size": 5
+  },
+  {
+    "wave": 4,
+    "prep": 36,
+    "lane": "左路",
+    "delay": 12,
+    "unit": "unit_nec_destroyerskorpekh_blades_default",
+    "name": "蝎形毁灭者",
+    "count": 2,
+    "size": 3
+  },
+  {
+    "wave": 5,
+    "prep": 40,
+    "lane": "中路",
+    "delay": 0,
+    "unit": "unit_nec_lychguard_hyperphaseswd_default",
+    "name": "巫妖卫士",
+    "count": 2,
+    "size": 5
+  },
+  {
+    "wave": 5,
+    "prep": 40,
+    "lane": "中路",
+    "delay": 5,
+    "unit": "unit_nec_immortal_gaussblaster_default",
+    "name": "不朽者",
+    "count": 3,
+    "size": 5
+  },
+  {
+    "wave": 5,
+    "prep": 40,
+    "lane": "左路",
+    "delay": 10,
+    "unit": "unit_nec_warrior_gaussflayer_default",
+    "name": "死灵战士",
+    "count": 2,
+    "size": 10
+  },
+  {
+    "wave": 5,
+    "prep": 40,
+    "lane": "右路",
+    "delay": 10,
+    "unit": "unit_nec_warrior_gaussflayer_default",
+    "name": "死灵战士",
+    "count": 2,
+    "size": 10
+  },
+  {
+    "wave": 5,
+    "prep": 40,
+    "lane": "中路",
+    "delay": 20,
+    "unit": "unit_nec_tristalker_heatray_default",
+    "name": "三圣卫队潜猎者",
+    "count": 1,
+    "size": 1
+  },
+  {
+    "wave": 6,
+    "prep": 55,
+    "lane": "左路",
+    "delay": 0,
+    "unit": "unit_nec_wraith_claws_default",
+    "name": "机械幽魂",
+    "count": 2,
+    "size": 3
+  },
+  {
+    "wave": 6,
+    "prep": 55,
+    "lane": "右路",
+    "delay": 0,
+    "unit": "unit_nec_wraith_claws_default",
+    "name": "机械幽魂",
+    "count": 2,
+    "size": 3
+  },
+  {
+    "wave": 6,
+    "prep": 55,
+    "lane": "中路",
+    "delay": 10,
+    "unit": "unit_nec_warrior_gaussflayer_default",
+    "name": "死灵战士",
+    "count": 4,
+    "size": 10
+  },
+  {
+    "wave": 6,
+    "prep": 55,
+    "lane": "中路",
+    "delay": 14,
+    "unit": "unit_nec_deathmark_disintegrator_default",
+    "name": "死亡印记",
+    "count": 2,
+    "size": 5
+  },
+  {
+    "wave": 7,
+    "prep": 35,
+    "lane": "左路",
+    "delay": 0,
+    "unit": "unit_nec_warrior_gaussflayer_default",
+    "name": "死灵战士",
+    "count": 3,
+    "size": 10
+  },
+  {
+    "wave": 7,
+    "prep": 35,
+    "lane": "左路",
+    "delay": 4,
+    "unit": "unit_nec_immortal_gaussblaster_default",
+    "name": "不朽者",
+    "count": 2,
+    "size": 5
+  },
+  {
+    "wave": 7,
+    "prep": 35,
+    "lane": "右路",
+    "delay": 9,
+    "unit": "unit_nec_destroyerskorpekh_blades_default",
+    "name": "蝎形毁灭者",
+    "count": 3,
+    "size": 3
+  },
+  {
+    "wave": 7,
+    "prep": 35,
+    "lane": "中路",
+    "delay": 16,
+    "unit": "unit_nec_lychguard_hyperphaseswd_default",
+    "name": "巫妖卫士",
+    "count": 2,
+    "size": 5
+  },
+  {
+    "wave": 7,
+    "prep": 35,
+    "lane": "中路",
+    "delay": 20,
+    "unit": "unit_nec_immortal_gaussblaster_default",
+    "name": "不朽者",
+    "count": 2,
+    "size": 5
+  },
+  {
+    "wave": 8,
+    "prep": 34,
+    "lane": "右路",
+    "delay": 0,
+    "unit": "unit_nec_lychguard_hyperphaseswd_default",
+    "name": "巫妖卫士",
+    "count": 2,
+    "size": 5
+  },
+  {
+    "wave": 8,
+    "prep": 34,
+    "lane": "右路",
+    "delay": 4,
+    "unit": "unit_nec_warrior_gaussflayer_default",
+    "name": "死灵战士",
+    "count": 3,
+    "size": 10
+  },
+  {
+    "wave": 8,
+    "prep": 34,
+    "lane": "右路",
+    "delay": 12,
+    "unit": "unit_nec_tristalker_heatray_default",
+    "name": "三圣卫队潜猎者",
+    "count": 1,
+    "size": 1
+  },
+  {
+    "wave": 8,
+    "prep": 34,
+    "lane": "左路",
+    "delay": 10,
+    "unit": "unit_nec_wraith_claws_default",
+    "name": "机械幽魂",
+    "count": 3,
+    "size": 3
+  },
+  {
+    "wave": 8,
+    "prep": 34,
+    "lane": "左路",
+    "delay": 14,
+    "unit": "unit_nec_deathmark_disintegrator_default",
+    "name": "死亡印记",
+    "count": 2,
+    "size": 5
+  },
+  {
+    "wave": 8,
+    "prep": 34,
+    "lane": "中路",
+    "delay": 20,
+    "unit": "unit_nec_immortal_gaussblaster_default",
+    "name": "不朽者",
+    "count": 2,
+    "size": 5
+  },
+  {
+    "wave": 9,
+    "prep": 32,
+    "lane": "中路",
+    "delay": 0,
+    "unit": "unit_nec_warrior_gaussflayer_default",
+    "name": "死灵战士",
+    "count": 4,
+    "size": 10
+  },
+  {
+    "wave": 9,
+    "prep": 32,
+    "lane": "中路",
+    "delay": 4,
+    "unit": "unit_nec_spyder_claws_default",
+    "name": "机械蜘蛛",
+    "count": 1,
+    "size": 1
+  },
+  {
+    "wave": 9,
+    "prep": 32,
+    "lane": "左路",
+    "delay": 8,
+    "unit": "unit_nec_immortal_gaussblaster_default",
+    "name": "不朽者",
+    "count": 3,
+    "size": 5
+  },
+  {
+    "wave": 9,
+    "prep": 32,
+    "lane": "右路",
+    "delay": 8,
+    "unit": "unit_nec_immortal_gaussblaster_default",
+    "name": "不朽者",
+    "count": 3,
+    "size": 5
+  },
+  {
+    "wave": 9,
+    "prep": 32,
+    "lane": "中路",
+    "delay": 15,
+    "unit": "unit_nec_deathmark_disintegrator_default",
+    "name": "死亡印记",
+    "count": 2,
+    "size": 5
+  },
+  {
+    "wave": 9,
+    "prep": 32,
+    "lane": "中路",
+    "delay": 20,
+    "unit": "unit_nec_destroyerskorpekh_blades_default",
+    "name": "蝎形毁灭者",
+    "count": 2,
+    "size": 3
+  },
+  {
+    "wave": 10,
+    "prep": 38,
+    "lane": "左路",
+    "delay": 0,
+    "unit": "unit_nec_lychguard_hyperphaseswd_default",
+    "name": "巫妖卫士",
+    "count": 2,
+    "size": 5
+  },
+  {
+    "wave": 10,
+    "prep": 38,
+    "lane": "右路",
+    "delay": 0,
+    "unit": "unit_nec_lychguard_hyperphaseswd_default",
+    "name": "巫妖卫士",
+    "count": 2,
+    "size": 5
+  },
+  {
+    "wave": 10,
+    "prep": 38,
+    "lane": "中路",
+    "delay": 5,
+    "unit": "unit_nec_tristalker_heatray_default",
+    "name": "三圣卫队潜猎者",
+    "count": 2,
+    "size": 1
+  },
+  {
+    "wave": 10,
+    "prep": 38,
+    "lane": "中路",
+    "delay": 10,
+    "unit": "unit_nec_immortal_gaussblaster_default",
+    "name": "不朽者",
+    "count": 3,
+    "size": 5
+  },
+  {
+    "wave": 10,
+    "prep": 38,
+    "lane": "左路",
+    "delay": 14,
+    "unit": "unit_nec_deathmark_disintegrator_default",
+    "name": "死亡印记",
+    "count": 2,
+    "size": 5
+  },
+  {
+    "wave": 10,
+    "prep": 38,
+    "lane": "右路",
+    "delay": 14,
+    "unit": "unit_nec_deathmark_disintegrator_default",
+    "name": "死亡印记",
+    "count": 2,
+    "size": 5
+  },
+  {
+    "wave": 10,
+    "prep": 38,
+    "lane": "中路",
+    "delay": 22,
+    "unit": "unit_nec_doomstalker_standard_default",
+    "name": "末日潜猎者",
+    "count": 1,
+    "size": 1
+  },
+  {
+    "wave": 11,
+    "prep": 55,
+    "lane": "左路",
+    "delay": 0,
+    "unit": "unit_nec_destroyerskorpekh_blades_default",
+    "name": "蝎形毁灭者",
+    "count": 4,
+    "size": 3
+  },
+  {
+    "wave": 11,
+    "prep": 55,
+    "lane": "右路",
+    "delay": 0,
+    "unit": "unit_nec_destroyerskorpekh_blades_default",
+    "name": "蝎形毁灭者",
+    "count": 4,
+    "size": 3
+  },
+  {
+    "wave": 11,
+    "prep": 55,
+    "lane": "中路",
+    "delay": 12,
+    "unit": "unit_nec_immortal_gaussblaster_default",
+    "name": "不朽者",
+    "count": 4,
+    "size": 5
+  },
+  {
+    "wave": 11,
+    "prep": 55,
+    "lane": "中路",
+    "delay": 20,
+    "unit": "unit_nec_tristalker_heatray_default",
+    "name": "三圣卫队潜猎者",
+    "count": 2,
+    "size": 1
+  },
+  {
+    "wave": 12,
+    "prep": 34,
+    "lane": "中路",
+    "delay": 0,
+    "unit": "unit_nec_lychguard_hyperphaseswd_default",
+    "name": "巫妖卫士",
+    "count": 3,
+    "size": 5
+  },
+  {
+    "wave": 12,
+    "prep": 34,
+    "lane": "中路",
+    "delay": 5,
+    "unit": "unit_nec_deathmark_disintegrator_default",
+    "name": "死亡印记",
+    "count": 2,
+    "size": 5
+  },
+  {
+    "wave": 12,
+    "prep": 34,
+    "lane": "右路",
+    "delay": 10,
+    "unit": "unit_nec_warrior_gaussflayer_default",
+    "name": "死灵战士",
+    "count": 3,
+    "size": 10
+  },
+  {
+    "wave": 12,
+    "prep": 34,
+    "lane": "左路",
+    "delay": 10,
+    "unit": "unit_nec_immortal_gaussblaster_default",
+    "name": "不朽者",
+    "count": 3,
+    "size": 5
+  },
+  {
+    "wave": 12,
+    "prep": 34,
+    "lane": "左路",
+    "delay": 15,
+    "unit": "unit_nec_tristalker_heatray_default",
+    "name": "三圣卫队潜猎者",
+    "count": 1,
+    "size": 1
+  },
+  {
+    "wave": 12,
+    "prep": 34,
+    "lane": "右路",
+    "delay": 15,
+    "unit": "unit_nec_tristalker_heatray_default",
+    "name": "三圣卫队潜猎者",
+    "count": 1,
+    "size": 1
+  },
+  {
+    "wave": 12,
+    "prep": 34,
+    "lane": "中路",
+    "delay": 22,
+    "unit": "unit_nec_destroyerskorpekh_blades_default",
+    "name": "蝎形毁灭者",
+    "count": 3,
+    "size": 3
+  },
+  {
+    "wave": 13,
+    "prep": 32,
+    "lane": "左路",
+    "delay": 0,
+    "unit": "unit_nec_wraith_claws_default",
+    "name": "机械幽魂",
+    "count": 3,
+    "size": 3
+  },
+  {
+    "wave": 13,
+    "prep": 32,
+    "lane": "左路",
+    "delay": 4,
+    "unit": "unit_nec_destroyerskorpekh_blades_default",
+    "name": "蝎形毁灭者",
+    "count": 3,
+    "size": 3
+  },
+  {
+    "wave": 13,
+    "prep": 32,
+    "lane": "右路",
+    "delay": 6,
+    "unit": "unit_nec_wraith_claws_default",
+    "name": "机械幽魂",
+    "count": 3,
+    "size": 3
+  },
+  {
+    "wave": 13,
+    "prep": 32,
+    "lane": "右路",
+    "delay": 10,
+    "unit": "unit_nec_destroyerskorpekh_blades_default",
+    "name": "蝎形毁灭者",
+    "count": 3,
+    "size": 3
+  },
+  {
+    "wave": 13,
+    "prep": 32,
+    "lane": "中路",
+    "delay": 15,
+    "unit": "unit_nec_lychguard_hyperphaseswd_default",
+    "name": "巫妖卫士",
+    "count": 3,
+    "size": 5
+  },
+  {
+    "wave": 13,
+    "prep": 32,
+    "lane": "中路",
+    "delay": 20,
+    "unit": "unit_nec_deathmark_disintegrator_default",
+    "name": "死亡印记",
+    "count": 2,
+    "size": 5
+  },
+  {
+    "wave": 13,
+    "prep": 32,
+    "lane": "中路",
+    "delay": 22,
+    "unit": "unit_nec_doomstalker_standard_default",
+    "name": "末日潜猎者",
+    "count": 1,
+    "size": 1
+  },
+  {
+    "wave": 14,
+    "prep": 30,
+    "lane": "右路",
+    "delay": 0,
+    "unit": "unit_nec_spyder_claws_default",
+    "name": "机械蜘蛛",
+    "count": 2,
+    "size": 1
+  },
+  {
+    "wave": 14,
+    "prep": 30,
+    "lane": "右路",
+    "delay": 6,
+    "unit": "unit_nec_immortal_gaussblaster_default",
+    "name": "不朽者",
+    "count": 3,
+    "size": 5
+  },
+  {
+    "wave": 14,
+    "prep": 30,
+    "lane": "左路",
+    "delay": 8,
+    "unit": "unit_nec_tristalker_heatray_default",
+    "name": "三圣卫队潜猎者",
+    "count": 2,
+    "size": 1
+  },
+  {
+    "wave": 14,
+    "prep": 30,
+    "lane": "左路",
+    "delay": 10,
+    "unit": "unit_nec_warrior_gaussflayer_default",
+    "name": "死灵战士",
+    "count": 3,
+    "size": 10
+  },
+  {
+    "wave": 14,
+    "prep": 30,
+    "lane": "中路",
+    "delay": 14,
+    "unit": "unit_nec_deathmark_disintegrator_default",
+    "name": "死亡印记",
+    "count": 3,
+    "size": 5
+  },
+  {
+    "wave": 14,
+    "prep": 30,
+    "lane": "中路",
+    "delay": 20,
+    "unit": "unit_nec_destroyerskorpekh_blades_default",
+    "name": "蝎形毁灭者",
+    "count": 4,
+    "size": 3
+  },
+  {
+    "wave": 14,
+    "prep": 30,
+    "lane": "右路",
+    "delay": 22,
+    "unit": "unit_nec_doomstalker_standard_default",
+    "name": "末日潜猎者",
+    "count": 1,
+    "size": 1
+  },
+  {
+    "wave": 15,
+    "prep": 40,
+    "lane": "中路",
+    "delay": 0,
+    "unit": "unit_nec_lychguard_hyperphaseswd_default",
+    "name": "巫妖卫士",
+    "count": 4,
+    "size": 5
+  },
+  {
+    "wave": 15,
+    "prep": 40,
+    "lane": "中路",
+    "delay": 6,
+    "unit": "unit_nec_immortal_gaussblaster_default",
+    "name": "不朽者",
+    "count": 3,
+    "size": 5
+  },
+  {
+    "wave": 15,
+    "prep": 40,
+    "lane": "中路",
+    "delay": 12,
+    "unit": "unit_nec_monolith_gaussfluxarcs_default",
+    "name": "独石碑",
+    "count": 1,
+    "size": 1
+  },
+  {
+    "wave": 15,
+    "prep": 40,
+    "lane": "左路",
+    "delay": 14,
+    "unit": "unit_nec_destroyerskorpekh_blades_default",
+    "name": "蝎形毁灭者",
+    "count": 3,
+    "size": 3
+  },
+  {
+    "wave": 15,
+    "prep": 40,
+    "lane": "右路",
+    "delay": 14,
+    "unit": "unit_nec_destroyerskorpekh_blades_default",
+    "name": "蝎形毁灭者",
+    "count": 3,
+    "size": 3
+  },
+  {
+    "wave": 15,
+    "prep": 40,
+    "lane": "左路",
+    "delay": 20,
+    "unit": "unit_nec_deathmark_disintegrator_default",
+    "name": "死亡印记",
+    "count": 2,
+    "size": 5
+  },
+  {
+    "wave": 15,
+    "prep": 40,
+    "lane": "右路",
+    "delay": 20,
+    "unit": "unit_nec_deathmark_disintegrator_default",
+    "name": "死亡印记",
+    "count": 2,
+    "size": 5
+  },
+  {
+    "wave": 16,
+    "prep": 60,
+    "lane": "左路",
+    "delay": 0,
+    "unit": "unit_nec_warrior_gaussflayer_default",
+    "name": "死灵战士",
+    "count": 4,
+    "size": 10
+  },
+  {
+    "wave": 16,
+    "prep": 60,
+    "lane": "右路",
+    "delay": 0,
+    "unit": "unit_nec_warrior_gaussflayer_default",
+    "name": "死灵战士",
+    "count": 4,
+    "size": 10
+  },
+  {
+    "wave": 16,
+    "prep": 60,
+    "lane": "中路",
+    "delay": 6,
+    "unit": "unit_nec_spyder_claws_default",
+    "name": "机械蜘蛛",
+    "count": 2,
+    "size": 1
+  },
+  {
+    "wave": 16,
+    "prep": 60,
+    "lane": "左路",
+    "delay": 10,
+    "unit": "unit_nec_tristalker_heatray_default",
+    "name": "三圣卫队潜猎者",
+    "count": 2,
+    "size": 1
+  },
+  {
+    "wave": 16,
+    "prep": 60,
+    "lane": "右路",
+    "delay": 10,
+    "unit": "unit_nec_tristalker_heatray_default",
+    "name": "三圣卫队潜猎者",
+    "count": 2,
+    "size": 1
+  },
+  {
+    "wave": 16,
+    "prep": 60,
+    "lane": "中路",
+    "delay": 16,
+    "unit": "unit_nec_lychguard_hyperphaseswd_default",
+    "name": "巫妖卫士",
+    "count": 3,
+    "size": 5
+  },
+  {
+    "wave": 16,
+    "prep": 60,
+    "lane": "中路",
+    "delay": 20,
+    "unit": "unit_nec_deathmark_disintegrator_default",
+    "name": "死亡印记",
+    "count": 3,
+    "size": 5
+  },
+  {
+    "wave": 17,
+    "prep": 30,
+    "lane": "左路",
+    "delay": 0,
+    "unit": "unit_nec_destroyerskorpekh_blades_default",
+    "name": "蝎形毁灭者",
+    "count": 4,
+    "size": 3
+  },
+  {
+    "wave": 17,
+    "prep": 30,
+    "lane": "右路",
+    "delay": 0,
+    "unit": "unit_nec_destroyerskorpekh_blades_default",
+    "name": "蝎形毁灭者",
+    "count": 4,
+    "size": 3
+  },
+  {
+    "wave": 17,
+    "prep": 30,
+    "lane": "中路",
+    "delay": 5,
+    "unit": "unit_nec_tristalker_heatray_default",
+    "name": "三圣卫队潜猎者",
+    "count": 3,
+    "size": 1
+  },
+  {
+    "wave": 17,
+    "prep": 30,
+    "lane": "中路",
+    "delay": 10,
+    "unit": "unit_nec_wraith_claws_default",
+    "name": "机械幽魂",
+    "count": 3,
+    "size": 3
+  },
+  {
+    "wave": 17,
+    "prep": 30,
+    "lane": "中路",
+    "delay": 15,
+    "unit": "unit_nec_lychguard_hyperphaseswd_default",
+    "name": "巫妖卫士",
+    "count": 3,
+    "size": 5
+  },
+  {
+    "wave": 17,
+    "prep": 30,
+    "lane": "左路",
+    "delay": 19,
+    "unit": "unit_nec_doomstalker_standard_default",
+    "name": "末日潜猎者",
+    "count": 1,
+    "size": 1
+  },
+  {
+    "wave": 17,
+    "prep": 30,
+    "lane": "右路",
+    "delay": 19,
+    "unit": "unit_nec_doomstalker_standard_default",
+    "name": "末日潜猎者",
+    "count": 1,
+    "size": 1
+  },
+  {
+    "wave": 17,
+    "prep": 30,
+    "lane": "中路",
+    "delay": 22,
+    "unit": "unit_nec_deathmark_disintegrator_default",
+    "name": "死亡印记",
+    "count": 2,
+    "size": 5
+  },
+  {
+    "wave": 18,
+    "prep": 30,
+    "lane": "左路",
+    "delay": 0,
+    "unit": "unit_nec_lychguard_hyperphaseswd_default",
+    "name": "巫妖卫士",
+    "count": 3,
+    "size": 5
+  },
+  {
+    "wave": 18,
+    "prep": 30,
+    "lane": "右路",
+    "delay": 0,
+    "unit": "unit_nec_lychguard_hyperphaseswd_default",
+    "name": "巫妖卫士",
+    "count": 3,
+    "size": 5
+  },
+  {
+    "wave": 18,
+    "prep": 30,
+    "lane": "中路",
+    "delay": 6,
+    "unit": "unit_nec_immortal_gaussblaster_default",
+    "name": "不朽者",
+    "count": 4,
+    "size": 5
+  },
+  {
+    "wave": 18,
+    "prep": 30,
+    "lane": "左路",
+    "delay": 12,
+    "unit": "unit_nec_deathmark_disintegrator_default",
+    "name": "死亡印记",
+    "count": 2,
+    "size": 5
+  },
+  {
+    "wave": 18,
+    "prep": 30,
+    "lane": "右路",
+    "delay": 12,
+    "unit": "unit_nec_deathmark_disintegrator_default",
+    "name": "死亡印记",
+    "count": 2,
+    "size": 5
+  },
+  {
+    "wave": 18,
+    "prep": 30,
+    "lane": "左路",
+    "delay": 16,
+    "unit": "unit_nec_monolith_gaussfluxarcs_default",
+    "name": "独石碑",
+    "count": 1,
+    "size": 1
+  },
+  {
+    "wave": 18,
+    "prep": 30,
+    "lane": "右路",
+    "delay": 16,
+    "unit": "unit_nec_tristalker_heatray_default",
+    "name": "三圣卫队潜猎者",
+    "count": 2,
+    "size": 1
+  },
+  {
+    "wave": 18,
+    "prep": 30,
+    "lane": "中路",
+    "delay": 25,
+    "unit": "unit_nec_destroyerskorpekh_blades_default",
+    "name": "蝎形毁灭者",
+    "count": 4,
+    "size": 3
+  },
+  {
+    "wave": 19,
+    "prep": 30,
+    "lane": "左路",
+    "delay": 0,
+    "unit": "unit_nec_wraith_claws_default",
+    "name": "机械幽魂",
+    "count": 3,
+    "size": 3
+  },
+  {
+    "wave": 19,
+    "prep": 30,
+    "lane": "右路",
+    "delay": 0,
+    "unit": "unit_nec_wraith_claws_default",
+    "name": "机械幽魂",
+    "count": 3,
+    "size": 3
+  },
+  {
+    "wave": 19,
+    "prep": 30,
+    "lane": "中路",
+    "delay": 4,
+    "unit": "unit_nec_destroyerskorpekh_blades_default",
+    "name": "蝎形毁灭者",
+    "count": 5,
+    "size": 3
+  },
+  {
+    "wave": 19,
+    "prep": 30,
+    "lane": "中路",
+    "delay": 8,
+    "unit": "unit_nec_lychguard_hyperphaseswd_default",
+    "name": "巫妖卫士",
+    "count": 3,
+    "size": 5
+  },
+  {
+    "wave": 19,
+    "prep": 30,
+    "lane": "中路",
+    "delay": 12,
+    "unit": "unit_nec_deathmark_disintegrator_default",
+    "name": "死亡印记",
+    "count": 3,
+    "size": 5
+  },
+  {
+    "wave": 19,
+    "prep": 30,
+    "lane": "左路",
+    "delay": 16,
+    "unit": "unit_nec_tristalker_heatray_default",
+    "name": "三圣卫队潜猎者",
+    "count": 2,
+    "size": 1
+  },
+  {
+    "wave": 19,
+    "prep": 30,
+    "lane": "右路",
+    "delay": 16,
+    "unit": "unit_nec_tristalker_heatray_default",
+    "name": "三圣卫队潜猎者",
+    "count": 2,
+    "size": 1
+  },
+  {
+    "wave": 19,
+    "prep": 30,
+    "lane": "中路",
+    "delay": 26,
+    "unit": "unit_nec_doomstalker_standard_default",
+    "name": "末日潜猎者",
+    "count": 2,
+    "size": 1
+  },
+  {
+    "wave": 20,
+    "prep": 75,
+    "lane": "左路",
+    "delay": 0,
+    "unit": "unit_nec_wraith_claws_default",
+    "name": "机械幽魂",
+    "count": 1,
+    "size": 3
+  },
+  {
+    "wave": 20,
+    "prep": 75,
+    "lane": "右路",
+    "delay": 0,
+    "unit": "unit_nec_wraith_claws_default",
+    "name": "机械幽魂",
+    "count": 1,
+    "size": 3
+  },
+  {
+    "wave": 20,
+    "prep": 75,
+    "lane": "左路",
+    "delay": 0,
+    "unit": "unit_adm_ironstrider_cognisauto_default",
+    "name": "铁行者",
+    "count": 1,
+    "size": 1
+  },
+  {
+    "wave": 20,
+    "prep": 75,
+    "lane": "右路",
+    "delay": 0,
+    "unit": "unit_adm_ironstrider_cognisauto_default",
+    "name": "铁行者",
+    "count": 1,
+    "size": 1
+  },
+  {
+    "wave": 20,
+    "prep": 75,
+    "lane": "左路",
+    "delay": 5,
+    "unit": "unit_spm_bladeguard_default",
+    "name": "剑卫老兵",
+    "count": 4,
+    "size": 3
+  },
+  {
+    "wave": 20,
+    "prep": 75,
+    "lane": "中路",
+    "delay": 5,
+    "unit": "unit_spm_bladeguard_default",
+    "name": "剑卫老兵",
+    "count": 2,
+    "size": 3
+  },
+  {
+    "wave": 20,
+    "prep": 75,
+    "lane": "右路",
+    "delay": 5,
+    "unit": "unit_spm_bladeguard_default",
+    "name": "剑卫老兵",
+    "count": 4,
+    "size": 3
+  },
+  {
+    "wave": 20,
+    "prep": 75,
+    "lane": "左路",
+    "delay": 10,
+    "unit": "unit_ork_flashgitz_snazzgun_default",
+    "name": "欧克炫耀小子",
+    "count": 1,
+    "size": 5
+  },
+  {
+    "wave": 20,
+    "prep": 75,
+    "lane": "右路",
+    "delay": 10,
+    "unit": "unit_ork_flashgitz_snazzgun_default",
+    "name": "欧克炫耀小子",
+    "count": 1,
+    "size": 5
+  },
+  {
+    "wave": 20,
+    "prep": 75,
+    "lane": "左路",
+    "delay": 14,
+    "unit": "unit_spm_dreadnoughtrdm_onsgatling_default",
+    "name": "救赎者无畏",
+    "count": 2,
+    "size": 1
+  },
+  {
+    "wave": 20,
+    "prep": 75,
+    "lane": "中路",
+    "delay": 14,
+    "unit": "unit_spm_dreadnoughtrdm_onsgatling_default",
+    "name": "救赎者无畏",
+    "count": 1,
+    "size": 1
+  },
+  {
+    "wave": 20,
+    "prep": 75,
+    "lane": "右路",
+    "delay": 14,
+    "unit": "unit_spm_dreadnoughtrdm_onsgatling_default",
+    "name": "救赎者无畏",
+    "count": 2,
+    "size": 1
+  },
+  {
+    "wave": 20,
+    "prep": 75,
+    "lane": "左路",
+    "delay": 19,
+    "unit": "unit_spm_terminator_stormbolter_default",
+    "name": "终结者",
+    "count": 3,
+    "size": 5
+  },
+  {
+    "wave": 20,
+    "prep": 75,
+    "lane": "右路",
+    "delay": 19,
+    "unit": "unit_spm_terminator_stormbolter_default",
+    "name": "终结者",
+    "count": 3,
+    "size": 5
+  },
+  {
+    "wave": 20,
+    "prep": 75,
+    "lane": "左路",
+    "delay": 24,
+    "unit": "unit_spm_repulsorexec_plasmainci_default",
+    "name": "处决者坦克",
+    "count": 1,
+    "size": 1
+  },
+  {
+    "wave": 20,
+    "prep": 75,
+    "lane": "中路",
+    "delay": 24,
+    "unit": "unit_spm_repulsorexec_plasmainci_default",
+    "name": "处决者坦克",
+    "count": 1,
+    "size": 1
+  },
+  {
+    "wave": 20,
+    "prep": 75,
+    "lane": "右路",
+    "delay": 24,
+    "unit": "unit_spm_repulsorexec_plasmainci_default",
+    "name": "处决者坦克",
+    "count": 1,
+    "size": 1
+  },
+  {
+    "wave": 20,
+    "prep": 75,
+    "lane": "中路",
+    "delay": 29,
+    "unit": "unit_spm_primarch_lion",
+    "name": "莱昂·艾尔庄森",
+    "count": 1,
+    "size": 1
+  },
+  {
+    "wave": 20,
+    "prep": 75,
+    "lane": "中路",
+    "delay": 31,
+    "unit": "unit_spm_terminator_stormbolter_default",
+    "name": "终结者",
+    "count": 4,
+    "size": 5
+  }
+]

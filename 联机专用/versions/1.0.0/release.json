@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "project": "infinity-xhrh/DawnOfWar4-Assets",
+  "channel": "stable",
+  "version": "1.0.0",
+  "tag": "coop-v1.0.0",
+  "released": "2026-12-28",
+  "target": "private-skirmish",
+  "platform": "windows-x64",
+  "game": {
+    "store": "Steam",
+    "appid": 2272360,
+    "build": "7153.120364",
+    "exe": "DawnOfWar4.exe",
+    "runtime": ".NET Framework 4.8",
+    "bepinex": "6.0.0-be.793+dbc82f0"
+  },
+  "archive": {
+    "name": "DoW4-Coop-v1.0.0-win-x64.zip",
+    "url": "https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/coop-v1.0.0/DoW4-Coop-v1.0.0-win-x64.zip",
+    "bytes": 201901654,
+    "sha256": "26de0270905c04b5c1ef246896a20c1e05f0955d76bb0c3cb7f27bd4ae047c8e",
+    "root": "DoW4-Coop-v1.0.0-win-x64"
+  },
+  "installer": {
+    "path": "Coop.exe",
+    "sha256": "c48d2444a36898e4a71da9ccc4bd4549e853454dba171ccd47378eb1ca211886",
+    "format": "UTF-8 JSON",
+    "commands": [
+      "inspect",
+      "plan",
+      "install",
+      "verify",
+      "rollback"
+    ],
+    "options": {
+      "path": "--game",
+      "nonInteractive": "--json",
+      "upgradeRequiresExplicitBackupConsent": "--replace",
+      "offlineUnity": "--library",
+      "compare": "--peer",
+      "restoreId": "--backup"
+    }
+  },
+  "manifest": {
+    "path": "manifest.json",
+    "url": "https://raw.githubusercontent.com/infinity-xhrh/DawnOfWar4-Assets/coop-v1.0.0/%E8%81%94%E6%9C%BA%E4%B8%93%E7%94%A8/versions/1.0.0/manifest.json",
+    "sha256": "41e006881a53f0a4c1c550d5c6e2b01046f224877db82e6c5c392b431c6dcee1"
+  },
+  "instructions": {
+    "human": "https://raw.githubusercontent.com/infinity-xhrh/DawnOfWar4-Assets/coop-v1.0.0/%E8%81%94%E6%9C%BA%E4%B8%93%E7%94%A8/%E5%AE%89%E8%A3%85%E6%8C%87%E5%8D%97.md",
+    "agent": "https://raw.githubusercontent.com/infinity-xhrh/DawnOfWar4-Assets/coop-v1.0.0/%E8%81%94%E6%9C%BA%E4%B8%93%E7%94%A8/AI-INSTALL.md"
+  },
+  "unity": {
+    "version": "6000.3.23",
+    "name": "6000.3.23.zip",
+    "url": "https://unity.bepinex.dev/libraries/6000.3.23.zip",
+    "sha256": "7fd81244413f3b15281a30ad1e3c28f6ef1fb9c879581111a9e46bae8a2f5ccf",
+    "size": 3044799
+  },
+  "scope": {
+    "units": 10,
+    "unitRelease": "2026.12.28-B1",
+    "maps": 11,
+    "dlls": 18,
+    "pluginFiles": 108,
+    "excluded": [
+      "FourFront",
+      "PlateauDraft",
+      "PrimarchAtelier 1.4 previews",
+      "old unit bundles",
+      "game binaries",
+      "local preferences",
+      "generated interop"
+    ]
+  },
+  "expectedCode": "4E5EEFE1CFD16BC70A5D43570722BE2919993EEEAFEBF8016C7BDC868B9FADFF",
+  "codeAlgorithm": "B1 / SHA-256, 64 hexadecimal digits",
+  "verifiedWhen": {
+    "command": "verify",
+    "exitCode": 0,
+    "status": "verified",
+    "ready": true,
+    "mapsPassed": 11,
+    "code": "4E5EEFE1CFD16BC70A5D43570722BE2919993EEEAFEBF8016C7BDC868B9FADFF"
+  },
+  "waitingForSteamStart": {
+    "exitCode": 10,
+    "status": "needs_game_start",
+    "ready": false
+  },
+  "exitCodes": {
+    "0": "command succeeded, check status",
+    "2": "argument error",
+    "10": "launch with Steam once, exit, verify again",
+    "11": "confirmation required or cancelled",
+    "12": "game running",
+    "13": "game not uniquely located",
+    "14": "unsupported game",
+    "15": "incomplete/corrupt package",
+    "16": "Unity library missing or invalid",
+    "17": "file mismatch or verification timeout",
+    "18": "peer code mismatch",
+    "19": "path, loader, disk or backup conflict",
+    "20": "operation failed, inspect recovery status"
+  },
+  "verificationLimits": {
+    "multiplayerTested": false,
+    "lobbyJoinCode": false,
+    "checkDoesNotGuaranteeSync": true
+  }
+}
