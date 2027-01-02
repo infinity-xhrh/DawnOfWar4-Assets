@@ -1,0 +1,59 @@
+{
+  "exitCode": 0,
+  "ready": true,
+  "mapsPassed": 12,
+  "maps": 12,
+  "gameBuild": "7153.120364",
+  "dlls": 25,
+  "codeEntries": 611,
+  "pluginFiles": 231,
+  "observedCode": "FDA1570E744836819AAC8E164CE20354E66E776515F500EE241F87D3CCE591CE",
+  "peerMatch": true,
+  "solo": [
+    {
+      "scene": "Highlands_PrismSite_Custom_Chaos30",
+      "unit": "unit_spm_wraithknight_default",
+      "hp": 7800,
+      "id": 501,
+      "visualTick": 663,
+      "visualFrame": 6810,
+      "orderTick": 102,
+      "buildTicks": 562,
+      "peakFrame": 6814,
+      "peakTick": 667,
+      "samples": 74,
+      "p95": 45.029,
+      "maxMs": 109.597,
+      "gte100": 1,
+      "assemblyMs": 16.99,
+      "assemblyFrame": 6813
+    },
+    {
+      "scene": "Highlands_PrismSite_Custom_Chaos30",
+      "unit": "unit_spm_wraithknight_default",
+      "hp": 7800,
+      "id": 504,
+      "visualTick": 1483,
+      "visualFrame": 8969,
+      "orderTick": 922,
+      "buildTicks": 561,
+      "peakFrame": 8971,
+      "peakTick": 1485,
+      "samples": 66,
+      "p95": 45.54,
+      "maxMs": 49.215,
+      "gte100": 0,
+      "assemblyMs": 4.84,
+      "assemblyFrame": 8970
+    }
+  ],
+  "previous": {
+    "tick": 1063,
+    "samples": 71,
+    "p95": 41.435,
+    "maxMs": 11143.62,
+    "gte100": 2
+  },
+  "realMultiplayer": "pending",
+  "scope": "Same PC, native HQ production, +/- 16 ticks. Steam mirror retains the local editor. No network test."
+}

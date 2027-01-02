@@ -1,0 +1,2781 @@
+{
+  "version": "1.0.0-friends.5",
+  "modules": [
+    {
+      "folder": "Bloodthirster",
+      "assembly": "Bloodthirster",
+      "guid": "local.neutral.bloodthirster",
+      "title": "Bloodthirster",
+      "version": "1.1.1",
+      "sha256": "B7B784B719A20E5EB8F0A48831BE3D098CE79319980910897B9782727CA5E378",
+      "dependencies": []
+    },
+    {
+      "folder": "ChaosGuard",
+      "assembly": "ChaosGuard",
+      "guid": "local.dow4.chaos30.guard",
+      "title": "Chaos Guard",
+      "version": "1.1.2",
+      "sha256": "7EEE7CE66A04A5196C9F7B6779DFFC45F11866BF7C829CDD01894433224EAF17",
+      "dependencies": [
+        {
+          "id": "local.neutral.skavenunits",
+          "minimum": "0.3.1"
+        },
+        {
+          "id": "local.reserve.nurgle",
+          "minimum": "0.3.1"
+        },
+        {
+          "id": "local.neutral.khorneunits",
+          "minimum": "1.2.1"
+        },
+        {
+          "id": "local.neutral.bloodthirster",
+          "minimum": "1.1.1"
+        },
+        {
+          "id": "local.neutral.greatuncleanone",
+          "minimum": "1.1.1"
+        },
+        {
+          "id": "local.neutral.plaguemarines",
+          "minimum": "1.1.1"
+        }
+      ]
+    },
+    {
+      "folder": "CoopGateCompat",
+      "assembly": "CoopGateCompat",
+      "guid": "local.dow4.coopgate",
+      "title": "Coop Gate Compat",
+      "version": "2.3.1",
+      "sha256": "098254DC09C48FF03AD2EF424FFCB5DEAEE148FD4C388479AF5B7EBF96C098F5",
+      "dependencies": [
+        {
+          "id": "local.dow4.unitfoundry",
+          "minimum": "2.1.1"
+        },
+        {
+          "id": "local.orks.mekgunz",
+          "minimum": "2.1.10"
+        },
+        {
+          "id": "local.orks.killakans",
+          "minimum": "1.3.10"
+        },
+        {
+          "id": "local.necron.solemnace",
+          "minimum": "1.4.10"
+        }
+      ]
+    },
+    {
+      "folder": "CoopKit",
+      "assembly": "CoopRender",
+      "guid": "local.dow4.rtsscale",
+      "title": "RTS Scale",
+      "version": "1.0.1",
+      "sha256": "1F9CEEC0C29310CB3C75FEF9726396FB8F3C8AD8DA572758A08017B038B4CDF1",
+      "dependencies": []
+    },
+    {
+      "folder": "CoopKit",
+      "assembly": "CoopRender",
+      "guid": "local.dow4.rtsshadows",
+      "title": "RTS Shadows",
+      "version": "1.0.1",
+      "sha256": "1F9CEEC0C29310CB3C75FEF9726396FB8F3C8AD8DA572758A08017B038B4CDF1",
+      "dependencies": [
+        {
+          "id": "local.dow4.rtsscale",
+          "minimum": ""
+        }
+      ]
+    },
+    {
+      "folder": "CoopKit",
+      "assembly": "CoopRender",
+      "guid": "local.dow4.rtspost",
+      "title": "RTS Post",
+      "version": "1.0.1",
+      "sha256": "1F9CEEC0C29310CB3C75FEF9726396FB8F3C8AD8DA572758A08017B038B4CDF1",
+      "dependencies": [
+        {
+          "id": "local.dow4.rtsscale",
+          "minimum": ""
+        }
+      ]
+    },
+    {
+      "folder": "CoopKit",
+      "assembly": "CoopVfx",
+      "guid": "local.dow4.coopvfx",
+      "title": "RTS VFX",
+      "version": "1.0.0",
+      "sha256": "805A58384395887F09855A30BD907334356BD79DD3D8F90B2739F6D0BE279886",
+      "dependencies": []
+    },
+    {
+      "folder": "DoW4CustomMaps",
+      "assembly": "DoW4CustomMaps",
+      "guid": "narfman0.dow4.custommaps",
+      "title": "DoW4 Custom Maps",
+      "version": "0.2.0",
+      "sha256": "5264C89B34DA476B58433A9A8FF7ED2D7478342346E725718A7223BA966D94AA",
+      "dependencies": []
+    },
+    {
+      "folder": "F2SelectAll",
+      "assembly": "F2SelectAll",
+      "guid": "local.dow4.f2selectall",
+      "title": "F2 Select All",
+      "version": "1.0.0",
+      "sha256": "EC736ABACA98AB0DFF66D573CD2F34E2E0ED6AF0C20FE00CC099D3343B2020FF",
+      "dependencies": []
+    },
+    {
+      "folder": "GreatUncleanOne",
+      "assembly": "GreatUncleanOne",
+      "guid": "local.neutral.greatuncleanone",
+      "title": "Great Unclean One",
+      "version": "1.1.1",
+      "sha256": "65C9C0BE8227B93E1C3B9D3183927A2D8377AD213F6B0C7FBBC5099E7BA51840",
+      "dependencies": []
+    },
+    {
+      "folder": "ImperialPaladin",
+      "assembly": "ImperialPaladin",
+      "guid": "local.spm.imperialpaladin",
+      "title": "Imperial Knight Paladin",
+      "version": "1.1.10",
+      "sha256": "0E82D77769E22CC57CCBA91AC9BA2CC2E69D018DF1429A88F619E0A728B10471",
+      "dependencies": []
+    },
+    {
+      "folder": "KhorneUnits",
+      "assembly": "KhorneUnits",
+      "guid": "local.neutral.khorneunits",
+      "title": "KhorneUnits",
+      "version": "1.2.1",
+      "sha256": "F71513A16ED43059FCDB7A7E4DE3601C8426F30F01B0DAAC65B2315A3743FFA0",
+      "dependencies": []
+    },
+    {
+      "folder": "KillaKans",
+      "assembly": "KillaKans",
+      "guid": "local.orks.killakans",
+      "title": "Killa Kans",
+      "version": "1.3.10",
+      "sha256": "C918EE9B9199C6D2DCEA4BFF3FA2493C631DD8BE1F2C80F2A337741BAC0FCC7C",
+      "dependencies": []
+    },
+    {
+      "folder": "Kommandos",
+      "assembly": "Kommandos",
+      "guid": "local.orks.kommandos",
+      "title": "Kommandos",
+      "version": "1.1.10",
+      "sha256": "810FB38BD983AC5A26C43E0D2119F090756CDFB11CAD65575CA53D0D70803FB4",
+      "dependencies": []
+    },
+    {
+      "folder": "MadDread",
+      "assembly": "MadDread",
+      "guid": "local.orks.maddread",
+      "title": "Mad Dread",
+      "version": "1.1.10",
+      "sha256": "EB4E18F79D5C7339EF855EE1793E5F0BDEFC8F5C82713FEFE4717DEF9FED009F",
+      "dependencies": []
+    },
+    {
+      "folder": "MekGunz",
+      "assembly": "MekGunz",
+      "guid": "local.orks.mekgunz",
+      "title": "Mek Gunz",
+      "version": "2.1.10",
+      "sha256": "A06C871E189AAA0A8FFBEEF78B7231144C55A062F97CF85A8F71667A08BDE93A",
+      "dependencies": []
+    },
+    {
+      "folder": "NurgleReserve",
+      "assembly": "NurgleReserve",
+      "guid": "local.reserve.nurgle",
+      "title": "Nurgle Reserve",
+      "version": "0.3.1",
+      "sha256": "9AFA27A2B9323D8CD460CB00C85BF9D362C4B272A8FF1E31EE4EFEAFADE60C7B",
+      "dependencies": []
+    },
+    {
+      "folder": "OathGuard",
+      "assembly": "OathGuard",
+      "guid": "local.dow4.oath.twenty",
+      "title": "Oath Guard",
+      "version": "4.0.4",
+      "sha256": "F36CAA1726EC0237B482D14C3A4D17BAD34F7F8D801B4F3CAA8DE39BFA4CE230",
+      "dependencies": []
+    },
+    {
+      "folder": "PlagueMarines",
+      "assembly": "PlagueMarines",
+      "guid": "local.neutral.plaguemarines",
+      "title": "Plague Marines",
+      "version": "1.1.1",
+      "sha256": "9225722938597E186D96011300056AB0837E2C5E89643C2133A35CD1C496B0E7",
+      "dependencies": []
+    },
+    {
+      "folder": "PrimarchAtelier",
+      "assembly": "PrimarchAtelier",
+      "guid": "local.dow4.primarch.atelier",
+      "title": "Primarch Atelier",
+      "version": "1.3.0",
+      "sha256": "833511344D1A831237CC377DDC29AE467157E6AD310C85E6E6AD3E19C700510F",
+      "dependencies": []
+    },
+    {
+      "folder": "SkavenUnits",
+      "assembly": "SkavenUnits",
+      "guid": "local.neutral.skavenunits",
+      "title": "Skaven Units",
+      "version": "0.3.1",
+      "sha256": "1811AA8E21E694CB10B668F8B5B5A2E180497325DA4A12CEA7294D17D3EBADDD",
+      "dependencies": []
+    },
+    {
+      "folder": "Solaria",
+      "assembly": "Solaria",
+      "guid": "local.spm.solaria",
+      "title": "Imperial Knight Solaria",
+      "version": "1.1.10",
+      "sha256": "2A2EBDE7EF524CB804B95BEA3DB16E175C40A043F3A31A64585448B6523C7479",
+      "dependencies": []
+    },
+    {
+      "folder": "Solemnace",
+      "assembly": "Trazyn",
+      "guid": "local.necron.solemnace",
+      "title": "Solemnace",
+      "version": "1.4.10",
+      "sha256": "050F5269AF410C6D7EA7521A5E5109917999286CCB40E54E838C92B57FE7C32B",
+      "dependencies": []
+    },
+    {
+      "folder": "Tankbustas",
+      "assembly": "Tankbustas",
+      "guid": "local.orks.tankbustas",
+      "title": "Tankbustas",
+      "version": "1.2.10",
+      "sha256": "5DC4154522DF8B4C53F25D0B31B0F2B98DCC39E78FA987D4D6FA03E5AA5B3AF2",
+      "dependencies": []
+    },
+    {
+      "folder": "TrinityGuard",
+      "assembly": "TrinityGuard",
+      "guid": "local.dow4.trinity.guard",
+      "title": "Trinity Guard",
+      "version": "5.1.1",
+      "sha256": "4049C7A2591CC6BF5461388AC017D615CFDE4CB5BB1A5D1933A3BA8E358C7238",
+      "dependencies": []
+    },
+    {
+      "folder": "UnitFoundry",
+      "assembly": "UnitFoundry",
+      "guid": "local.dow4.unitfoundry",
+      "title": "Unit Foundry",
+      "version": "2.1.1",
+      "sha256": "286CFD40294327BBEA605D5B207E705D2A97A773445BF6ECAB9B7390177A9AE3",
+      "dependencies": [
+        {
+          "id": "local.orks.maddread",
+          "minimum": "1.1.10"
+        }
+      ]
+    },
+    {
+      "folder": "WraithKnight",
+      "assembly": "WraithKnight",
+      "guid": "local.spm.wraithknight",
+      "title": "Wraithknight",
+      "version": "0.5.1",
+      "sha256": "B4D471455BBC809AD8A10FA6600661546FFF202CD7375563E2E38EF971D76D71",
+      "dependencies": []
+    }
+  ],
+  "required": [
+    {
+      "path": "BepInEx/interop/Assembly-CSharp.dll",
+      "identity": "Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Dow4.Data.Actions.dll",
+      "identity": "Dow4.Data.Actions, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Dow4.Data.Conditions.Implementation.dll",
+      "identity": "Dow4.Data.Conditions.Implementation, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Dow4.Data.Destruction.dll",
+      "identity": "Dow4.Data.Destruction, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Dow4.Data.Entities.Model.dll",
+      "identity": "Dow4.Data.Entities.Model, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Dow4.Data.Entities.Shielding.dll",
+      "identity": "Dow4.Data.Entities.Shielding, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Dow4.Data.Entities.Standalone.dll",
+      "identity": "Dow4.Data.Entities.Standalone, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Dow4.Data.Standalone.dll",
+      "identity": "Dow4.Data.Standalone, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Dow4.Data.Systems.Standalone.dll",
+      "identity": "Dow4.Data.Systems.Standalone, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Dow4.Entities.dll",
+      "identity": "Dow4.Entities, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Dow4.Events.dll",
+      "identity": "Dow4.Events, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Dow4.Gameplay.Buffs.ComponentData.dll",
+      "identity": "Dow4.Gameplay.Buffs.ComponentData, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Dow4.Gameplay.Puppet.Standalone.dll",
+      "identity": "Dow4.Gameplay.Puppet.Standalone, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Dow4.Gameplay.Standalone.dll",
+      "identity": "Dow4.Gameplay.Standalone, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Dow4.Input.InputModes.Standalone.dll",
+      "identity": "Dow4.Input.InputModes.Standalone, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Dow4.Input.Interface.dll",
+      "identity": "Dow4.Input.Interface, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Dow4.ListWrapper.dll",
+      "identity": "Dow4.ListWrapper, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Dow4.Scenario.dll",
+      "identity": "Dow4.Scenario, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Dow4.Selection.Standalone.dll",
+      "identity": "Dow4.Selection.Standalone, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Dow4.WalkerIK.dll",
+      "identity": "Dow4.WalkerIK, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Il2CppSystem.dll",
+      "identity": "Il2CppSystem, Version=4.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Il2Cppmscorlib.dll",
+      "identity": "Il2Cppmscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/KingArt.BattleLib.Public.dll",
+      "identity": "KingArt.BattleLib.Public, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/KingArt.CommandStream.Public.dll",
+      "identity": "KingArt.CommandStream.Public, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/KingArt.DOW.Utils.Public.dll",
+      "identity": "KingArt.DOW.Utils.Public, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/KingArt.Dow.Audio.Code.Public.dll",
+      "identity": "KingArt.Dow.Audio.Code.Public, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/KingArt.Dow.Vfx.Code.Public.dll",
+      "identity": "KingArt.Dow.Vfx.Code.Public, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/KingArt.Dow.VisualWeapon.Public.dll",
+      "identity": "KingArt.Dow.VisualWeapon.Public, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/KingArt.ECS.Public.dll",
+      "identity": "KingArt.ECS.Public, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/KingArt.GameConfig.Public.dll",
+      "identity": "KingArt.GameConfig.Public, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/KingArt.GameCore.Internal.dll",
+      "identity": "KingArt.GameCore.Internal, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/KingArt.GameCore.Public.dll",
+      "identity": "KingArt.GameCore.Public, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/KingArt.GameLib.Public.dll",
+      "identity": "KingArt.GameLib.Public, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/KingArt.GameSettings.Public.dll",
+      "identity": "KingArt.GameSettings.Public, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/KingArt.Input.Public.dll",
+      "identity": "KingArt.Input.Public, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/KingArt.Kaos.DoW.ClientApi.Public.dll",
+      "identity": "KingArt.Kaos.DoW.ClientApi.Public, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/KingArt.KaosClient.Public.dll",
+      "identity": "KingArt.KaosClient.Public, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/KingArt.RTSCamera.Public.dll",
+      "identity": "KingArt.RTSCamera.Public, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/KingArt.Settings.dll",
+      "identity": "KingArt.Settings, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/KingArt.Ui.Public.dll",
+      "identity": "KingArt.Ui.Public, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/KingArt.Utils.Public.dll",
+      "identity": "KingArt.Utils.Public, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/KingArt.Vectrics.Public.dll",
+      "identity": "KingArt.Vectrics.Public, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/KingArt.combatdirectordata.Public.dll",
+      "identity": "KingArt.combatdirectordata.Public, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/KingArt.localization.Internal.dll",
+      "identity": "KingArt.localization.Internal, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/KingArt.scriptableobjects.Public.dll",
+      "identity": "KingArt.scriptableobjects.Public, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Newtonsoft.Json.dll",
+      "identity": "Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Unity.Addressables.dll",
+      "identity": "Unity.Addressables, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Unity.InputSystem.dll",
+      "identity": "Unity.InputSystem, Version=1.18.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Unity.RenderPipelines.Core.Runtime.dll",
+      "identity": "Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Unity.RenderPipelines.HighDefinition.Runtime.dll",
+      "identity": "Unity.RenderPipelines.HighDefinition.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Unity.ResourceManager.dll",
+      "identity": "Unity.ResourceManager, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/Unity.TextMeshPro.dll",
+      "identity": "Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/UnityEngine.AnimationModule.dll",
+      "identity": "UnityEngine.AnimationModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/UnityEngine.AudioModule.dll",
+      "identity": "UnityEngine.AudioModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/UnityEngine.CoreModule.dll",
+      "identity": "UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/UnityEngine.IMGUIModule.dll",
+      "identity": "UnityEngine.IMGUIModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/UnityEngine.ImageConversionModule.dll",
+      "identity": "UnityEngine.ImageConversionModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/UnityEngine.ParticleSystemModule.dll",
+      "identity": "UnityEngine.ParticleSystemModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/UnityEngine.TextRenderingModule.dll",
+      "identity": "UnityEngine.TextRenderingModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/UnityEngine.UI.dll",
+      "identity": "UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/UnityEngine.UIModule.dll",
+      "identity": "UnityEngine.UIModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/UnityEngine.VideoModule.dll",
+      "identity": "UnityEngine.VideoModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "BepInEx/interop/rotorz.unity3d-class-type-reference.dll",
+      "identity": "rotorz.unity3d-class-type-reference, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    {
+      "path": "../version.txt",
+      "sha256": "b201a0f8988974899b656b8c1883a99f6af2ed269ed3952eefc66ed6accb5c21"
+    },
+    {
+      "path": ".doorstop_version",
+      "sha256": "aab86e1db7618ee7d82b374862d73b7494e0267fa201410012a775de66f5eaba"
+    },
+    {
+      "path": "BepInEx/core/0Harmony.dll",
+      "sha256": "6c898933b52149e8bcf6722305c7e4d94add47c9e53b364096f91721624c0877"
+    },
+    {
+      "path": "BepInEx/core/AsmResolver.DotNet.dll",
+      "sha256": "045bcdf32427f9bd39bee2620c470372583935c8e89b360931e467dd191d46d1"
+    },
+    {
+      "path": "BepInEx/core/AsmResolver.PE.File.dll",
+      "sha256": "8246433a1a6fb4c012c1814acee8a4ff24f3a4fac593569f6a1e343e68c9d8ee"
+    },
+    {
+      "path": "BepInEx/core/AsmResolver.PE.dll",
+      "sha256": "6ba6d56bf5fd3dd18233b56606a7ed1d42b8c93977b5375716771bf13ea36a1e"
+    },
+    {
+      "path": "BepInEx/core/AsmResolver.dll",
+      "sha256": "64b50030b34654f12805ec4d2848551e431c5f0bcd65cd70d6fe2845f715fb12"
+    },
+    {
+      "path": "BepInEx/core/AssetRipper.CIL.dll",
+      "sha256": "1eeff8d76dda5d65e5145ab0d43a3dac672e096e5692c47e0382ebb3c7c817f9"
+    },
+    {
+      "path": "BepInEx/core/AssetRipper.Primitives.dll",
+      "sha256": "681ba26fd356d9263fdf6afeb1b8f8506802a9503ffa80c9d21e0c4a46743a28"
+    },
+    {
+      "path": "BepInEx/core/BepInEx.Core.dll",
+      "sha256": "a81868a4adb94db733a1eb08faaef1c6e0e209495ba85239354e88b5a4794323"
+    },
+    {
+      "path": "BepInEx/core/BepInEx.Core.xml",
+      "sha256": "6093581edd3f53f496d0ebdc1505199b3c88e7c8a965d506cf4305bc1173862a"
+    },
+    {
+      "path": "BepInEx/core/BepInEx.Preloader.Core.dll",
+      "sha256": "a40c621fb575668ba61d04dd0dcc9f90e25b2baf8fa89e0f914633a9ab4e40da"
+    },
+    {
+      "path": "BepInEx/core/BepInEx.Preloader.Core.xml",
+      "sha256": "0111f3cb06eaf458f924c02d4bdb0c190e14b1d185908fb445fe47e19e18c201"
+    },
+    {
+      "path": "BepInEx/core/BepInEx.Unity.Common.dll",
+      "sha256": "7b4ca85e19155a0edadd73361b16dd49ac08feafd4ac17b6973f38f926b24dbf"
+    },
+    {
+      "path": "BepInEx/core/BepInEx.Unity.Common.xml",
+      "sha256": "d3164c64d07fffbd4e5a28dd4a7201d4971bf15f5d471fc919d4707009fc9114"
+    },
+    {
+      "path": "BepInEx/core/BepInEx.Unity.IL2CPP.dll",
+      "sha256": "bd556379b6ad83f5fdc57b768776c1138bad45eef491d18f832806d5f1ffecae"
+    },
+    {
+      "path": "BepInEx/core/BepInEx.Unity.IL2CPP.dll.config",
+      "sha256": "ea4436344d4cc4c29f3382655c99828ace3df659107cb2e6b985227027e48cd6"
+    },
+    {
+      "path": "BepInEx/core/BepInEx.Unity.IL2CPP.xml",
+      "sha256": "9ff8fa972a053b2be0c5b6c0a7da9c2267d2dfb9656be353c07355b07a26ccf1"
+    },
+    {
+      "path": "BepInEx/core/Cpp2IL.Core.dll",
+      "sha256": "a7ae866298472bfa5176c1b5b71adfa9fe6e2f1deef7b8d50f063c0e2c0ba258"
+    },
+    {
+      "path": "BepInEx/core/Disarm.dll",
+      "sha256": "40e804c35369825884534734725d06831a534759478c8d9f3f908d80779a1a93"
+    },
+    {
+      "path": "BepInEx/core/Gee.External.Capstone.dll",
+      "sha256": "18f9cfbfd10b479143a46b3e417ccfce4a62d4c2770da9ed12d553a0b326302c"
+    },
+    {
+      "path": "BepInEx/core/Iced.dll",
+      "sha256": "f058c01321b4cdfc9b9151879e88e59571c8d0ba176fbcf95bc936a8f3d073ed"
+    },
+    {
+      "path": "BepInEx/core/Il2CppInterop.Common.dll",
+      "sha256": "070e04f2276a8963a6d2a7eb52d43b644f3ae9aa3816c34541124d3862f1b37f"
+    },
+    {
+      "path": "BepInEx/core/Il2CppInterop.Generator.dll",
+      "sha256": "95364bf2686f50d114784e482a0e78c472f6a649d07ea31a075328b2b756899d"
+    },
+    {
+      "path": "BepInEx/core/Il2CppInterop.HarmonySupport.dll",
+      "sha256": "f7612ea2e5a4d473b771f34ee3b20cf32dc0c4ecea0185416474999a17fbcc07"
+    },
+    {
+      "path": "BepInEx/core/Il2CppInterop.Runtime.dll",
+      "sha256": "65ab051a681c2c1e52df7596ff738be401aae72cff882ff18241cf54a3ea38a4"
+    },
+    {
+      "path": "BepInEx/core/LibCpp2IL.dll",
+      "sha256": "e0b20bf08276b755d3376884e86695ff9bab937dee3a5f3361aaec4d1280f496"
+    },
+    {
+      "path": "BepInEx/core/Mono.Cecil.Mdb.dll",
+      "sha256": "61637f9940e5e336571cbf945be0f36d6d6050e06288df0f0232d93b26f0bde7"
+    },
+    {
+      "path": "BepInEx/core/Mono.Cecil.Pdb.dll",
+      "sha256": "a5249a04ad8fd7dfd47e4d0a620aed0f7eb6051e1ddec102c541ca3e12f6e2a8"
+    },
+    {
+      "path": "BepInEx/core/Mono.Cecil.Rocks.dll",
+      "sha256": "273292babd45f9f34de5054bd9cdfe1d859a7dbf6f4ad5974fe4ead70698ed5b"
+    },
+    {
+      "path": "BepInEx/core/Mono.Cecil.dll",
+      "sha256": "769a59793d4b8885bbbfbc5aee8f57a0d4e34d275c56c60c03994309b87f67e9"
+    },
+    {
+      "path": "BepInEx/core/MonoMod.Backports.dll",
+      "sha256": "cdd6e9f7bcdb98d2c002f63bfbe85ae80ea36261190a741e64283d769a6c6502"
+    },
+    {
+      "path": "BepInEx/core/MonoMod.ILHelpers.dll",
+      "sha256": "0081403bdcef3340f78c7ccded0be6ae0507b397ee8b9980b44f01bf9f93aed1"
+    },
+    {
+      "path": "BepInEx/core/MonoMod.RuntimeDetour.dll",
+      "sha256": "1b3d55f53cb9f9f2550daed4dfd300b247d71698a0ace82bc7b9ff38d563594f"
+    },
+    {
+      "path": "BepInEx/core/MonoMod.Utils.dll",
+      "sha256": "72a5b4249985873d7ecb160cbbed7a1e6540a38ee7618c72c64b9cb068c1438a"
+    },
+    {
+      "path": "BepInEx/core/SemanticVersioning.dll",
+      "sha256": "a5b57607225a0ebde049e93469f49e5b2d07a7d602a03864ce3a72ccf57103a2"
+    },
+    {
+      "path": "BepInEx/core/StableNameDotNet.dll",
+      "sha256": "280373b93a140395489d714703ac61f8d02c7aa07ac6e34024f8f0e26901325a"
+    },
+    {
+      "path": "BepInEx/core/WasmDisassembler.dll",
+      "sha256": "f837036e0db02d6f3dde76de573fd9a847a1175d61818607e40c46952f5c66c0"
+    },
+    {
+      "path": "BepInEx/core/dobby.dll",
+      "sha256": "8015de7d867245a1095d13947a63763878e4cf5fd3d3089b63cc39200b055ded"
+    },
+    {
+      "path": "BepInEx/plugins/Bloodthirster/Bloodthirster.dll",
+      "sha256": "b7b784b719a20e5eb8f0a48831be3d098ce79319980910897b9782727ca5e378"
+    },
+    {
+      "path": "BepInEx/plugins/Bloodthirster/Daemon.tex",
+      "sha256": "f2fdc6a6328593732cddb04817d5408841374b4d672fb1dca08017fd3069e664"
+    },
+    {
+      "path": "BepInEx/plugins/Bloodthirster/bust.png",
+      "sha256": "9dedfb3eed7a3833b7e6d4a5d13e3cfe79d9325499741b83e5bf6ec8a0b354c3"
+    },
+    {
+      "path": "BepInEx/plugins/Bloodthirster/demonboss_melee.rhka",
+      "sha256": "0aed3437b40406a141e7d3e9d96a9b184de7c285297f801083bde0da863e69d6"
+    },
+    {
+      "path": "BepInEx/plugins/Bloodthirster/demonboss_standard_common.rgm",
+      "sha256": "fded19ac1d991c084132685fa7c64e00215b86830c57d3cc90bf98548d8ab00a"
+    },
+    {
+      "path": "BepInEx/plugins/Bloodthirster/fire.png",
+      "sha256": "c1fb3e9124f104b069ed8a05f05ab5e23881e08199039b986f9d231a3f14f5a3"
+    },
+    {
+      "path": "BepInEx/plugins/Bloodthirster/leap.png",
+      "sha256": "ae842eba423da37a7471e264ff4b5a06c1a1b3acc3c2a6dbacde8b92231470e1"
+    },
+    {
+      "path": "BepInEx/plugins/Bloodthirster/portrait.png",
+      "sha256": "25b3987bbbe06e64cc2e54cbd2ec70fffaea3a707bc83585de41b29dc9724b5e"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/ChaosGuard.dll",
+      "sha256": "7eee7ce66a04a5196c9f7b6779dffc45f11866bf7c829cdd01894433224eaf17"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V00.mp4",
+      "sha256": "bd543ce5e1a5ee2b6e7ec723836d96e408188980f99097150b15901d2ed6e63c"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V01.mp4",
+      "sha256": "8cfa06e151a54d2a8bbbfc81ee37b7cf4428b5eda82fc9e32a3a2a3d5d5f11d5"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V02.mp4",
+      "sha256": "0de1508984c37c92b263be2e2d366056b793dbbcaf913a814549203d366335eb"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V03.mp4",
+      "sha256": "6667373eaf5ba8603a23f65eece40f17d7f3d36f734de860dcfca1ae8b0c61bc"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V04.mp4",
+      "sha256": "6049e32454ccc8d9e62323d3daf917b1b8975c1be6082a26b9c3837b41cb18da"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V05.mp4",
+      "sha256": "09ed1f3bb0671e3b19ed3ed56d60b1e36c90dfa152bb8e33bbffea5dc71676c4"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V06.mp4",
+      "sha256": "fe424643b186667c1191f43e982c5fe08a36cf5981d6a73df5c90cce888a5dd6"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V07.mp4",
+      "sha256": "3b9a3cbcf9c5444ca6d8dd89e62a4ed3c466e98a64215985e09b4a6d6c821114"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V08.mp4",
+      "sha256": "0ffa65ead84b5a7461838a9bb6e217b5d31e766a62bfbf1faa61753fe5c3d37d"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V09.mp4",
+      "sha256": "bbe9076b6e6610129267c1769acdc256260dafefc11aecb645a1df1d14220cb5"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V10.mp4",
+      "sha256": "cfff61595da6b7b6961a6e3c5a67f8be5ca8b1dc9c07fc8ef71525a7af2dbbd9"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V11.mp4",
+      "sha256": "e1b145b33bccd8e96c36523b792085da1f573af0213aefc1a68ad6a0f3772d15"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V12.mp4",
+      "sha256": "69e387ef99f5c9b72bcc65edbfe8191ffe1df73d4942f04c6d9f724815f61be0"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V13.mp4",
+      "sha256": "7cf04aee05404ab55832f6b4a806ff383dc0ad7b656b988ec62dbb08d450fafc"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V14.mp4",
+      "sha256": "3d2f2bacf54f40bbebc75098d8a8bfc84273e36cfcb480fcff155b09f8f2b912"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V15.mp4",
+      "sha256": "4e01803b1313f16059bcdf94e3614fd6b867c86c4f67a0b9f7ceb955679dc780"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V16.mp4",
+      "sha256": "8c21958e3da90ce9aeb2bf2e5b24539353974aa6f6b82acfc9b4f46661bfc3a1"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V17.mp4",
+      "sha256": "e550c8679effdec1bc72ae5d5ba3206a32577dd63b1914f5fe83757aef722e98"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V18.mp4",
+      "sha256": "b79f40329185972da88837861e2ff633dc380cb11729a2edd2196bab4b02396f"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V19.mp4",
+      "sha256": "e4a7a7303df02d0a186459f9b900741882e516c8d1696dd1d9cefd04b1451d04"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V20.mp4",
+      "sha256": "46698bcd1003ddfe0b01274ee64f90ea4b9d69ed521c1e72f1b728511d6e65ce"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V21.mp4",
+      "sha256": "351f98945c7c1173439326eaba714ceb563f003c2c6a18b9668149f53e1b381b"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V22.mp4",
+      "sha256": "39d67276e9cd54156209f307d7292a19d6ffffb6461950bc2217dd2895961a9a"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V23.mp4",
+      "sha256": "f299c2533ae77b4137f0345beefbb2fc6687a5c6b31d217400f09287f1eecd92"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V24.mp4",
+      "sha256": "d99fd34b7a6e29683352b4afee9a43f69da0f7ecfde2ebf4f68ed64b57070656"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V25.mp4",
+      "sha256": "ec04cacfc5598cc51f5846a668a1c1615b9d368afbef59e6ed8709d215f5bdbf"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V26.mp4",
+      "sha256": "909910d22414eaabdd117e953d2b15dee570f1fabcc7a777ad2af020787c0974"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V27.mp4",
+      "sha256": "567626ee21a046a75932de4807ad9fdccf6a0bcf0f5b55ed789def36370175d7"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V28.mp4",
+      "sha256": "d9294da84f6797d9a687a2c1fa6d46551d341b6b0419dc62f8cc496c37c581e7"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V29.mp4",
+      "sha256": "d102313ef0a2d6fa8061209fee80a98797618d69080499ea2c4235f8220e4f6f"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V30.mp4",
+      "sha256": "3f1c1be76f1e1dbbc9f492edaebc465d1be6819ed39fca9c2c0f3e5300f51d25"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V31.mp4",
+      "sha256": "3bed5bf17ea3745dc1c4474413645b435c84decb357ca4268a7fb01b99d3a0b1"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V32.mp4",
+      "sha256": "d5ade6b9e0fe7e9e41bad59cfae5e0433eebc83b395cd8e52e2900a9cc5576ac"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V33.mp4",
+      "sha256": "5e9d8233f10fa4db7708a7612dafdd212a88c79f634db12f7d4f151a69e815bb"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V34.mp4",
+      "sha256": "e9103a5af0b489ef76e5778b84986deeef28999173fa52cd45caa1a76aaf9dd1"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V35.mp4",
+      "sha256": "195d32bb9d2250eb6ce277fc8e93c730949bb2856ea06a5749520831e1e801c9"
+    },
+    {
+      "path": "BepInEx/plugins/ChaosGuard/Portraits/V36.mp4",
+      "sha256": "d7c869f74a7c2ef251adab84ce97b9e538099bbfff7e7497dc954bd08e0385b1"
+    },
+    {
+      "path": "BepInEx/plugins/CoopGateCompat/CoopGateCompat.dll",
+      "sha256": "098254dc09c48ff03ad2ef424ffcb5deaee148fd4c388479af5b7ebf96c098f5"
+    },
+    {
+      "path": "BepInEx/plugins/CoopKit/CoopRender.dll",
+      "sha256": "1f9ceec0c29310cb3c75fef9726396fb8f3c8ad8da572758a08017b038b4cdf1"
+    },
+    {
+      "path": "BepInEx/plugins/CoopKit/CoopVfx.dll",
+      "sha256": "805a58384395887f09855a30bd907334356bd79dd3d8f90b2739f6d0be279886"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/DoW4CustomMaps.dll",
+      "sha256": "5264c89b34da476b58433a9a8ff7ed2d7478342346e725718a7223ba966d94aa"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/LICENSE",
+      "sha256": "5e78d3f1bfdc5ac25be190c8433685030ef851f81b0290be54ec55e33ba2ea4c"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/README.md",
+      "sha256": "92387366aa9d5a49970f1c3a21d551a9393d5926061c71a8f85fd7d9648de162"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Chaos30/battlefield.json",
+      "sha256": "f8a0e646ac8176686f7d4f7a83626472bb06ed3c75a2b473f911ab91f21f2a0a"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Chaos30/battleplan.json",
+      "sha256": "edc253c39ea667eb0c00efcc14f178ac58e92d591e4b0307e93be7ef2f18b770"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Chaos30/config/ScriptingTemplates/BaseTemplates/Highlands_PrismSite_Custom_Chaos30_BP_Template_01.json",
+      "sha256": "d7c22d02c0305d4c8cb959371c66f5775cef5e8a1e9edc3b9b5878c0025d944d"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Chaos30/meta.json",
+      "sha256": "178f93a62d9e0a93cc25b398b3ef0716ba507354406ed29dcbc0e686458175de"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Chaos30/scenario.json",
+      "sha256": "d4911bc3208cfadb1f4ce4252573d767fdf70c5a3f376b0c02e85565de1dcc36"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Oath20/battlefield.json",
+      "sha256": "cd5c3dc7cb4c48f7f871f6ab7beb39247754099f663cae38005120848b1a8b32"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Oath20/battleplan.json",
+      "sha256": "df11b068d741982786ad416f25ab5475012b69f2ef1aa7e31d7d996fee7eb211"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Oath20/config/ScriptingTemplates/BaseTemplates/Highlands_PrismSite_Custom_Oath20_BP_Template_01.json",
+      "sha256": "ee139b9126729856dac3f69ba9022717161392af5d198401f4c20143343de6eb"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Oath20/meta.json",
+      "sha256": "f613a16da11cd54c9efdfe2e73ad4cd1f3dcddda93370619fd1580121ee1dcb8"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Oath20/scenario.json",
+      "sha256": "088f59a5f73ed6c7fba2973e63a6acbb76983a83f114a3d82395873ba9f0f4ef"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_PrimarchTrial/battlefield.json",
+      "sha256": "f436d375d4777d72989b990bd20150894e77c182395ddff42340d7a63a45a38d"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_PrimarchTrial/battleplan.json",
+      "sha256": "0a1ee974dcd0591fa799793f1b809b5dbb28876f1d0b247aa098912da2f14e83"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_PrimarchTrial/config/ScriptingTemplates/BaseTemplates/HL_PS_PT_3H_BP_01.json",
+      "sha256": "aef54b3db9c2b97cb8fae5107be26c07c84976de3c0b92360693c2ff1f99cf30"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_PrimarchTrial/meta.json",
+      "sha256": "1cb3bd8ee7a9b4d1cc9c82df213b9c30a5149355a75fdd3a5874f3fb4df549bd"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_PrimarchTrial/scenario.json",
+      "sha256": "da10b562c7c86971605b3f4a38f2d1da0d16dfe74706e78b6199804c1e5a8e97"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Trinity/battlefield.json",
+      "sha256": "9aaad06d27e886638496b82b57c9323ad82f09ca36c2c0d942e75021773f4235"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Trinity/battleplan.json",
+      "sha256": "d440bfc83c6261b5c91d836aefc99f5bd8f49c207d5d6d852e01b5618d0b7425"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Trinity/config/ScriptingTemplates/BaseTemplates/Highlands_PrismSite_Custom_Trinity_BP_Template_01.json",
+      "sha256": "c510fd16c50399686f86e22b197fc03da148e4890388530e7a6c0fcb8ae2f0b4"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Trinity/meta.json",
+      "sha256": "95dc266a639b3670859ab1068fe5e5313e1c8c657e4a4acbff262abb283f0e90"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Trinity/scenario.json",
+      "sha256": "ab09f7ff177f445ab0d5ad6750bfa24036463dffbbd4661012ec4f3bed0500fb"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_4P/battlefield.json",
+      "sha256": "ac7690ac0749263ef62edef131bcdabf339774274a8d257c3e88564c1bf16ebc"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_4P/battleplan.json",
+      "sha256": "e0f338733b6b2671f4a59b518c13e47fbfd51636c2312e03aea3f453373020a1"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_4P/config/ScriptingTemplates/BaseTemplates/Highlands_Scrapyard_Custom_FactoryMid_4P_BP_Template_01.json",
+      "sha256": "0f461994d4d7145ea12622d1d32dc103ec3fbd0bf90c59fac2311ca335fc2801"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_4P/meta.json",
+      "sha256": "b8ee612e13cca28fca504a45c88fe9ae3bc2277694a729dbc32b272ce8d2a572"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_4P/scenario.json",
+      "sha256": "f20fc4bd378dfe5c0d432a36b355409ce9fa5b8bc3653d75dc95dfffd6027ff1"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_6P/battlefield.json",
+      "sha256": "082490961496ab585615b05d58f14577404ecf6148f9b536ebe7d2c7ff8751b3"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_6P/battleplan.json",
+      "sha256": "41cbd617ee6162ca8f5cfd3c39497ff48233d6bd5fa10f251cd3749396b06ad3"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_6P/config/ScriptingTemplates/BaseTemplates/Highlands_Scrapyard_Custom_FactoryMid_6P_BP_Template_01.json",
+      "sha256": "7404e8da483574a1b8b83da850c43b6eaf325ca36cb2799538cab5627446fa4b"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_6P/meta.json",
+      "sha256": "bbef43e98ce231d964a59767c7ecbf4112e37531a74797858ba3a082ec9afdbe"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_6P/scenario.json",
+      "sha256": "4f56ede98cc5c2131ae5980f986fc432fd7630a68120596f0bd8742b964da930"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_8P/battlefield.json",
+      "sha256": "91adcc5ca557a636781111d992877258034d0464a6c47908606006663ed82ad7"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_8P/battleplan.json",
+      "sha256": "54ea5d9707c6b55f3ad0755f9bf44ca9a509b6a57c3a53afe3cec92656bb525e"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_8P/config/ScriptingTemplates/BaseTemplates/Highlands_Scrapyard_Custom_FactoryMid_8P_BP_Template_01.json",
+      "sha256": "eecedd8d4536990d9352fca256c3b3f2a87c6a1821d7a8dbf9556b9af2f90b00"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_8P/meta.json",
+      "sha256": "c9b0cd568a86acc1b8e3ed680365eef4add1ea462c2f7eb66df0ce0bfbc8b6f0"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_8P/scenario.json",
+      "sha256": "86e309c2f01726c7aebeeabedbf53c8abf7aaeb31b923a9f74ba65f51ae1ac75"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_4P/battlefield.json",
+      "sha256": "38790ed1fbb58db9fc810c52267ed13f191fa0451070d3c0ab9f7d43316c97ac"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_4P/battleplan.json",
+      "sha256": "8af6e33e5ad5d25b264672b43fec5d8d046259e987c9f1dceb23db99d2028185"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_4P/config/ScriptingTemplates/BaseTemplates/HiveCity_Manufactorum_Custom_MidRich_4P_BP_Template_01.json",
+      "sha256": "3a5b22c940440c5a3570f9b70446f3879da9a052b6520e44a8bb83b39d449071"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_4P/meta.json",
+      "sha256": "a6b8d436f3849155755788630a48b9219aa235e95dabaac39283fcfd3bb65bf1"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_4P/scenario.json",
+      "sha256": "150ba9e9cf5b5b3958b13597c44e0fb1ac7909724d8c29f237b5ce76b7d20bac"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_6P/battlefield.json",
+      "sha256": "d3663461cd76f2a46cafbd1075cc9392d44f263aee0dcf90eb4f26b15da887c9"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_6P/battleplan.json",
+      "sha256": "e03ff19f9e716c47f22f9a7b2f4eb8aba3fc66713f9ccbc27305cc786e111da8"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_6P/config/ScriptingTemplates/BaseTemplates/HiveCity_Manufactorum_Custom_MidRich_6P_BP_Template_01.json",
+      "sha256": "24d772d6a16e5fd2d659a4ee0c233c999468a86199a231a225642830b0627c68"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_6P/meta.json",
+      "sha256": "ce7b4b4f5406269f99435ed2ffccf8bf73bb38b7ee8e03f03fc460065feb0203"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_6P/scenario.json",
+      "sha256": "4dd80487b6533a1c65dd77c8ecb54e36afaaf7d7c11fb8e6c5274a5eb94a3692"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_6P/battlefield.json",
+      "sha256": "f4c9b59585184b60d6b0f11e986c5010f018325f53d5edbef31d0407c94453f5"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_6P/battleplan.json",
+      "sha256": "c716433dd859adc706bfb9ca283dd02a06d49c146a85e7aedda5b8d4932f6129"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_6P/config/ScriptingTemplates/BaseTemplates/HiveCity_Manufactorum_Custom_SinglePass_6P_BP_Template_01.json",
+      "sha256": "9bdc62950ff29de65ba3c98556e522c79154b123846c85d949540173f6a25742"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_6P/meta.json",
+      "sha256": "1eeb1ee8cc39a99122e3d9e30b0adf108e3da7715d0bcc53eb3f4487426deab8"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_6P/scenario.json",
+      "sha256": "443b45c829e167ff89a5849bf2ac5af78e6413d198d5cfd875ddc983a7bf7dca"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_8P/battlefield.json",
+      "sha256": "d5c811022534a9e9d5c94f0ca4c319311fa08560166c86729733e7124d6ab0db"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_8P/battleplan.json",
+      "sha256": "56040bc20fdd946338363765b57ebc2c0c8d31d0eced7047754335930f7e54d5"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_8P/config/ScriptingTemplates/BaseTemplates/HiveCity_Manufactorum_Custom_SinglePass_8P_BP_Template_01.json",
+      "sha256": "dace7c97960cfab9ab2d19e0413d2f19cf80180216af734eacfea92dfcf6479a"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_8P/meta.json",
+      "sha256": "7e07ccd716dff1bddf1df20ddc0fd3a358a7f6e8d60e4d1832c8f9417b47def0"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_8P/scenario.json",
+      "sha256": "bd6b3166f6b379cc94c4c518edf803f2294843179e5bc2fd141dea7939cfdeba"
+    },
+    {
+      "path": "BepInEx/plugins/DoW4CustomMaps/recipes/HiveCity_Manufactorum_Custom_Labyrinth_8P.json",
+      "sha256": "e895a404877d83e5d2c750668cbf330d27325e246402a8992705cbdb1a602b00"
+    },
+    {
+      "path": "BepInEx/plugins/F2SelectAll/F2SelectAll.dll",
+      "sha256": "ec736abaca98ab0dff66d573cd2f34e2e0ed6af0c20fe00cc099d3343b2020ff"
+    },
+    {
+      "path": "BepInEx/plugins/GreatUncleanOne/GreatUncleanOne.dll",
+      "sha256": "65c9c0be8227b93e1c3b9d3183927a2d8377ad213f6b0c7fbbc5099e7ba51840"
+    },
+    {
+      "path": "BepInEx/plugins/GreatUncleanOne/Plague.mesh",
+      "sha256": "0df1fe31193df9a6a67caf91da0caef72481de6d0b233603a2e59ecd757137ab"
+    },
+    {
+      "path": "BepInEx/plugins/GreatUncleanOne/Plague.tex",
+      "sha256": "7e162d29986ab9176ee14c99bcb9f6be2466b904e35ba77ffebfff11ae4570d7"
+    },
+    {
+      "path": "BepInEx/plugins/GreatUncleanOne/bile.png",
+      "sha256": "d02cb8d8d0f48fb6adc5077bbdcff81316f21b3b38a61c2acdcdb01572b42ba3"
+    },
+    {
+      "path": "BepInEx/plugins/GreatUncleanOne/burst.png",
+      "sha256": "8179b4d1147057ff9bf1eafc8e41ff3198e648cc43007df470f1280e44851e87"
+    },
+    {
+      "path": "BepInEx/plugins/GreatUncleanOne/bust.png",
+      "sha256": "683d3ef98178eb2079f6e6f07ef460b4b800fa56e6e7ad81ea96cbdc6046948b"
+    },
+    {
+      "path": "BepInEx/plugins/GreatUncleanOne/portrait.png",
+      "sha256": "7a47e94bb128ab060acac7122b9237d95590df3c6ad2609fa0e58d727e6345ef"
+    },
+    {
+      "path": "BepInEx/plugins/GreatUncleanOne/rot.png",
+      "sha256": "af8c7c9acd1ab6ccf9794f535ed72aa74a3fa8e54f87246cb8b437e7cd1e31ab"
+    },
+    {
+      "path": "BepInEx/plugins/ImperialPaladin/ImperialPaladin.dll",
+      "sha256": "0e82d77769e22cc57ccba91ac9ba2cc2e69d018df1429a88f619e0a728b10471"
+    },
+    {
+      "path": "BepInEx/plugins/ImperialPaladin/Paladin.mesh",
+      "sha256": "d24f208f20702a8934ceba4c40654b2a1549747a25183bc818b1e8df702f6a6b"
+    },
+    {
+      "path": "BepInEx/plugins/ImperialPaladin/Paladin.tex",
+      "sha256": "786a65cf2ea6e3115f03a0c5b1b9f0285749e785a45e724656d25a690af57738"
+    },
+    {
+      "path": "BepInEx/plugins/ImperialPaladin/bust.png",
+      "sha256": "8e33be68e771329fe30bb3612a9fb99ffc4a8fde496a671be7bacbbed540918b"
+    },
+    {
+      "path": "BepInEx/plugins/ImperialPaladin/portrait.png",
+      "sha256": "2467a4b22a4b020528f6fc97619e95ea6121ba07051f560022463665cd10f74d"
+    },
+    {
+      "path": "BepInEx/plugins/KhorneUnits/Bloodletters.khu",
+      "sha256": "929c5b2210c0800cfdd3e6e9d55d1d5b565831ad65197cb1feee41915ebcd81b"
+    },
+    {
+      "path": "BepInEx/plugins/KhorneUnits/Bloodletters.png",
+      "sha256": "58d4b6870d94e869ec561f57658cc48b58343f441b5a1110e942c459a33c02b9"
+    },
+    {
+      "path": "BepInEx/plugins/KhorneUnits/Chosen.khu",
+      "sha256": "c786a50151ba0d377109cab466295a79607b6e20d015b25e8706789d064e4f04"
+    },
+    {
+      "path": "BepInEx/plugins/KhorneUnits/Chosen.png",
+      "sha256": "4d196228a659d67830e3a28bf421c06f3bfc9f75fefdb7c534918b4fe04e420a"
+    },
+    {
+      "path": "BepInEx/plugins/KhorneUnits/KhorneUnits.dll",
+      "sha256": "f71513a16ed43059fcdb7a7e4de3601c8426f30f01b0daac65b2315a3743ffa0"
+    },
+    {
+      "path": "BepInEx/plugins/KhorneUnits/KhorneVoices.kva",
+      "sha256": "1e3fc647fd6aa0d503a6d7855194803579fa1f2c2c8719a62919feceafed0bfa"
+    },
+    {
+      "path": "BepInEx/plugins/KhorneUnits/Skarbrand.khu",
+      "sha256": "82089fcb8f825a39ecf533d9839e808baba7298374b3545889ba34c913e8ab7a"
+    },
+    {
+      "path": "BepInEx/plugins/KhorneUnits/Skarbrand.png",
+      "sha256": "3b0fa7bf5ec8d03851d216376b6a205da8214ab0f6e68813dd4e1340f2a3a22d"
+    },
+    {
+      "path": "BepInEx/plugins/KillaKans/Kans.mesh",
+      "sha256": "be74f18dfcc055cadeacf9db3d774ba1d19b3bd9f2318ad366a9d24e67c5f4b8"
+    },
+    {
+      "path": "BepInEx/plugins/KillaKans/KillaKans.dll",
+      "sha256": "c918ee9b9199c6d2dcea4bff3fa2493c631dd8be1f2c80f2a337741bac0fcc7c"
+    },
+    {
+      "path": "BepInEx/plugins/KillaKans/bust.png",
+      "sha256": "f37888a4a4f008f1ef72bde364d115e08ecd29a7260271c3ce17c8700628c4e3"
+    },
+    {
+      "path": "BepInEx/plugins/KillaKans/portrait.png",
+      "sha256": "e0706babe626ea35c98995f487b9b3366c0e4a3c126e49e604715befa9711e26"
+    },
+    {
+      "path": "BepInEx/plugins/KillaKans/steel.bin",
+      "sha256": "4a8f1a00b83225422fcd03dbacd79d2d0d2e01e7226fa82b9493040f7588300a"
+    },
+    {
+      "path": "BepInEx/plugins/Kommandos/Kommando.tex",
+      "sha256": "5173fbd0fd2c2926d5202ea6b5e396ba64dc7fbccf2f8b0ab0be96d3919a5bca"
+    },
+    {
+      "path": "BepInEx/plugins/Kommandos/Kommandos.dll",
+      "sha256": "810fb38bd983ac5a26c43e0d2119f090756cdfb11cad65575ca53d0d70803fb4"
+    },
+    {
+      "path": "BepInEx/plugins/Kommandos/bust.png",
+      "sha256": "2f2736bb8c0749705638eb5e99d215763df618e0515df9ca347a704c8d4c87a6"
+    },
+    {
+      "path": "BepInEx/plugins/Kommandos/nob_kommando_2hand_range.rhka",
+      "sha256": "095d63dae4209ccfceec8fe70c70477293829fc5cfd725b34faae684cdbade36"
+    },
+    {
+      "path": "BepInEx/plugins/Kommandos/nob_kommando_common.rgm",
+      "sha256": "e1e819abf5e570c6fcb24ac9e37f9ae89f29ff1183ff07f2f494089509bace4d"
+    },
+    {
+      "path": "BepInEx/plugins/Kommandos/portrait.png",
+      "sha256": "bcfb83482f2d1a2c70027727d6603c9fcc234dee186db2db92ce083b29f338d2"
+    },
+    {
+      "path": "BepInEx/plugins/Kommandos/speshulshoota_standard_common.rgm",
+      "sha256": "130d9ee92a6dc4452caba37f58f429dbeee7726db5950ad12c57ece38ad9b3f0"
+    },
+    {
+      "path": "BepInEx/plugins/MadDread/Dread.mesh",
+      "sha256": "2a23815b75b3a1ff44dd77987b6f754de8722008e7abd3981d97c4cb3b6520de"
+    },
+    {
+      "path": "BepInEx/plugins/MadDread/Dread.tex",
+      "sha256": "d8be83f8b5703497fcc0da6aa6db5c5b7f97bca391b8cf6b01e45d6a88df5933"
+    },
+    {
+      "path": "BepInEx/plugins/MadDread/MadDread.dll",
+      "sha256": "eb4e18f79d5c7339ef855ee1793e5f0bdefc8f5c82713fefe4717def9fed009f"
+    },
+    {
+      "path": "BepInEx/plugins/MadDread/bust.png",
+      "sha256": "8b469374139f4daef22c53ed4c744ba9813d07c0a34176c6cffa76f14b7daf81"
+    },
+    {
+      "path": "BepInEx/plugins/MadDread/portrait.png",
+      "sha256": "751d145b4fafd54cfab23b9c59dddba31c91c9d1109c85c5fe0f3392a4601687"
+    },
+    {
+      "path": "BepInEx/plugins/MekGunz/Enamel.tex",
+      "sha256": "1cb2876db7912471f1d68446fabaf873a666af8a7864d454f63f7f10c9e33b39"
+    },
+    {
+      "path": "BepInEx/plugins/MekGunz/MekGunz.dll",
+      "sha256": "a06c871e189aaa0a8ffbeef78b7231144c55a062f97cf85a8f71667a08bde93a"
+    },
+    {
+      "path": "BepInEx/plugins/MekGunz/Runts.mesh",
+      "sha256": "7a551cb7dcd0ce5f604312d161eb3ca94dcb14cc00e4458ca3872eca125549e2"
+    },
+    {
+      "path": "BepInEx/plugins/NurgleReserve/NurgleReserve.dll",
+      "sha256": "9afa27a2b9323d8cd460cb00c85bf9d362c4b272a8ff1e31ee4efeafade60c7b"
+    },
+    {
+      "path": "BepInEx/plugins/NurgleReserve/beast.nur",
+      "sha256": "166f0b2000983afe043655a43d570825e8eaf96d3711ddd55deb0dff2baf683a"
+    },
+    {
+      "path": "BepInEx/plugins/NurgleReserve/beast.nva",
+      "sha256": "8fb3f2853daed0cc4ba167937805d31c688760500c799075d13b4a579bb16147"
+    },
+    {
+      "path": "BepInEx/plugins/NurgleReserve/chosen.nur",
+      "sha256": "6dc62f774757d7b4391bdd40e05be3c025487b23b10d56cd6fa6e17ca1c60b04"
+    },
+    {
+      "path": "BepInEx/plugins/NurgleReserve/chosen.nva",
+      "sha256": "0a45bf64dba2f0bde22a33195f5ff4aa8230adb51028dae4737550891e4ab9f0"
+    },
+    {
+      "path": "BepInEx/plugins/NurgleReserve/grinder.nur",
+      "sha256": "e0d2cb69599e6bbeccc1d9cd0a81c8a3881473dea69216d35530ac96128c8acc"
+    },
+    {
+      "path": "BepInEx/plugins/NurgleReserve/grinder.nva",
+      "sha256": "522203c73ada39e441deee187f802767fc4ec7ea6d02e1056ad6f113156ba5d9"
+    },
+    {
+      "path": "BepInEx/plugins/NurgleReserve/kugath.nur",
+      "sha256": "9b1d8ee6ea964f4883828546a218f4057b6277b0ececf5bb1764808d9131288a"
+    },
+    {
+      "path": "BepInEx/plugins/NurgleReserve/kugath.nva",
+      "sha256": "f004eb184e365277cc9617ad09ca1a0722ce9fae86e1fab83a87bd733cf1f607"
+    },
+    {
+      "path": "BepInEx/plugins/NurgleReserve/marines.nva",
+      "sha256": "b8098f4e766a8d559f16468d2cbaa43ac6276f48a1f3100c191d4bd8a3f71ee0"
+    },
+    {
+      "path": "BepInEx/plugins/NurgleReserve/nurglings.nur",
+      "sha256": "d41bb1ba8309dfb710aa48dab68351834a8146cef748e540d22f82140a19b81d"
+    },
+    {
+      "path": "BepInEx/plugins/NurgleReserve/nurglings.nva",
+      "sha256": "4b97b791e2ceefacb1d51943fa8f4baeb5136eaf6443276323ada9e3e59ae7ff"
+    },
+    {
+      "path": "BepInEx/plugins/NurgleReserve/plaguebearers.nur",
+      "sha256": "eb6edeedf33887a2bd47a0f98eef430da5030c2bd21afa344215aea05174cdff"
+    },
+    {
+      "path": "BepInEx/plugins/NurgleReserve/plaguebearers.nva",
+      "sha256": "541cca77a2749b4572e18e2b0a0ccbc06be8cc2a3b8346d116b2d8ef5015a601"
+    },
+    {
+      "path": "BepInEx/plugins/NurgleReserve/projectiles.nfx",
+      "sha256": "8b628bea9c91cb9f4e563bd29ea3961dbdffd4d1c9890fe03702bb686922448f"
+    },
+    {
+      "path": "BepInEx/plugins/NurgleReserve/unclean.nva",
+      "sha256": "af1bd09056cff3f9dd22999c78d29e1ae44d02b5dbf8d48d464ef74081174a76"
+    },
+    {
+      "path": "BepInEx/plugins/OathGuard/OathGuard.dll",
+      "sha256": "f36caa1726ec0237b482d14c3a4d17bad34f7f8d801b4f3caa8de39bfa4ce230"
+    },
+    {
+      "path": "BepInEx/plugins/PlagueMarines/Guard.anim",
+      "sha256": "9d0b923d8fa505d08499250f88ec9e95161879466655071f7571a5ad11d0a204"
+    },
+    {
+      "path": "BepInEx/plugins/PlagueMarines/Guard.mesh",
+      "sha256": "214703d055bd2067c4fbe8ae9fc36bdb672a0f5f45630cc34f1b66190e8bf228"
+    },
+    {
+      "path": "BepInEx/plugins/PlagueMarines/Guard.tex",
+      "sha256": "f42de24b8a734af4dbeb8dfce4acf0149eb0ded6ebdb4c3d09f0683514ccddb3"
+    },
+    {
+      "path": "BepInEx/plugins/PlagueMarines/PlagueMarines.dll",
+      "sha256": "9225722938597e186d96011300056ab0837e2c5e89643c2133a35cd1c496b0e7"
+    },
+    {
+      "path": "BepInEx/plugins/PlagueMarines/bust.png",
+      "sha256": "a2e76d4d047a8f0571e1459d5e974bf9167d3a9bb2625663c3181b67ca431742"
+    },
+    {
+      "path": "BepInEx/plugins/PlagueMarines/portrait.png",
+      "sha256": "15d1484ceb630f3ef6500fd28ba32e2498ba6865b1ed98c4e90eee69568097ea"
+    },
+    {
+      "path": "BepInEx/plugins/PrimarchAtelier/PrimarchAtelier.dll",
+      "sha256": "833511344d1a831237cc377ddc29ae467157e6ad310c85e6e6ad3e19c700510f"
+    },
+    {
+      "path": "BepInEx/plugins/SkavenUnits/SkavenUnits.dll",
+      "sha256": "1811aa8e21e694cb10b668f8b5b5a2e180497325da4a12cea7294d17d3ebaddd"
+    },
+    {
+      "path": "BepInEx/plugins/SkavenUnits/attack.skf",
+      "sha256": "6541cdc95276c7af1bd73ead44d7da1c0ae6f74ff47da08a241f9bfcda087a24"
+    },
+    {
+      "path": "BepInEx/plugins/SkavenUnits/battle.ska",
+      "sha256": "e58faa8107667a3e75340948e1c0769c27cfd589c65dc5ec871791ba174478b2"
+    },
+    {
+      "path": "BepInEx/plugins/SkavenUnits/clanrat_spears.skv",
+      "sha256": "09e0bc208904e8285ef9fa8356faf11a9bf29acc4e220d1ae4406145674b896a"
+    },
+    {
+      "path": "BepInEx/plugins/SkavenUnits/pusbags.skv",
+      "sha256": "dc8109310ebe135952aaa7c756d071bb36bba2fa16ef37be7110f71c8f42184d"
+    },
+    {
+      "path": "BepInEx/plugins/SkavenUnits/rat_ogres.skv",
+      "sha256": "caddce95928f94ca08c4f09f37fca6834353ddbfa24ad5b04df212846409c1ba"
+    },
+    {
+      "path": "BepInEx/plugins/SkavenUnits/ratling_guns.skv",
+      "sha256": "127371b5a696d2cebb1fc5291f1fe35fc5136d0b69ff896a0034064044424815"
+    },
+    {
+      "path": "BepInEx/plugins/SkavenUnits/skreech.skv",
+      "sha256": "485127e53b5d37e81dd5c79d154bb43d3e523dd3fe8bce84f240d91ae7637b16"
+    },
+    {
+      "path": "BepInEx/plugins/SkavenUnits/stormfiend_ratling.skv",
+      "sha256": "e5a9fd5cc0651880401b5638b0ec13afbd03c41028a1d6c24641e422d4bd3e73"
+    },
+    {
+      "path": "BepInEx/plugins/SkavenUnits/stormfiend_warpfire.skv",
+      "sha256": "9fb3a78aa1e52045aecf4be4bd0370cc209998c22f372399cdaedb124a7c6d4b"
+    },
+    {
+      "path": "BepInEx/plugins/SkavenUnits/warlord.skv",
+      "sha256": "b66ea64a32632b65b537cbb3ed234e6be2e135cccf67fd60e49be989b11aea09"
+    },
+    {
+      "path": "BepInEx/plugins/Solaria/Solaria.dll",
+      "sha256": "2a2ebde7ef524cb804b95bea3db16e175c40a043f3a31a64585448b6523c7479"
+    },
+    {
+      "path": "BepInEx/plugins/Solaria/Solaria.mesh",
+      "sha256": "5266754f1eb4214e3e9338f40bb71db0f2b51ca05b053a0051ea29cc0b9be70c"
+    },
+    {
+      "path": "BepInEx/plugins/Solaria/Solaria.tex",
+      "sha256": "88e3806caeb25c4be5dc708621af010def40cb85e07c7da3f0a11048b9ed585a"
+    },
+    {
+      "path": "BepInEx/plugins/Solaria/bust.png",
+      "sha256": "fa0827b8b1ef9ea185c612fbe08d008e0e693b7d2e913d1419e4d60758b45f1c"
+    },
+    {
+      "path": "BepInEx/plugins/Solaria/portrait.png",
+      "sha256": "9f4f917a21cb90824b6bef18ca57ff75e92dce9867d22e75e001b893123b45e1"
+    },
+    {
+      "path": "BepInEx/plugins/Solemnace/Solemnace.mesh",
+      "sha256": "8f21eedd09ab3b2e356bdab4d504e6468cc450dbdc1e0c7e2bd3b14c97f7300d"
+    },
+    {
+      "path": "BepInEx/plugins/Solemnace/Trazyn.dll",
+      "sha256": "050f5269af410c6d7ea7521a5e5109917999286ccb40e54e838c92b57fe7c32b"
+    },
+    {
+      "path": "BepInEx/plugins/Solemnace/bust.png",
+      "sha256": "f4f753fc1ab4999a3a9ff82b673090589be146d8abc6d825f48f2bd0e4545cb8"
+    },
+    {
+      "path": "BepInEx/plugins/Solemnace/portrait.png",
+      "sha256": "9a48aeb7cc6803c4da87573e51ceb7347d64ded68f1906cf7ad6c395705176bf"
+    },
+    {
+      "path": "BepInEx/plugins/Tankbustas/Boy.mesh",
+      "sha256": "d560780823cf889aaeafb807394c4a80b11c1b17e36dd9ff153c16b9a01b632b"
+    },
+    {
+      "path": "BepInEx/plugins/Tankbustas/Boy.tex",
+      "sha256": "e1a3c0511981359f5991d328c7037e48fa87e4806a029ef94ae1b4f0efb7d193"
+    },
+    {
+      "path": "BepInEx/plugins/Tankbustas/Tankbustas.dll",
+      "sha256": "5dc4154522df8b4c53f25d0b31b0f2b98dcc39e78fa987d4d6fa03e5aa5b3af2"
+    },
+    {
+      "path": "BepInEx/plugins/Tankbustas/bust.png",
+      "sha256": "4c34caf3e6ff49434e7b43f74e9b79c6888de69365034945beb70d3394f313b8"
+    },
+    {
+      "path": "BepInEx/plugins/Tankbustas/portrait.png",
+      "sha256": "99978d6151c73fbb4183383caf006d1542a64d4b715106c766026a04efe67656"
+    },
+    {
+      "path": "BepInEx/plugins/TrinityGuard/TrinityGuard.dll",
+      "sha256": "4049c7a2591cc6bf5461388ac017d615cfde4cb5bb1a5d1933a3ba8e358c7238"
+    },
+    {
+      "path": "BepInEx/plugins/UnitFoundry/Morkanaut.lod",
+      "sha256": "015a06f9984a926dfff295be8ea2b895df558d4f440eecd509b10d2b1ac87c65"
+    },
+    {
+      "path": "BepInEx/plugins/UnitFoundry/Morkanaut.mrk",
+      "sha256": "7f4b00b44c6508114cf0514ee9da3627681f89e1c0e11e26c1291cb78568afb5"
+    },
+    {
+      "path": "BepInEx/plugins/UnitFoundry/UnitFoundry.dll",
+      "sha256": "286cfd40294327bbea605d5b207e705d2a97a773445bf6ecab9b7390177a9ae3"
+    },
+    {
+      "path": "BepInEx/plugins/UnitFoundry/blast.png",
+      "sha256": "91afde29de560531bfef3b511e8698b66b40338f366c8791e4725a86b0b491b2"
+    },
+    {
+      "path": "BepInEx/plugins/UnitFoundry/bust.png",
+      "sha256": "e631174fe26ce5f81884945efe32d069573e688e51a2e0376c3d78562becff00"
+    },
+    {
+      "path": "BepInEx/plugins/UnitFoundry/field.png",
+      "sha256": "54a73ff3e426b08402b0cc2d662ea971b72a422df2ebf382ea9c1754de07c87f"
+    },
+    {
+      "path": "BepInEx/plugins/UnitFoundry/fist.png",
+      "sha256": "39abb278f213825f0c577ef11a1f1476d9eb6a16bbd14e43382d6733833b9bdb"
+    },
+    {
+      "path": "BepInEx/plugins/UnitFoundry/loot.png",
+      "sha256": "2ea5d3fa10440b4941e9a54ab629c7d9dd3af94cc9194265fad6b72a98d24f36"
+    },
+    {
+      "path": "BepInEx/plugins/UnitFoundry/portrait.png",
+      "sha256": "678a069c2d6a8b2ad0f1bdc8ff22be83ab0b2f30930335372c0a3d92c3466885"
+    },
+    {
+      "path": "BepInEx/plugins/UnitFoundry/recall.png",
+      "sha256": "b7da602479c9a371a35de216efeec8d76486838c8ddd7a921f9515a5c53aa0e2"
+    },
+    {
+      "path": "BepInEx/plugins/UnitFoundry/repair.png",
+      "sha256": "b43c8f3f76a8fad6bd1be059408f7075894cae712fb9c32f55484794f99bf9d7"
+    },
+    {
+      "path": "BepInEx/plugins/WraithKnight/Phantom.mesh",
+      "sha256": "23b27077c4542448911aca235b011034fd9c80072ac8557ce7a87de4816bdf1f"
+    },
+    {
+      "path": "BepInEx/plugins/WraithKnight/Phantom.tex",
+      "sha256": "caf57adaa38bca995fe1f0d574c013d35481b1a49e7525c83407557420dcaf2a"
+    },
+    {
+      "path": "BepInEx/plugins/WraithKnight/WK.anim",
+      "sha256": "5d9cea5890369cd88a4fe47272d2be9863aa95ca077341223cce72c75cb44fb9"
+    },
+    {
+      "path": "BepInEx/plugins/WraithKnight/WK.bank",
+      "sha256": "f97a91c54d6f7da129f88d9b043a06cfe3b3e768aac608c4011b8dfafc911e46"
+    },
+    {
+      "path": "BepInEx/plugins/WraithKnight/WK.cannon",
+      "sha256": "de9be8711729dcc55f653caba7e2f640d4c8dc2c204ea2c6c7d6a2b787941168"
+    },
+    {
+      "path": "BepInEx/plugins/WraithKnight/WK.flow",
+      "sha256": "22f5ab52ab4ff8b5320112cdd7b46c6815a7c375ed33b9d6abcc8202df73b1f0"
+    },
+    {
+      "path": "BepInEx/plugins/WraithKnight/WK.gate",
+      "sha256": "e962e43df25b3a997f518167ce6324451975bfedb4144938d12d0d985ed9c019"
+    },
+    {
+      "path": "BepInEx/plugins/WraithKnight/WK.pulse",
+      "sha256": "c5d87edb57773d9830e049673c87de0fd6922a29e12df83056e9b0e5a5ccded3"
+    },
+    {
+      "path": "BepInEx/plugins/WraithKnight/WK.skill",
+      "sha256": "c5a0e223057b54c6a0790e548e2bb1ea772d497aecab89fdc6ec5c0861219d06"
+    },
+    {
+      "path": "BepInEx/plugins/WraithKnight/WK_Entry.bank",
+      "sha256": "1c814d80d9ffc2f665d2c57a9908f3685b820949a43ae0ae19b5e5510793969b"
+    },
+    {
+      "path": "BepInEx/plugins/WraithKnight/WraithKnight.dll",
+      "sha256": "b4d471455bbc809ad8a10fa6600661546fff202cd7375563e2e38ef971d76d71"
+    },
+    {
+      "path": "BepInEx/plugins/WraithKnight/bust.png",
+      "sha256": "ac94c1af499beaeb9659efd3fb616f664a4175c2512e2eb8a558e10a2ef2cac4"
+    },
+    {
+      "path": "BepInEx/plugins/WraithKnight/deco.png",
+      "sha256": "ce27cf5fdf0f8d1fff30e658fbcb14774411c0b254d48d836a974b884ec2e2a9"
+    },
+    {
+      "path": "BepInEx/plugins/WraithKnight/e.png",
+      "sha256": "13205c163b2666bc89d5def3b010e51a82754a7cd848b257e51a7bfd537470c6"
+    },
+    {
+      "path": "BepInEx/plugins/WraithKnight/labels.png",
+      "sha256": "666f7f93ac8d026c5a2a46df82116b76e771b35aa1ca7587dd55b53de9939825"
+    },
+    {
+      "path": "BepInEx/plugins/WraithKnight/melee.png",
+      "sha256": "b0c6e7eb4d011ba0c145e778d6e9406bb21c04332f44632539fbe0abb6e8c783"
+    },
+    {
+      "path": "BepInEx/plugins/WraithKnight/portrait.png",
+      "sha256": "e2650860cb6c49953eeac8e96596a67e26ae2a08c9fd179362b19c215125f1d6"
+    },
+    {
+      "path": "BepInEx/plugins/WraithKnight/q.png",
+      "sha256": "578e72ab22fd3a701eb7e4fd77df2200c576cd944c7c77f74cbb8422075d27af"
+    },
+    {
+      "path": "BepInEx/plugins/WraithKnight/range.png",
+      "sha256": "f8520fad30e5f8511df1ddc5bcb7abdf7bc4878fb9b1731860046005c34955dd"
+    },
+    {
+      "path": "BepInEx/plugins/WraithKnight/w.png",
+      "sha256": "48fcf827898b57cff14998276a721da7b775a744d2d853b42a66ef5c049ccb91"
+    },
+    {
+      "path": "DawnOfWar4.exe",
+      "sha256": "90a1aae2a57bed4ce67b1fe20fc104ec83e186eb9faacf683ca2d5fe881b7b41"
+    },
+    {
+      "path": "GameAssembly.dll",
+      "sha256": "0d9bb04eafc04d13fd4d30c9ccd1ea6b1a33dad3e3cdcae10d43eb1baa45e900"
+    },
+    {
+      "path": "dotnet/.version",
+      "sha256": "4052ab33b00d0411fc9ce103ac9d51564cf8630fddb7464d82ddcc168d4d302c"
+    },
+    {
+      "path": "dotnet/Microsoft.Bcl.AsyncInterfaces.dll",
+      "sha256": "5705d245072d3eb78400547b32147dbb6e2c8b02ba8bda76729798f5efdeaecb"
+    },
+    {
+      "path": "dotnet/Microsoft.CSharp.dll",
+      "sha256": "316a247fd993e03f0a4d1e7acb89dc5bc602555b7078bfb60e11ba2e24d960c6"
+    },
+    {
+      "path": "dotnet/Microsoft.DiaSymReader.Native.amd64.dll",
+      "sha256": "3aecc22ececf784182883ebd2c2bf60bcdb25cc209dd64c32800b845ee8966e0"
+    },
+    {
+      "path": "dotnet/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+      "sha256": "9ccd830351aa28bc683d4f8d1cefd9e724161f972d25bfb64eee5bf55c48c5e3"
+    },
+    {
+      "path": "dotnet/Microsoft.Extensions.DependencyInjection.dll",
+      "sha256": "2aa8182b5356a8cc5c35fc3641a87e814857d8d9be399ac78f260343754d09e0"
+    },
+    {
+      "path": "dotnet/Microsoft.Extensions.Logging.Abstractions.dll",
+      "sha256": "d575c9d1543ca726ce14dbdffd103e93ea527cd46bb28316da1f4122dbc55d56"
+    },
+    {
+      "path": "dotnet/Microsoft.Extensions.Logging.dll",
+      "sha256": "183650081b551dfad967a7cbf79946a229cb79458b8d04a12db7c44b03bb9ab7"
+    },
+    {
+      "path": "dotnet/Microsoft.Extensions.Options.dll",
+      "sha256": "786112cb2f6646ef1170219a8c0bb813c9f14a6781e67c6266414f55a679565d"
+    },
+    {
+      "path": "dotnet/Microsoft.Extensions.Primitives.dll",
+      "sha256": "8ce9a85927ec7507b11ffe90080e7a811d51304a9e8b1da20c350159ba403902"
+    },
+    {
+      "path": "dotnet/Microsoft.NETCore.App.deps.json",
+      "sha256": "879dc0cb9c9a7a41681e399fc4f18c15ef1ac9a3410f68b94a8d13dd0c6c391c"
+    },
+    {
+      "path": "dotnet/Microsoft.NETCore.App.runtimeconfig.json",
+      "sha256": "1b7aa545d9d3216979a9efe8d72967f6e559a9c6a22288d14444d6c5c4c15738"
+    },
+    {
+      "path": "dotnet/Microsoft.VisualBasic.Core.dll",
+      "sha256": "5897c9fc711aeb67f0c0cb1dcf205035cd48ea6aa6e8c9a9dfd99874e7ef9eb1"
+    },
+    {
+      "path": "dotnet/Microsoft.VisualBasic.dll",
+      "sha256": "2ea09b137eca6d0aaa01fc6746b56242f9bd4f9659a7fcdc78e64162d58752bb"
+    },
+    {
+      "path": "dotnet/Microsoft.Win32.Primitives.dll",
+      "sha256": "e8f2611b0cdc077d5600cce9e02c1bac42a54c3574f6dc16c478b3e6a0ae217c"
+    },
+    {
+      "path": "dotnet/Microsoft.Win32.Registry.dll",
+      "sha256": "e927cbba4f097b165bc07b85dc8e6b8bad6df17fc1035f2ab54dac844bf9c922"
+    },
+    {
+      "path": "dotnet/System.AppContext.dll",
+      "sha256": "50646e8365bb6774c96843e2050607daa727fe01c5ac0dc33f20078bbca17800"
+    },
+    {
+      "path": "dotnet/System.Buffers.dll",
+      "sha256": "fcdd06fc669315988d2a27a6a2e78deb03dfb5550c277b328d90a8b26ed81adf"
+    },
+    {
+      "path": "dotnet/System.Collections.Concurrent.dll",
+      "sha256": "1314f85d88a247a8d3fc4a41f1735af31e5e0c5324e93e3b167b331b46de8019"
+    },
+    {
+      "path": "dotnet/System.Collections.Immutable.dll",
+      "sha256": "89743bc3e0b95132470c2c699add5cb5466fe7fb938725e09612b9bee526eb9f"
+    },
+    {
+      "path": "dotnet/System.Collections.NonGeneric.dll",
+      "sha256": "aad04cce314ced4070b457a1638fa9bd85160b4148582483b4e317d7f2f92ceb"
+    },
+    {
+      "path": "dotnet/System.Collections.Specialized.dll",
+      "sha256": "6b3143ab53ef90285db5c30de82eab03a78ff83cc53f62730408a3eb593ff026"
+    },
+    {
+      "path": "dotnet/System.Collections.dll",
+      "sha256": "628a180f7c368a1011608b422dd1c8de37064f21b59cbc26bd62e9b065c2e7be"
+    },
+    {
+      "path": "dotnet/System.ComponentModel.Annotations.dll",
+      "sha256": "c72aa4efbb17d9c5c8bc03a69b963644652da5b5b5b6cc8489d75379026511d2"
+    },
+    {
+      "path": "dotnet/System.ComponentModel.DataAnnotations.dll",
+      "sha256": "ade682d3e52b24e47d7b14b1e71aeb8dff77f5063006e5cb1bf0caf03629db1a"
+    },
+    {
+      "path": "dotnet/System.ComponentModel.EventBasedAsync.dll",
+      "sha256": "f2533cb4e274ce9dfe702ea34affb2e32b220ee714fb8dc118b2339519227131"
+    },
+    {
+      "path": "dotnet/System.ComponentModel.Primitives.dll",
+      "sha256": "adac36fec73388cdbb349527bd81b84c0b88ec2b381b81cc97efb4549cd471fd"
+    },
+    {
+      "path": "dotnet/System.ComponentModel.TypeConverter.dll",
+      "sha256": "7126b16695d5a2e4a593cec1b7cab8ec10df5cbd9f31f5ff7cc25671e41e82cf"
+    },
+    {
+      "path": "dotnet/System.ComponentModel.dll",
+      "sha256": "69e9429b032c853fcabd9dfc3bdf13701ac8c730ca40e1afc949f935932846cd"
+    },
+    {
+      "path": "dotnet/System.Configuration.dll",
+      "sha256": "2c724a2a5b4e6926c5ebb56adb3f33f27067e2e3d319e814a8537b9a579b32e1"
+    },
+    {
+      "path": "dotnet/System.Console.dll",
+      "sha256": "82f483f5b349f8f4f0bc6c651d1faa2e78dd3f01528dc72c7ac387ba7246ae06"
+    },
+    {
+      "path": "dotnet/System.Core.dll",
+      "sha256": "8b05cc2dfd7491b709caab31c5fa5d58da1bc321210536360ad20d19be39e508"
+    },
+    {
+      "path": "dotnet/System.Data.Common.dll",
+      "sha256": "48d8145ef5e96c016adb303bd59a34bacda6f94baeedd9dc548ded61defebab1"
+    },
+    {
+      "path": "dotnet/System.Data.DataSetExtensions.dll",
+      "sha256": "0f5e8441ce28f0771f8fde9a5d1c6b65e6e25dfbf2c1b24420c2dfece3a29631"
+    },
+    {
+      "path": "dotnet/System.Data.dll",
+      "sha256": "5566075cda9658c248d506aea051bcc120c94005bf14cf4bcc1b23fa7257f9ee"
+    },
+    {
+      "path": "dotnet/System.Diagnostics.Contracts.dll",
+      "sha256": "eccdaaac1b9f2af83a9f6b49786996d334f6ce7133c1c37c4647065b49ea8a63"
+    },
+    {
+      "path": "dotnet/System.Diagnostics.Debug.dll",
+      "sha256": "606e24a3bbc11942914ff4f60c3007fa737e0d5a2f4a5c021e0238f5403b66fe"
+    },
+    {
+      "path": "dotnet/System.Diagnostics.DiagnosticSource.dll",
+      "sha256": "a939f33ccea3a6731fdfb7791d32c3b518864f243211e39b6156dbb21ceb04bc"
+    },
+    {
+      "path": "dotnet/System.Diagnostics.FileVersionInfo.dll",
+      "sha256": "b9e7b0073c546037a4f28439e8c3800c93f442e22ca706790d90ad71e7c319b6"
+    },
+    {
+      "path": "dotnet/System.Diagnostics.Process.dll",
+      "sha256": "98c318970936e1ac79cde888e4cbfa455d91348881931fefa6c84a2cb084d5e3"
+    },
+    {
+      "path": "dotnet/System.Diagnostics.StackTrace.dll",
+      "sha256": "7b7d3f408ae1aefa8c78f9af5e2300546a08ba49e198247fb6538b13bf0e5b0d"
+    },
+    {
+      "path": "dotnet/System.Diagnostics.TextWriterTraceListener.dll",
+      "sha256": "655d26fcf394b8ff01c2e3ecc8a40271903c02a7e251ebf4d58b8d291ea5f488"
+    },
+    {
+      "path": "dotnet/System.Diagnostics.Tools.dll",
+      "sha256": "89b601e94e5bfd18c573dcbdd8ab2f6fa67f5c6b88e9b32888d79d70a2a3b2bd"
+    },
+    {
+      "path": "dotnet/System.Diagnostics.TraceSource.dll",
+      "sha256": "a9138f26b1d866fa7179eab0962d7b90df61b39dbc088ddc951eaa0ab146b0a5"
+    },
+    {
+      "path": "dotnet/System.Diagnostics.Tracing.dll",
+      "sha256": "5407d3ac2fbdb47a25c34e84a7b679ec4f76791ae4c7cb7cc6312c20ffd04094"
+    },
+    {
+      "path": "dotnet/System.Drawing.Primitives.dll",
+      "sha256": "d2aafdb04c1af629cdeb2798a189b23840ccf0630b8782920738cd928bc59121"
+    },
+    {
+      "path": "dotnet/System.Drawing.dll",
+      "sha256": "5176d9cbee941ded09dc6c1ab8255241abd07dcaa8b177f0c7f6fc1e99f498b3"
+    },
+    {
+      "path": "dotnet/System.Dynamic.Runtime.dll",
+      "sha256": "2a930d63f7020099f6b61733147af4e38cbc3f80ea6eea93c79421103751e6aa"
+    },
+    {
+      "path": "dotnet/System.Formats.Asn1.dll",
+      "sha256": "26173e7e2970904164e8e3374eb225351453ba4d06d7cc3762ed2e610f9f8a7f"
+    },
+    {
+      "path": "dotnet/System.Globalization.Calendars.dll",
+      "sha256": "9df5237e78abae0efd1d90849b6a94c88a73c5da5cab3302407472f886eaf057"
+    },
+    {
+      "path": "dotnet/System.Globalization.Extensions.dll",
+      "sha256": "51eaa10853a4672f0ed9e673ff8d7ad154514a26a8c4b990c313f61787a9fc62"
+    },
+    {
+      "path": "dotnet/System.Globalization.dll",
+      "sha256": "ff51c19e14e496ebd3c93a661190e1d6ed99d3f2cc7bee4f9a826b7a46332e5a"
+    },
+    {
+      "path": "dotnet/System.IO.Compression.Brotli.dll",
+      "sha256": "dc1f71afbc55f6a6c135cd135b89e461c580b73c619daaaa91ef266ec0e4bcc1"
+    },
+    {
+      "path": "dotnet/System.IO.Compression.FileSystem.dll",
+      "sha256": "fc11b8625f1e1a5382274494fe0f2459d9e67951217ddb965ba384b8f84a6001"
+    },
+    {
+      "path": "dotnet/System.IO.Compression.Native.dll",
+      "sha256": "b4e65c507f48f28e96e69247e47093b35d0b1a376af4c052d504983e9c26ae44"
+    },
+    {
+      "path": "dotnet/System.IO.Compression.ZipFile.dll",
+      "sha256": "6237bbae8bcd8e34273ca5aa59685701fad22b6b6fcff3e7dae277942f254355"
+    },
+    {
+      "path": "dotnet/System.IO.Compression.dll",
+      "sha256": "2c70db9227451b97f5f2c9cad7e4a434895983450e5b653082c29d69aaf25292"
+    },
+    {
+      "path": "dotnet/System.IO.FileSystem.AccessControl.dll",
+      "sha256": "544deee0e7663d4c5d6091f1b2197ed27e2fc5222254682b3bfb76a01eaaa8be"
+    },
+    {
+      "path": "dotnet/System.IO.FileSystem.DriveInfo.dll",
+      "sha256": "cfc334386e491a0fa41409d2e7cfe9c8b27e18fa3193d101916f92d93d975984"
+    },
+    {
+      "path": "dotnet/System.IO.FileSystem.Primitives.dll",
+      "sha256": "42a9d51d8fe5166fef82aac23c820adcb354b822b5b74728ffb0e79093ea0d3a"
+    },
+    {
+      "path": "dotnet/System.IO.FileSystem.Watcher.dll",
+      "sha256": "ddba64e364f20ef1472d39bbaf988073276c4f2ecf72b4f8196388ddb20bcc11"
+    },
+    {
+      "path": "dotnet/System.IO.FileSystem.dll",
+      "sha256": "91e0348a48b0d9a69e0fd8db54b1bee3b9465ae13f7fd95fbb4b25bde3f80c16"
+    },
+    {
+      "path": "dotnet/System.IO.IsolatedStorage.dll",
+      "sha256": "a79b19f37db340184f6a53a82b0e3410d7698bf1736ec479224edf7eb3d508f9"
+    },
+    {
+      "path": "dotnet/System.IO.MemoryMappedFiles.dll",
+      "sha256": "958eb5c597368f194d334d0bff479706c83a8a80c992eac3b9ba5b94e5ecfe4c"
+    },
+    {
+      "path": "dotnet/System.IO.Pipes.AccessControl.dll",
+      "sha256": "d434a73f0b9368922bdc7d57e0bf7a80e3566cbd3a29665f4d868e5aac1a1677"
+    },
+    {
+      "path": "dotnet/System.IO.Pipes.dll",
+      "sha256": "fb75c1dd8c3a77641ab28058d32738551fca2e5ec52fa6c123e3b42e5639126c"
+    },
+    {
+      "path": "dotnet/System.IO.UnmanagedMemoryStream.dll",
+      "sha256": "cf9c47e009e08695c200647ddf2b6757a8375fe3a74830137143c989864ebfd9"
+    },
+    {
+      "path": "dotnet/System.IO.dll",
+      "sha256": "bb50ff8a1f9affd53107dddc78a33cb656988d6842f5aac628cecb0b15f634ab"
+    },
+    {
+      "path": "dotnet/System.Linq.Expressions.dll",
+      "sha256": "df96691089ea41cb5a8daffc5e95324a5a5f3516083bff2448a377fbfd61e918"
+    },
+    {
+      "path": "dotnet/System.Linq.Parallel.dll",
+      "sha256": "920b3f087c615a7ad0057925b3fa6d9720690123075a6fe2af07203f26786656"
+    },
+    {
+      "path": "dotnet/System.Linq.Queryable.dll",
+      "sha256": "ba5e7f66011ac7f215518d46ff2a13f646489d5a89334c33d6b9c6f697e3e2d2"
+    },
+    {
+      "path": "dotnet/System.Linq.dll",
+      "sha256": "52e1cfbd54de414a2b3c44dad40bbba10f72a8f9ba9cee68323bda0b4f417f69"
+    },
+    {
+      "path": "dotnet/System.Memory.dll",
+      "sha256": "108f424ca216f2d057c722f686bcc25dbc02b221b2cbceeae21ddb456fd97eaf"
+    },
+    {
+      "path": "dotnet/System.Net.Http.Json.dll",
+      "sha256": "d0b4bc46949a090c1f30dff8834efdd7ab2cae8fb888b60032f180e5c179aebd"
+    },
+    {
+      "path": "dotnet/System.Net.Http.dll",
+      "sha256": "5b1cb786c6da2c36e86f2079eeb22081c35bf951d5f286ae4a83154a3071edff"
+    },
+    {
+      "path": "dotnet/System.Net.HttpListener.dll",
+      "sha256": "4efab60ed73e5ae823610fdcd2dc66cc02c6c44244eedfa8ce424be7f62488aa"
+    },
+    {
+      "path": "dotnet/System.Net.Mail.dll",
+      "sha256": "866b26900d30a29b174213e217e21a49d2bfd1e99b21e5ab33ea8e4d5aa1c88c"
+    },
+    {
+      "path": "dotnet/System.Net.NameResolution.dll",
+      "sha256": "bc9f07b05893c03cd47fbc71176c3e89287a493eea4a430d74193c841463181d"
+    },
+    {
+      "path": "dotnet/System.Net.NetworkInformation.dll",
+      "sha256": "4310ee56787d5cb17a908c6313c7d7c0be7e66772ad43dcd384cc12940793067"
+    },
+    {
+      "path": "dotnet/System.Net.Ping.dll",
+      "sha256": "76d2a89cfeae149c1ceea891b563527cad6c4823e01185aa25824cf1c0aa931c"
+    },
+    {
+      "path": "dotnet/System.Net.Primitives.dll",
+      "sha256": "421fdcbd8eb0a744424995dbcdee2e72eca9ef1bfcddb53187fb624499dccc51"
+    },
+    {
+      "path": "dotnet/System.Net.Quic.dll",
+      "sha256": "78c61d0efdeca3dd6929e80083798dcda9b557183f37d556397daad7241f83e7"
+    },
+    {
+      "path": "dotnet/System.Net.Requests.dll",
+      "sha256": "9990e35b0aafbdd58acc4ed76db1f4f8639c0f9cc9f02aa38b8fbbe8d173f340"
+    },
+    {
+      "path": "dotnet/System.Net.Security.dll",
+      "sha256": "f591ce881a45fe77608f8b301853218dec7caccc7f1007a3c6d59eeec8f8c7ae"
+    },
+    {
+      "path": "dotnet/System.Net.ServicePoint.dll",
+      "sha256": "15a4182be2f2d7613f5240fd7805e197cd28b6e5dc85ff56a18438d2adc0ae5e"
+    },
+    {
+      "path": "dotnet/System.Net.Sockets.dll",
+      "sha256": "0d00c303e305949a1543658e9e15477fbf6eb66b663c4cd2cf8c037e0265e7d7"
+    },
+    {
+      "path": "dotnet/System.Net.WebClient.dll",
+      "sha256": "2dab6b8b9efa86a7f0af51ccfbcfd135d309e648c4d43223923d87f7ba983fed"
+    },
+    {
+      "path": "dotnet/System.Net.WebHeaderCollection.dll",
+      "sha256": "a62cb21accebbb410308073bd1d7b177d91365aaf5af63324e7446d4fd6155c4"
+    },
+    {
+      "path": "dotnet/System.Net.WebProxy.dll",
+      "sha256": "21a3230f6d7a3d0bd307be718ade71e8f12d25d0c1f468d040f12f053680de2e"
+    },
+    {
+      "path": "dotnet/System.Net.WebSockets.Client.dll",
+      "sha256": "9c21e9ac3caa811d28ec68b063079eef2cf3ae889855d1d989360f53994eca3e"
+    },
+    {
+      "path": "dotnet/System.Net.WebSockets.dll",
+      "sha256": "2d92421344665a67179b8e0a6ad2fb74c233ec45673eb3cab1e20c1ccefd206c"
+    },
+    {
+      "path": "dotnet/System.Net.dll",
+      "sha256": "50e883ae0cf45cd8d35ee4cdb83dbc3b6da8284afc4ef53352ccba502febe6a2"
+    },
+    {
+      "path": "dotnet/System.Numerics.Vectors.dll",
+      "sha256": "5b4fe8f00f2c18936ce3ba3c22ba351e0d886b6bf071bb19ea1deedce4d3624b"
+    },
+    {
+      "path": "dotnet/System.Numerics.dll",
+      "sha256": "fb8c60330243a677cff36e3ebcfd3dfb5ac0f2d739f92c7dcebcf5c8c9e62da2"
+    },
+    {
+      "path": "dotnet/System.ObjectModel.dll",
+      "sha256": "ee2a487cd7abe5e08207426240e5eb981902ea894baa6767a7f786be8311e538"
+    },
+    {
+      "path": "dotnet/System.Private.CoreLib.dll",
+      "sha256": "2caa46d2ae726e135592033b6c682232a08698c23dbd1a9207f86c4cca081ad7"
+    },
+    {
+      "path": "dotnet/System.Private.DataContractSerialization.dll",
+      "sha256": "913461fdca318c69540ec544619a52cf4865626dfd2054ebe075ecfa82bff1ea"
+    },
+    {
+      "path": "dotnet/System.Private.Uri.dll",
+      "sha256": "4b80767452017da1726302df729d9918c95ba8b5b05ee75a4807b17d88ef96a6"
+    },
+    {
+      "path": "dotnet/System.Private.Xml.Linq.dll",
+      "sha256": "5166bfe1a33746892b87f09ccad542396f9a23ed4a5e79427e3dfe764fc1ad42"
+    },
+    {
+      "path": "dotnet/System.Private.Xml.dll",
+      "sha256": "38a26c1f6510be0f2371fbdbcc590b3d44fdb2b76807785fddbe52336630f66a"
+    },
+    {
+      "path": "dotnet/System.Reflection.DispatchProxy.dll",
+      "sha256": "86b297ae56ec792107f2649a4e5c54120064d88f40e5a4541331f653f7ac1e83"
+    },
+    {
+      "path": "dotnet/System.Reflection.Emit.ILGeneration.dll",
+      "sha256": "59e813fa039d140323b7bc2e51def90aa141c7f02cf45b6cab45b9829db9b993"
+    },
+    {
+      "path": "dotnet/System.Reflection.Emit.Lightweight.dll",
+      "sha256": "c63fbd51c1d794f1551e096a5a8adfccedfba4b6ee0b6aeaf966bf6ebb1a7223"
+    },
+    {
+      "path": "dotnet/System.Reflection.Emit.dll",
+      "sha256": "06b2aab6e04ff1f2250c0636b90355d73e39e5a2b0ada6065b475282c28153e0"
+    },
+    {
+      "path": "dotnet/System.Reflection.Extensions.dll",
+      "sha256": "71caa3d1d16bf22ac4cd1672d200ace3225babce1e2e889200f15efa734b6222"
+    },
+    {
+      "path": "dotnet/System.Reflection.Metadata.dll",
+      "sha256": "695365a6fb1c1b7762ae925bcbb5bd2827ced11c750d15dc5f88218d6fc4d8df"
+    },
+    {
+      "path": "dotnet/System.Reflection.Primitives.dll",
+      "sha256": "1df428d05437f42dc1ee52ef3be19a751cce5a577b130425c8137fade97c5ccc"
+    },
+    {
+      "path": "dotnet/System.Reflection.TypeExtensions.dll",
+      "sha256": "5bd856cfa8f30beddf9db302f6acf851f63661c7c753b9088266f9ac8dd09973"
+    },
+    {
+      "path": "dotnet/System.Reflection.dll",
+      "sha256": "36194cb5f9821d7712e66c222e6a4d6de7557344ead607eea6a6ff55d8a0a4f1"
+    },
+    {
+      "path": "dotnet/System.Resources.Reader.dll",
+      "sha256": "1cf8daf7b1d834d48e95af0e92d281ed18f0c40036008073ac61418f44b1c1a4"
+    },
+    {
+      "path": "dotnet/System.Resources.ResourceManager.dll",
+      "sha256": "bef18f0cede69f1f3b889d7bf1bd00e90b7136cd9c4ce0d85fae23b6f952885c"
+    },
+    {
+      "path": "dotnet/System.Resources.Writer.dll",
+      "sha256": "752f89c066fc0d872654c6501dd6b89fa6e1a4fb649ab19be00ac59a5d02052f"
+    },
+    {
+      "path": "dotnet/System.Runtime.CompilerServices.Unsafe.dll",
+      "sha256": "1f1269f45ed627b6da1d02e668a5846fc8d89fd54ba541458fe3206cd261d4d3"
+    },
+    {
+      "path": "dotnet/System.Runtime.CompilerServices.VisualC.dll",
+      "sha256": "a4645622db0fc9d3bc239b5136472c17ce738becfc8c9875dc9ccfd1c153e51a"
+    },
+    {
+      "path": "dotnet/System.Runtime.Extensions.dll",
+      "sha256": "f17fe826509283f6bdef0789eec192fbc811da6a142b19f9e14e25a79d4c2403"
+    },
+    {
+      "path": "dotnet/System.Runtime.Handles.dll",
+      "sha256": "581dd1b50b99f685b62f0cd79c7e0629b3841e371850686e78eb68d695e52633"
+    },
+    {
+      "path": "dotnet/System.Runtime.InteropServices.RuntimeInformation.dll",
+      "sha256": "00b0f34e391f998e0df534d32e7abcb62d524e84bd3276c8526924231ee22d6a"
+    },
+    {
+      "path": "dotnet/System.Runtime.InteropServices.dll",
+      "sha256": "833cb735ba01762c8ec501d20936081c0fd75f267f45b4fe3c86bfd0321885c6"
+    },
+    {
+      "path": "dotnet/System.Runtime.Intrinsics.dll",
+      "sha256": "7345861db1327a1b748690e6952b1a153ef1340c36b9fb9390d149fe04148f85"
+    },
+    {
+      "path": "dotnet/System.Runtime.Loader.dll",
+      "sha256": "4a3343c5602a5244883878dd2a2e3a354975094557be888b093e08255e3b802b"
+    },
+    {
+      "path": "dotnet/System.Runtime.Numerics.dll",
+      "sha256": "19a0c0768273026e7cc01631ed0827665d1b603f10f536d786d8ab11b169b93b"
+    },
+    {
+      "path": "dotnet/System.Runtime.Serialization.Formatters.dll",
+      "sha256": "33c6d92a36190e0d3abe51746c8828a189d594159a636ff88bf76f51b057a416"
+    },
+    {
+      "path": "dotnet/System.Runtime.Serialization.Json.dll",
+      "sha256": "670e0c3a4969b800835b65780639ea85ef68a69c8f1b2d015863eec96c2a8f1c"
+    },
+    {
+      "path": "dotnet/System.Runtime.Serialization.Primitives.dll",
+      "sha256": "871fb41960257b1d1dc6f87e00b5de822d9288c8b93e3f3e5b17bd25924bd80b"
+    },
+    {
+      "path": "dotnet/System.Runtime.Serialization.Xml.dll",
+      "sha256": "47586d335a3dbcf691043df4670c741091b62b4f59e619f5a3cdc876eab08521"
+    },
+    {
+      "path": "dotnet/System.Runtime.Serialization.dll",
+      "sha256": "70757055150731e3451f81e22f5707b0bfdff98c267b9e5783e9d4a6cd60ee4d"
+    },
+    {
+      "path": "dotnet/System.Runtime.dll",
+      "sha256": "5ee7ed5290d8b1f8e47854d4a9caeff68a503deeace7b36451988f80b5141504"
+    },
+    {
+      "path": "dotnet/System.Security.AccessControl.dll",
+      "sha256": "219a62e07ad0c1d56b1614d28b0b13bdbfbfcf6dadecf1e5ff69d858251dc3bb"
+    },
+    {
+      "path": "dotnet/System.Security.Claims.dll",
+      "sha256": "18579e03cb56973cb460cbd7c501fa3aa246eedcc0f02b4f6775aff286db68c8"
+    },
+    {
+      "path": "dotnet/System.Security.Cryptography.Algorithms.dll",
+      "sha256": "667ef15b3831a6d7bc1a940911e428fe1344182d9fb14efb5d429107bda57d85"
+    },
+    {
+      "path": "dotnet/System.Security.Cryptography.Cng.dll",
+      "sha256": "a719d3969bf9b6dd451d66b7e046458ea945d8338b976e350c4b6813269c404c"
+    },
+    {
+      "path": "dotnet/System.Security.Cryptography.Csp.dll",
+      "sha256": "3b7a3937f3fb40061a0d6e38b3f493a337e300c92746b8d2fc7b8cf1d9b59a4c"
+    },
+    {
+      "path": "dotnet/System.Security.Cryptography.Encoding.dll",
+      "sha256": "dcc9b161cf56a2bb2bfaf847d81def41c4eb417fa96a5c79f984747849bb8877"
+    },
+    {
+      "path": "dotnet/System.Security.Cryptography.OpenSsl.dll",
+      "sha256": "e74084306323376bab22b4f878b2c9fdc12c43ed06653b3f9c73db56b3591145"
+    },
+    {
+      "path": "dotnet/System.Security.Cryptography.Primitives.dll",
+      "sha256": "a65f2dc2405b377aa9aecdb3e892adf3c8569ceb4452addc924c9b16045b0da6"
+    },
+    {
+      "path": "dotnet/System.Security.Cryptography.X509Certificates.dll",
+      "sha256": "cfda448a05d9971cb03ae3fbdc4979b5e5651fd30b63557a2c74112900f82041"
+    },
+    {
+      "path": "dotnet/System.Security.Principal.Windows.dll",
+      "sha256": "6e25d5295c42307ec2df0bb2f141cecbdb7e3ea5dc35d063e9fe7fd514700f0b"
+    },
+    {
+      "path": "dotnet/System.Security.Principal.dll",
+      "sha256": "2f1b9586d961c3eb0159271013be873dfeec4589c0674262ebe229ee06985a42"
+    },
+    {
+      "path": "dotnet/System.Security.SecureString.dll",
+      "sha256": "d70f379e07a8a54647ef157558b60de50ef6b4b0ad4abee41ad9c633e3d8fa6c"
+    },
+    {
+      "path": "dotnet/System.Security.dll",
+      "sha256": "519f5338ea24e512a1d71fd96d18bacb85128fa094ba813317bb331b658bec2d"
+    },
+    {
+      "path": "dotnet/System.ServiceModel.Web.dll",
+      "sha256": "ee7335cf0974cbea6d78768c524d5e7accd706cd99146f98727a457d207bd637"
+    },
+    {
+      "path": "dotnet/System.ServiceProcess.dll",
+      "sha256": "0e2e25d61f605db206c1fb57c2011564599d6b4750bdcc9d44719f81223f25d3"
+    },
+    {
+      "path": "dotnet/System.Text.Encoding.CodePages.dll",
+      "sha256": "ac1e98b77cec783c34593a42bbbc4b97bf46ce738aed4933b804ef917bf3066c"
+    },
+    {
+      "path": "dotnet/System.Text.Encoding.Extensions.dll",
+      "sha256": "6ccaf501dc6e4b578fa8db6e8efdc549d405a63042ff916093bd8f84e8277032"
+    },
+    {
+      "path": "dotnet/System.Text.Encoding.dll",
+      "sha256": "09cc4ffec8ac09328c3c03964dfea531e8f5536cef566cff51fb7da50f885e7c"
+    },
+    {
+      "path": "dotnet/System.Text.Encodings.Web.dll",
+      "sha256": "276dfd56c6573b8e1f418c78043dc6606d986c66a1b78cf882c8d9aa7c51864e"
+    },
+    {
+      "path": "dotnet/System.Text.Json.dll",
+      "sha256": "b1f14f11dd6f2bdf15705fae316a945c9b97c5ce5da67c29bf998353287b76df"
+    },
+    {
+      "path": "dotnet/System.Text.RegularExpressions.dll",
+      "sha256": "581ee84e5ca9e283bf1b61b94c495732153b5fbec98a51fc5d35c9865604ed0c"
+    },
+    {
+      "path": "dotnet/System.Threading.Channels.dll",
+      "sha256": "52472cd978c808ebc3fd079f935cbc646b02c9eab41b175f68ca4e136037748e"
+    },
+    {
+      "path": "dotnet/System.Threading.Overlapped.dll",
+      "sha256": "2385ca2d4d7df73888eb7b943402ee90d68b0cc99d03a02c760b1c23a49f40c6"
+    },
+    {
+      "path": "dotnet/System.Threading.Tasks.Dataflow.dll",
+      "sha256": "7c9ec6a8d77f2a2e8aa1f146dd75c4e1f3dfeb9d7033f9f95fff84864fe2b73b"
+    },
+    {
+      "path": "dotnet/System.Threading.Tasks.Extensions.dll",
+      "sha256": "7f292c1e8845374d4d27650e96badf3e080c6b5cef0a7ee37b7217509f6b732b"
+    },
+    {
+      "path": "dotnet/System.Threading.Tasks.Parallel.dll",
+      "sha256": "83b2c4b665b58f993d4abe80f0d26a9322f12b40f7d5f696392efb637fb3a3fb"
+    },
+    {
+      "path": "dotnet/System.Threading.Tasks.dll",
+      "sha256": "476884f230b4acb4ba86f24c8105c3076a5c30cce6b11275accf80c4e400a98f"
+    },
+    {
+      "path": "dotnet/System.Threading.Thread.dll",
+      "sha256": "f11e17a820ccc7b084692c68411e1ffb6f506645d7994a956ccbd796abbb873f"
+    },
+    {
+      "path": "dotnet/System.Threading.ThreadPool.dll",
+      "sha256": "718d35d92f5c055823d44599b0c049273fcd9d922eb46326b120a8d708fd6978"
+    },
+    {
+      "path": "dotnet/System.Threading.Timer.dll",
+      "sha256": "32c4d5f583e36e0835d9898514615c43e58bfcf7af7301644f49a17d18b6ac46"
+    },
+    {
+      "path": "dotnet/System.Threading.dll",
+      "sha256": "9ed389096339c7fd65a1b11b624aa72e939e23651d86bfc6a81227db7ac91ab0"
+    },
+    {
+      "path": "dotnet/System.Transactions.Local.dll",
+      "sha256": "a12ba56a76034dec5a5d4013556d49ae5f4ffafba9c78c08a9fec808aa26bd30"
+    },
+    {
+      "path": "dotnet/System.Transactions.dll",
+      "sha256": "ba6def1337ec434309b6a28a5653291f0cc9d411fc0de73c0783d3199c1fc24b"
+    },
+    {
+      "path": "dotnet/System.ValueTuple.dll",
+      "sha256": "05f443ae382efffb5da640d55c7c334243b559de26349da1d6a0b40ce1c11f30"
+    },
+    {
+      "path": "dotnet/System.Web.HttpUtility.dll",
+      "sha256": "8dbe2a8d794f0af632c49a8e9929cfedcc68ec4abf661a39b656974da9fb7c2c"
+    },
+    {
+      "path": "dotnet/System.Web.dll",
+      "sha256": "25b81b487b5b474e269cb4a7aeb75aeba0cb2ff9e72b2923e4bc0b8fb01af526"
+    },
+    {
+      "path": "dotnet/System.Windows.dll",
+      "sha256": "07ae7c534940c94625c7c8cd86e9eadc6fce3d750d308554edb4e24bf4587d93"
+    },
+    {
+      "path": "dotnet/System.Xml.Linq.dll",
+      "sha256": "a5ee9219f397cb0de7940c872c0f40e54d04a1dade86e9322559009dc48fcb88"
+    },
+    {
+      "path": "dotnet/System.Xml.ReaderWriter.dll",
+      "sha256": "2f5d5b42b268f17a68657535cfba174b350a39c0d70b8556de67aaaa6aaa828b"
+    },
+    {
+      "path": "dotnet/System.Xml.Serialization.dll",
+      "sha256": "c61362868eaaee5d22d2da10502fd751a0799647ea4a6c83fb1e4d994757b7b7"
+    },
+    {
+      "path": "dotnet/System.Xml.XDocument.dll",
+      "sha256": "f9a5602336e6f819f2e502670075b93ac9061b92da7f43caa6fc5ad8f3cd9395"
+    },
+    {
+      "path": "dotnet/System.Xml.XPath.XDocument.dll",
+      "sha256": "b763654d251f0e7b32330ddcac46dff190d4eb784bb750bea7651b7c7132abe5"
+    },
+    {
+      "path": "dotnet/System.Xml.XPath.dll",
+      "sha256": "d4e78592333a130250e9fec15d1fea2a768b9c0fd25a7aded3ec428aa1692f8f"
+    },
+    {
+      "path": "dotnet/System.Xml.XmlDocument.dll",
+      "sha256": "ea510537bddc1f5b5f85b41d94300b4189d13f5605faad1a5bfecb04c9c45a38"
+    },
+    {
+      "path": "dotnet/System.Xml.XmlSerializer.dll",
+      "sha256": "d060142ed17394f97e4536e06d466a39fcf2bfa85c0280e8997605489854d782"
+    },
+    {
+      "path": "dotnet/System.Xml.dll",
+      "sha256": "57af41b86e30d8ebac3be05c9d063e5371d62de703e10aaf5a187908ff8ae6c7"
+    },
+    {
+      "path": "dotnet/System.dll",
+      "sha256": "9fb95a87ad50d6b0cae05d9108382915144068034fbbd9f7f733c01dcc0ccfdb"
+    },
+    {
+      "path": "dotnet/WindowsBase.dll",
+      "sha256": "b3e6df643dd07a3bdde2b6419da7e7ee49c2c01bdce7c758c9abc20b8b8a6296"
+    },
+    {
+      "path": "dotnet/clretwrc.dll",
+      "sha256": "825e796ba50a5656b80aefd3b53e44585f0caa33c46ac115bab0e09a67501354"
+    },
+    {
+      "path": "dotnet/clrjit.dll",
+      "sha256": "6521495c6c1d0eb29402fa4a79667036d56bbfd902daa4e7f3fc89a1c079ea54"
+    },
+    {
+      "path": "dotnet/coreclr.dll",
+      "sha256": "04377968c540f704aae92ecb0ec9bbfd5fddfe226dfca30aa3eeb52006a44fd8"
+    },
+    {
+      "path": "dotnet/dbgshim.dll",
+      "sha256": "8ba04ca88cdbb7aceb134c12bd67abd7fb2864c4008495f8224a084b9ba74c93"
+    },
+    {
+      "path": "dotnet/hostpolicy.dll",
+      "sha256": "3eee1bf88acdac74aedea15eb4ba2c4410d2082184266cd929c1310462115095"
+    },
+    {
+      "path": "dotnet/mscordaccore.dll",
+      "sha256": "dd2da6e841155c8869a68270d951246cbfe67943bb71082121fc5ea3d5439661"
+    },
+    {
+      "path": "dotnet/mscordaccore_amd64_amd64_6.0.722.32202.dll",
+      "sha256": "0cecee158f8b762c8a3610a91ca099abf7fb834984803ec7d4e0bae09ccec173"
+    },
+    {
+      "path": "dotnet/mscordbi.dll",
+      "sha256": "acab4f32fb8ce65f535b2096c4556962dd271d40000fe688f19a04bde93a2080"
+    },
+    {
+      "path": "dotnet/mscorlib.dll",
+      "sha256": "17d4b3d640a611585c6bac2dadd22f76a68a667ae0cc90c446ede02edefb506d"
+    },
+    {
+      "path": "dotnet/mscorrc.dll",
+      "sha256": "587fb8810e8ded0bd1b33c4a8281ea2f288c58c1dd62afcb33f30433f04b124e"
+    },
+    {
+      "path": "dotnet/msquic.dll",
+      "sha256": "4101dcf2edc42417fdc3f7db048442ba0b0a05d376cafa3ed6c85e1dc6b3b9f6"
+    },
+    {
+      "path": "dotnet/netstandard.dll",
+      "sha256": "2666c3d2972e95b2306cfab72dff26704ce89f1a25b55ba05daefac2f7654575"
+    },
+    {
+      "path": "winhttp.dll",
+      "sha256": "0f39399eba05dea9419781187ae2a6b0555afcdf1859f1319b6213be7729013b"
+    }
+  ],
+  "maps": [
+    {
+      "id": "Highlands_PrismSite_Custom_Oath20",
+      "title": "誓约高原 · 四人守城 · 20 波",
+      "source": "BepInEx\\plugins\\DoW4CustomMaps\\maps\\Highlands_PrismSite_Custom_Oath20",
+      "files": [
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Oath20/battlefield.json",
+          "sha256": "cd5c3dc7cb4c48f7f871f6ab7beb39247754099f663cae38005120848b1a8b32"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Oath20/battleplan.json",
+          "sha256": "df11b068d741982786ad416f25ab5475012b69f2ef1aa7e31d7d996fee7eb211"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Oath20/config/ScriptingTemplates/BaseTemplates/Highlands_PrismSite_Custom_Oath20_BP_Template_01.json",
+          "sha256": "ee139b9126729856dac3f69ba9022717161392af5d198401f4c20143343de6eb"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Oath20/meta.json",
+          "sha256": "f613a16da11cd54c9efdfe2e73ad4cd1f3dcddda93370619fd1580121ee1dcb8"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Oath20/scenario.json",
+          "sha256": "088f59a5f73ed6c7fba2973e63a6acbb76983a83f114a3d82395873ba9f0f4ef"
+        },
+        {
+          "path": "BepInEx/plugins/OathGuard/OathGuard.dll",
+          "sha256": "f36caa1726ec0237b482d14c3a4d17bad34f7f8d801b4f3caa8de39bfa4ce230"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/DoW4CustomMaps.dll",
+          "sha256": "5264c89b34da476b58433a9a8ff7ed2d7478342346e725718a7223ba966d94aa"
+        }
+      ]
+    },
+    {
+      "id": "Highlands_PrismSite_Custom_PrimarchTrial",
+      "title": "原体试兵场 · 三位忠嗣",
+      "source": "BepInEx\\plugins\\DoW4CustomMaps\\maps\\Highlands_PrismSite_Custom_PrimarchTrial",
+      "files": [
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_PrimarchTrial/battlefield.json",
+          "sha256": "f436d375d4777d72989b990bd20150894e77c182395ddff42340d7a63a45a38d"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_PrimarchTrial/battleplan.json",
+          "sha256": "0a1ee974dcd0591fa799793f1b809b5dbb28876f1d0b247aa098912da2f14e83"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_PrimarchTrial/config/ScriptingTemplates/BaseTemplates/HL_PS_PT_3H_BP_01.json",
+          "sha256": "aef54b3db9c2b97cb8fae5107be26c07c84976de3c0b92360693c2ff1f99cf30"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_PrimarchTrial/meta.json",
+          "sha256": "1cb3bd8ee7a9b4d1cc9c82df213b9c30a5149355a75fdd3a5874f3fb4df549bd"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_PrimarchTrial/scenario.json",
+          "sha256": "da10b562c7c86971605b3f4a38f2d1da0d16dfe74706e78b6199804c1e5a8e97"
+        },
+        {
+          "path": "BepInEx/plugins/PrimarchAtelier/PrimarchAtelier.dll",
+          "sha256": "833511344d1a831237cc377ddc29ae467157e6ad310c85e6e6ad3e19c700510f"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/DoW4CustomMaps.dll",
+          "sha256": "5264c89b34da476b58433a9a8ff7ed2d7478342346e725718a7223ba966d94aa"
+        }
+      ]
+    },
+    {
+      "id": "Highlands_PrismSite_Custom_Trinity",
+      "title": "誓约高原 · 三原体围城",
+      "source": "BepInEx\\plugins\\DoW4CustomMaps\\maps\\Highlands_PrismSite_Custom_Trinity",
+      "files": [
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Trinity/battlefield.json",
+          "sha256": "9aaad06d27e886638496b82b57c9323ad82f09ca36c2c0d942e75021773f4235"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Trinity/battleplan.json",
+          "sha256": "d440bfc83c6261b5c91d836aefc99f5bd8f49c207d5d6d852e01b5618d0b7425"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Trinity/config/ScriptingTemplates/BaseTemplates/Highlands_PrismSite_Custom_Trinity_BP_Template_01.json",
+          "sha256": "c510fd16c50399686f86e22b197fc03da148e4890388530e7a6c0fcb8ae2f0b4"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Trinity/meta.json",
+          "sha256": "95dc266a639b3670859ab1068fe5e5313e1c8c657e4a4acbff262abb283f0e90"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Trinity/scenario.json",
+          "sha256": "ab09f7ff177f445ab0d5ad6750bfa24036463dffbbd4661012ec4f3bed0500fb"
+        },
+        {
+          "path": "BepInEx/plugins/TrinityGuard/TrinityGuard.dll",
+          "sha256": "4049c7a2591cc6bf5461388ac017d615cfde4cb5bb1a5d1933a3ba8e358c7238"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/DoW4CustomMaps.dll",
+          "sha256": "5264c89b34da476b58433a9a8ff7ed2d7478342346e725718a7223ba966d94aa"
+        }
+      ]
+    },
+    {
+      "id": "Highlands_Scrapyard_Custom_FactoryMid_4P",
+      "title": "仅中路 2v2 高资源 · 工厂突袭",
+      "source": "BepInEx\\plugins\\DoW4CustomMaps\\maps\\Highlands_Scrapyard_Custom_FactoryMid_4P",
+      "files": [
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_4P/battlefield.json",
+          "sha256": "ac7690ac0749263ef62edef131bcdabf339774274a8d257c3e88564c1bf16ebc"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_4P/battleplan.json",
+          "sha256": "e0f338733b6b2671f4a59b518c13e47fbfd51636c2312e03aea3f453373020a1"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_4P/config/ScriptingTemplates/BaseTemplates/Highlands_Scrapyard_Custom_FactoryMid_4P_BP_Template_01.json",
+          "sha256": "0f461994d4d7145ea12622d1d32dc103ec3fbd0bf90c59fac2311ca335fc2801"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_4P/meta.json",
+          "sha256": "b8ee612e13cca28fca504a45c88fe9ae3bc2277694a729dbc32b272ce8d2a572"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_4P/scenario.json",
+          "sha256": "f20fc4bd378dfe5c0d432a36b355409ce9fa5b8bc3653d75dc95dfffd6027ff1"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/DoW4CustomMaps.dll",
+          "sha256": "5264c89b34da476b58433a9a8ff7ed2d7478342346e725718a7223ba966d94aa"
+        }
+      ]
+    },
+    {
+      "id": "Highlands_Scrapyard_Custom_FactoryMid_6P",
+      "title": "仅中路 3v3 高资源 · 工厂突袭",
+      "source": "BepInEx\\plugins\\DoW4CustomMaps\\maps\\Highlands_Scrapyard_Custom_FactoryMid_6P",
+      "files": [
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_6P/battlefield.json",
+          "sha256": "082490961496ab585615b05d58f14577404ecf6148f9b536ebe7d2c7ff8751b3"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_6P/battleplan.json",
+          "sha256": "41cbd617ee6162ca8f5cfd3c39497ff48233d6bd5fa10f251cd3749396b06ad3"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_6P/config/ScriptingTemplates/BaseTemplates/Highlands_Scrapyard_Custom_FactoryMid_6P_BP_Template_01.json",
+          "sha256": "7404e8da483574a1b8b83da850c43b6eaf325ca36cb2799538cab5627446fa4b"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_6P/meta.json",
+          "sha256": "bbef43e98ce231d964a59767c7ecbf4112e37531a74797858ba3a082ec9afdbe"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_6P/scenario.json",
+          "sha256": "4f56ede98cc5c2131ae5980f986fc432fd7630a68120596f0bd8742b964da930"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/DoW4CustomMaps.dll",
+          "sha256": "5264c89b34da476b58433a9a8ff7ed2d7478342346e725718a7223ba966d94aa"
+        }
+      ]
+    },
+    {
+      "id": "Highlands_Scrapyard_Custom_FactoryMid_8P",
+      "title": "仅中路 4v4 高资源 · 工厂突袭",
+      "source": "BepInEx\\plugins\\DoW4CustomMaps\\maps\\Highlands_Scrapyard_Custom_FactoryMid_8P",
+      "files": [
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_8P/battlefield.json",
+          "sha256": "91adcc5ca557a636781111d992877258034d0464a6c47908606006663ed82ad7"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_8P/battleplan.json",
+          "sha256": "54ea5d9707c6b55f3ad0755f9bf44ca9a509b6a57c3a53afe3cec92656bb525e"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_8P/config/ScriptingTemplates/BaseTemplates/Highlands_Scrapyard_Custom_FactoryMid_8P_BP_Template_01.json",
+          "sha256": "eecedd8d4536990d9352fca256c3b3f2a87c6a1821d7a8dbf9556b9af2f90b00"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_8P/meta.json",
+          "sha256": "c9b0cd568a86acc1b8e3ed680365eef4add1ea462c2f7eb66df0ce0bfbc8b6f0"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_Scrapyard_Custom_FactoryMid_8P/scenario.json",
+          "sha256": "86e309c2f01726c7aebeeabedbf53c8abf7aaeb31b923a9f74ba65f51ae1ac75"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/DoW4CustomMaps.dll",
+          "sha256": "5264c89b34da476b58433a9a8ff7ed2d7478342346e725718a7223ba966d94aa"
+        }
+      ]
+    },
+    {
+      "id": "HiveCity_Manufactorum_Custom_MidRich_4P",
+      "title": "仅中路 2v2 多资源 · 钢铁熔炉",
+      "source": "BepInEx\\plugins\\DoW4CustomMaps\\maps\\HiveCity_Manufactorum_Custom_MidRich_4P",
+      "files": [
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_4P/battlefield.json",
+          "sha256": "38790ed1fbb58db9fc810c52267ed13f191fa0451070d3c0ab9f7d43316c97ac"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_4P/battleplan.json",
+          "sha256": "8af6e33e5ad5d25b264672b43fec5d8d046259e987c9f1dceb23db99d2028185"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_4P/config/ScriptingTemplates/BaseTemplates/HiveCity_Manufactorum_Custom_MidRich_4P_BP_Template_01.json",
+          "sha256": "3a5b22c940440c5a3570f9b70446f3879da9a052b6520e44a8bb83b39d449071"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_4P/meta.json",
+          "sha256": "a6b8d436f3849155755788630a48b9219aa235e95dabaac39283fcfd3bb65bf1"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_4P/scenario.json",
+          "sha256": "150ba9e9cf5b5b3958b13597c44e0fb1ac7909724d8c29f237b5ce76b7d20bac"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/DoW4CustomMaps.dll",
+          "sha256": "5264c89b34da476b58433a9a8ff7ed2d7478342346e725718a7223ba966d94aa"
+        }
+      ]
+    },
+    {
+      "id": "HiveCity_Manufactorum_Custom_MidRich_6P",
+      "title": "仅中路 3v3 多资源 · 钢铁熔炉",
+      "source": "BepInEx\\plugins\\DoW4CustomMaps\\maps\\HiveCity_Manufactorum_Custom_MidRich_6P",
+      "files": [
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_6P/battlefield.json",
+          "sha256": "d3663461cd76f2a46cafbd1075cc9392d44f263aee0dcf90eb4f26b15da887c9"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_6P/battleplan.json",
+          "sha256": "e03ff19f9e716c47f22f9a7b2f4eb8aba3fc66713f9ccbc27305cc786e111da8"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_6P/config/ScriptingTemplates/BaseTemplates/HiveCity_Manufactorum_Custom_MidRich_6P_BP_Template_01.json",
+          "sha256": "24d772d6a16e5fd2d659a4ee0c233c999468a86199a231a225642830b0627c68"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_6P/meta.json",
+          "sha256": "ce7b4b4f5406269f99435ed2ffccf8bf73bb38b7ee8e03f03fc460065feb0203"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_MidRich_6P/scenario.json",
+          "sha256": "4dd80487b6533a1c65dd77c8ecb54e36afaaf7d7c11fb8e6c5274a5eb94a3692"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/DoW4CustomMaps.dll",
+          "sha256": "5264c89b34da476b58433a9a8ff7ed2d7478342346e725718a7223ba966d94aa"
+        }
+      ]
+    },
+    {
+      "id": "HiveCity_Manufactorum_Custom_SinglePass_6P",
+      "title": "仅中路 3v3 · 钢铁熔炉 V2",
+      "source": "BepInEx\\plugins\\DoW4CustomMaps\\maps\\HiveCity_Manufactorum_Custom_SinglePass_6P",
+      "files": [
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_6P/battlefield.json",
+          "sha256": "f4c9b59585184b60d6b0f11e986c5010f018325f53d5edbef31d0407c94453f5"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_6P/battleplan.json",
+          "sha256": "c716433dd859adc706bfb9ca283dd02a06d49c146a85e7aedda5b8d4932f6129"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_6P/config/ScriptingTemplates/BaseTemplates/HiveCity_Manufactorum_Custom_SinglePass_6P_BP_Template_01.json",
+          "sha256": "9bdc62950ff29de65ba3c98556e522c79154b123846c85d949540173f6a25742"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_6P/meta.json",
+          "sha256": "1eeb1ee8cc39a99122e3d9e30b0adf108e3da7715d0bcc53eb3f4487426deab8"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_6P/scenario.json",
+          "sha256": "443b45c829e167ff89a5849bf2ac5af78e6413d198d5cfd875ddc983a7bf7dca"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/DoW4CustomMaps.dll",
+          "sha256": "5264c89b34da476b58433a9a8ff7ed2d7478342346e725718a7223ba966d94aa"
+        }
+      ]
+    },
+    {
+      "id": "HiveCity_Manufactorum_Custom_SinglePass_8P",
+      "title": "仅中路 4v4 · 钢铁熔炉 V2",
+      "source": "BepInEx\\plugins\\DoW4CustomMaps\\maps\\HiveCity_Manufactorum_Custom_SinglePass_8P",
+      "files": [
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_8P/battlefield.json",
+          "sha256": "d5c811022534a9e9d5c94f0ca4c319311fa08560166c86729733e7124d6ab0db"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_8P/battleplan.json",
+          "sha256": "56040bc20fdd946338363765b57ebc2c0c8d31d0eced7047754335930f7e54d5"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_8P/config/ScriptingTemplates/BaseTemplates/HiveCity_Manufactorum_Custom_SinglePass_8P_BP_Template_01.json",
+          "sha256": "dace7c97960cfab9ab2d19e0413d2f19cf80180216af734eacfea92dfcf6479a"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_8P/meta.json",
+          "sha256": "7e07ccd716dff1bddf1df20ddc0fd3a358a7f6e8d60e4d1832c8f9417b47def0"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/HiveCity_Manufactorum_Custom_SinglePass_8P/scenario.json",
+          "sha256": "bd6b3166f6b379cc94c4c518edf803f2294843179e5bc2fd141dea7939cfdeba"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/DoW4CustomMaps.dll",
+          "sha256": "5264c89b34da476b58433a9a8ff7ed2d7478342346e725718a7223ba966d94aa"
+        }
+      ]
+    },
+    {
+      "id": "HiveCity_Manufactorum_Custom_Labyrinth_8P",
+      "title": "钢铁迷宫 Labyrinth of Steel 4v4",
+      "source": "BepInEx\\plugins\\DoW4CustomMaps\\recipes\\HiveCity_Manufactorum_Custom_Labyrinth_8P.json",
+      "files": [
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/recipes/HiveCity_Manufactorum_Custom_Labyrinth_8P.json",
+          "sha256": "e895a404877d83e5d2c750668cbf330d27325e246402a8992705cbdb1a602b00"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/DoW4CustomMaps.dll",
+          "sha256": "5264c89b34da476b58433a9a8ff7ed2d7478342346e725718a7223ba966d94aa"
+        },
+        {
+          "path": "BepInEx/dumps/CustomMaps/built/HiveCity_Manufactorum_Custom_Labyrinth_8P/basetemplate.json",
+          "sha256": "fea1e9ebfbf79f37c58c2a3edbd662a3685c5a503a141603256b1b0801676764"
+        },
+        {
+          "path": "BepInEx/dumps/CustomMaps/built/HiveCity_Manufactorum_Custom_Labyrinth_8P/battlefield.json",
+          "sha256": "4fce1ffdf36af5a3401f0277bdd7d293e99689087734a8be05b96accd4ddc7d4"
+        },
+        {
+          "path": "BepInEx/dumps/CustomMaps/built/HiveCity_Manufactorum_Custom_Labyrinth_8P/battleplan.json",
+          "sha256": "111deef43bedadb03b53f4deb0a44875a99078667fcfda78a9d5e34b7e66dd02"
+        },
+        {
+          "path": "BepInEx/dumps/CustomMaps/built/HiveCity_Manufactorum_Custom_Labyrinth_8P/scenario.json",
+          "sha256": "a6c479fc661f3df68b8be812009b341e37c614042345af2718729feb88916ae6"
+        }
+      ]
+    },
+    {
+      "id": "Highlands_PrismSite_Custom_Chaos30",
+      "title": "誓约高原 · 混沌围城 · 30 波",
+      "source": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Chaos30",
+      "files": [
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Chaos30/battlefield.json",
+          "sha256": "f8a0e646ac8176686f7d4f7a83626472bb06ed3c75a2b473f911ab91f21f2a0a"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Chaos30/battleplan.json",
+          "sha256": "edc253c39ea667eb0c00efcc14f178ac58e92d591e4b0307e93be7ef2f18b770"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Chaos30/config/ScriptingTemplates/BaseTemplates/Highlands_PrismSite_Custom_Chaos30_BP_Template_01.json",
+          "sha256": "d7c22d02c0305d4c8cb959371c66f5775cef5e8a1e9edc3b9b5878c0025d944d"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Chaos30/meta.json",
+          "sha256": "178f93a62d9e0a93cc25b398b3ef0716ba507354406ed29dcbc0e686458175de"
+        },
+        {
+          "path": "BepInEx/plugins/DoW4CustomMaps/maps/Highlands_PrismSite_Custom_Chaos30/scenario.json",
+          "sha256": "d4911bc3208cfadb1f4ce4252573d767fdf70c5a3f376b0c02e85565de1dcc36"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+﻿地图
+誓约高原 · 四人守城 · 20 波    Highlands_PrismSite_Custom_Oath20
+原体试兵场 · 三位忠嗣    Highlands_PrismSite_Custom_PrimarchTrial
+誓约高原 · 三原体围城    Highlands_PrismSite_Custom_Trinity
+仅中路 2v2 高资源 · 工厂突袭    Highlands_Scrapyard_Custom_FactoryMid_4P
+仅中路 3v3 高资源 · 工厂突袭    Highlands_Scrapyard_Custom_FactoryMid_6P
+仅中路 4v4 高资源 · 工厂突袭    Highlands_Scrapyard_Custom_FactoryMid_8P
+仅中路 2v2 多资源 · 钢铁熔炉    HiveCity_Manufactorum_Custom_MidRich_4P
+仅中路 3v3 多资源 · 钢铁熔炉    HiveCity_Manufactorum_Custom_MidRich_6P
+仅中路 3v3 · 钢铁熔炉 V2    HiveCity_Manufactorum_Custom_SinglePass_6P
+仅中路 4v4 · 钢铁熔炉 V2    HiveCity_Manufactorum_Custom_SinglePass_8P
+钢铁迷宫 Labyrinth of Steel 4v4    HiveCity_Manufactorum_Custom_Labyrinth_8P
+誓约高原 · 混沌围城 · 30 波    Highlands_PrismSite_Custom_Chaos30
+
+插件 DLL
+Bloodthirster    1.1.1
+ChaosGuard    1.1.2
+CoopGateCompat    2.3.1
+CoopRender    1.0.1
+CoopVfx    1.0.0
+DoW4CustomMaps    0.2.0
+F2SelectAll    1.0.0
+GreatUncleanOne    1.1.1
+ImperialPaladin    1.1.10
+KhorneUnits    1.2.1
+KillaKans    1.3.10
+Kommandos    1.1.10
+MadDread    1.1.10
+MekGunz    2.1.10
+NurgleReserve    0.3.1
+OathGuard    4.0.4
+PlagueMarines    1.1.1
+PrimarchAtelier    1.3.0
+SkavenUnits    0.3.1
+Solaria    1.1.10
+Tankbustas    1.2.10
+Trazyn    1.4.10
+TrinityGuard    5.1.1
+UnitFoundry    2.1.1
+WraithKnight    0.5.1

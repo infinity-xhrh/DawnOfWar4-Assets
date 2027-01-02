@@ -1,0 +1,38 @@
+namespace SkavenUnits;
+internal readonly record struct Flip(int First,int Count,float Speed);
+internal static class FlipBook {
+    internal const string Digest="6541cdc95276c7af1bd73ead44d7da1c0ae6f74ff47da08a241f9bfcda087a24";
+    internal const int Frames=400,Layers=32;
+    internal static readonly Flip Core=new(0,32,75.0000f);
+    internal static readonly Flip Ball=new(32,32,55.0000f);
+    internal static readonly Flip Fingers=new(64,32,55.0000f);
+    internal static readonly Flip Tongue=new(96,32,74.0000f);
+    internal static readonly Flip Char=new(128,16,45.0000f);
+    internal static readonly Flip Corona=new(144,8,45.0000f);
+    internal static readonly Flip Plume=new(152,16,27.5000f);
+    internal static readonly Flip Pilot=new(168,24,19.0000f);
+    internal static readonly Flip Blaze=new(192,24,19.0000f);
+    internal static readonly Flip Glow=new(216,16,30.0000f);
+    internal static readonly Flip Ash=new(232,16,20.0000f);
+    internal static readonly Flip Ember=new(248,6,30.0000f);
+    internal static readonly Flip Ignite=new(254,20,6.0000f);
+    internal static readonly Flip Cannon=new(274,5,0.7500f);
+    internal static readonly Flip Flares=new(279,5,0.2250f);
+    internal static readonly Flip Furnace=new(284,5,0.1000f);
+    internal static readonly Flip Flint=new(289,4,5.0500f);
+    internal static readonly Flip Ratling=new(293,5,0.1500f);
+    internal static readonly Flip Splinter=new(298,4,5.0000f);
+    internal static readonly Flip GunSmoke=new(302,12,1.6930f);
+    internal static readonly Flip Bolt=new(314,4,0.1000f);
+    internal static readonly Flip Hit=new(318,10,0.9500f);
+    internal static readonly Flip Arc=new(328,4,0.5000f);
+    internal static readonly Flip Glaive=new(332,4,1.5000f);
+    internal static readonly Flip Gleam=new(336,4,4.5000f);
+    internal static readonly Flip Sickle=new(340,12,2.5000f);
+    internal static readonly Flip Strike=new(352,10,0.0000f);
+    internal static readonly Flip Wisp=new(362,8,3.0000f);
+    internal static readonly Flip Clash=new(370,4,1.5000f);
+    internal static readonly Flip Stomp=new(374,10,2.5000f);
+    internal static readonly Flip Dust=new(384,12,6.0000f);
+    internal static readonly Flip Sparks=new(396,4,1.8000f);
+}

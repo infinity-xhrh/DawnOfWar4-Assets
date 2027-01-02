@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0-friends.5",
+  "tag": "local-coop-v1.0.0-friends.5",
+  "prerelease": true,
+  "channel": "friends",
+  "gameBuild": "7153.120364",
+  "baseCommit": "276b86dd1de5fc43dabe6e8d993a7392908c463e",
+  "wraithknightSource": "c7855f1a030b68ed4591f859f4e42d1c2bc4430f",
+  "expectedCode": "FDA1570E744836819AAC8E164CE20354E66E776515F500EE241F87D3CCE591CE",
+  "archive": {
+    "file": "DoW4-Friends-v1.0.0-friends.5-Win64.zip",
+    "url": "https://github.com/infinity-xhrh/DawnOfWar4-Assets/releases/download/local-coop-v1.0.0-friends.5/DoW4-Friends-v1.0.0-friends.5-Win64.zip",
+    "bytes": 580957412,
+    "sha256": "dbcbe004e3662eb9136a0be5bbf450ec8841434e689d7fd62ea3666f85199be2",
+    "root": "DoW4-Friends-v1.0.0-friends.5-Win64"
+  },
+  "installer": {
+    "file": "Coop.exe",
+    "sha256": "4ae408c627a568c6809fdf8fa52f7b37afc0ecccdf71805b2928886134803c54"
+  },
+  "manifestSha256": "8cdc554b814305ab331a29b4660ca77162b9ecb6318f8cb9934d6ef4b6fb48ca",
+  "checksSha256": "e56f970ac435a5648d4da993eaee42155f972db3b8532de4b4b1704e61c0692c"
+}

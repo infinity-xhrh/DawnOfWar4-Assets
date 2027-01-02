@@ -1,0 +1,41 @@
+﻿使用波次,说话人,专门对象,场景,中文,英文,来源,秒数,WEM,声库,Wwise 事件,来源条件
+11,斯奎奇鼠王,纳垢,敌对,你那点小瘟疫，在这儿没用！,Your petty poxes will do no good here!,游戏简中,4.4992,49213353,campaign_diplomacy,Play_skv_skreech_verminking_dip_neg_nur_01,diplomacy_Faction_Skreech_&_OtherFactionNurgle_&_Negative
+备选,斯奎奇鼠王,纳垢,敌对,来。对！留下。疫病氏族的孩子们正急着解剖你！,Come. Yes! Stay. My children from Clan Pestilens are eager to dissect you!,游戏简中,11.0577,468793121,campaign_diplomacy,Play_skv_skreech_verminking_dip_neg_nur_02,diplomacy_Faction_Skreech_&_OtherFactionNurgle_&_Negative
+备选,斯奎奇鼠王,纳垢,中立,一座丰饶的『花园』等着你，一座毁灭与衰朽的花园,"A bountiful 'garden' awaits you, one of Ruin and Decay.",游戏简中,6.9328,742488630,campaign_diplomacy,Play_skv_skreech_verminking_dip_neu_nur_01,diplomacy_Faction_Skreech_&_OtherFactionNurgle
+备选,斯奎奇鼠王,纳垢,中立,我们的黑暗饥渴已在溃烂的血肉上饱餐,Our Black Hunger has gorged aplenty on lesioned flesh.,游戏简中,6.4528,983119538,campaign_diplomacy,Play_skv_skreech_verminking_dip_neu_nur_02,diplomacy_Faction_Skreech_&_OtherFactionNurgle
+备选,斯奎奇鼠王,恐虐,敌对,这里唯一会流的血，是你的血！,The only blood that will spill here is yours!,游戏简中,5.13,430252647,campaign_diplomacy,Play_skv_skreech_verminking_dip_neg_kor_01,diplomacy_Faction_Skreech_&_OtherFactionKhorne_&_Negative
+24,斯奎奇鼠王,恐虐,敌对,你的头骨，总有一天能当老鼠的好窝！,Your skull will make a serviceable nest for a rat one day!,游戏简中,5.7062,25016582,campaign_diplomacy,Play_skv_skreech_verminking_dip_neg_kor_02,diplomacy_Faction_Skreech_&_OtherFactionKhorne_&_Negative
+备选,斯奎奇鼠王,恐虐,中立,你的头骨将被剔净，供你的伪神欣赏,Your skull will be picked clean for your false god to admire.,游戏简中,6.5393,513075922,campaign_diplomacy,Play_skv_skreech_verminking_dip_neu_kor_01,diplomacy_Faction_Skreech_&_OtherFactionKhorne
+备选,斯奎奇鼠王,恐虐,中立,你的谋杀雕像在万鼠狂潮面前不过如芦苇一般,Your murder-effigies are but reeds before the Vermintide.,游戏简中,6.3998,30848954,campaign_diplomacy,Play_skv_skreech_verminking_dip_neu_kor_02,diplomacy_Faction_Skreech_&_OtherFactionKhorne
+21,库噶斯·瘟父,恐虐,敌对,愚蠢的屠夫！你拿走了最后一个头颅,Dim-witted butcher! You've taken your last skull.,游戏简中,5.6899,512161221,campaign_diplomacy,Play_nur_kugath_dip_neg_kor_01,diplomacy_Faction_Kugath_&_OtherFactionKhorne_&_Negative
+备选,库噶斯·瘟父,恐虐,敌对,最没有想象力的杀手！你自己的死亡将变得令人作呕！,Most unimaginative of killers! Your own death will be nauseatingly inventive!,游戏简中,8.7089,267673219,campaign_diplomacy,Play_nur_kugath_dip_neg_kor_02,diplomacy_Faction_Kugath_&_OtherFactionKhorne_&_Negative
+备选,库噶斯·瘟父,恐虐,中立,该死的家伙！你无脑的野蛮行为阻碍了传染病的传播,Tiresome thing! Your unthinking brutality stems the spread of infection.,游戏简中,9.1279,638992056,campaign_diplomacy,Play_nur_kugath_dip_neu_kor_01,diplomacy_Faction_Kugath_&_OtherFactionKhorne
+备选,库噶斯·瘟父,恐虐,中立,让我们不要再做那些乏味的屠杀和愤怒的勾当了,Let us have none of that tedious slaughter and rage business.,游戏简中,6.8877,949170753,campaign_diplomacy,Play_nur_kugath_dip_neu_kor_02,diplomacy_Faction_Kugath_&_OtherFactionKhorne
+30,库噶斯·瘟父,恐虐,接受,这么说，你能做的不只是杀戮？,So you can do more than kill?,游戏简中,4.0044,274709446,campaign_diplomacy,Play_nur_kugath_dip_kor_accept_01,diplomacy_Faction_Kugath_&_OtherFactionKhorne
+备选,库噶斯·瘟父,恐虐,接受,恐虐证明了自己的光荣,Khorne proves himself honourable.,游戏简中,3.4509,152489130,campaign_diplomacy,Play_nur_kugath_dip_kor_accept_02,diplomacy_Faction_Kugath_&_OtherFactionKhorne
+备选,库噶斯·瘟父,恐虐,接受,很好！鲜血，头颅，以及一切！,"Good! Blood, skulls and all that.",游戏简中,4.9184,388469116,campaign_diplomacy,Play_nur_kugath_dip_kor_accept_03,diplomacy_Faction_Kugath_&_OtherFactionKhorne
+备选,库噶斯·瘟父,恐虐,拒绝,绝对不行，你这个野蛮人,"Absolutely not, you barbarian.",游戏简中,5.7653,1046140531,campaign_diplomacy,Play_nur_kugath_dip_kor_reject_01,diplomacy_Faction_Kugath_&_OtherFactionKhorne
+26,库噶斯·瘟父,恐虐,拒绝,我拒绝你愚蠢的暴行！,I reject your mindless thuggery!,游戏简中,4.6752,413784289,campaign_diplomacy,Play_nur_kugath_dip_kor_reject_02,diplomacy_Faction_Kugath_&_OtherFactionKhorne
+备选,库噶斯·瘟父,恐虐,拒绝,恐之主的谈判技巧真差,Kharneth bargains poorly.,游戏简中,5.2074,7105304,campaign_diplomacy,Play_nur_kugath_dip_kor_reject_03,diplomacy_Faction_Kugath_&_OtherFactionKhorne
+备选,斯卡布兰德,纳垢,敌对,接下来你们就知道什么东西要腐烂了！,Soon you too will know what it is to be left to rot!,游戏简中,4.9284,1066880005,campaign_diplomacy,Play_kor_skarbrand_dip_neg_nur_01,diplomacy_Faction_Skarbrand_&_OtherFactionNurgle_&_Negative
+备选,斯卡布兰德,纳垢,敌对,我要把你们那闪光的脑袋从肮脏的躯体上砍下来！,I will claim the gleaming skull beneath your putrid flesh!,游戏简中,4.7364,800757627,campaign_diplomacy,Play_kor_skarbrand_dip_neg_nur_02,diplomacy_Faction_Skarbrand_&_OtherFactionNurgle_&_Negative
+备选,斯卡布兰德,纳垢,中立,我们都是为了毁灭，恐虐允许你讲话,We both enact ruination. Khorne permits you to speak.,游戏简中,5.8087,491825127,campaign_diplomacy,Play_kor_skarbrand_dip_neu_nur_01,diplomacy_Faction_Skarbrand_&_OtherFactionNurgle
+备选,斯卡布兰德,纳垢,中立,腐烂的蠢货！你们虽然拜邪神，但是算不得威胁,"Festering fools! You serve the wrong God, but you are no threat.",游戏简中,5.2092,1006666469,campaign_diplomacy,Play_kor_skarbrand_dip_neu_nur_02,diplomacy_Faction_Skarbrand_&_OtherFactionNurgle
+备选,斯卡布兰德,纳垢,接受,苍蝇领主还算知道荣耀,So the Fly Lord does know honour.,游戏简中,3.1052,156127036,campaign_diplomacy,Play_kor_skarbrand_dip_nur_accept_01,diplomacy_Faction_Skarbrand_&_OtherFactionNurgle
+备选,斯卡布兰德,纳垢,接受,纳垢的提议还算尊敬恐虐,Nurgle's offer venerates Khorne.,游戏简中,3.3413,482534657,campaign_diplomacy,Play_kor_skarbrand_dip_nur_accept_02,diplomacy_Faction_Skarbrand_&_OtherFactionNurgle
+30,斯卡布兰德,纳垢,接受,我们一起散布毁灭,We shall both sow destruction.,游戏简中,3.2883,337609401,campaign_diplomacy,Play_kor_skarbrand_dip_nur_accept_03,diplomacy_Faction_Skarbrand_&_OtherFactionNurgle
+备选,斯卡布兰德,纳垢,拒绝,真是恶心肮脏的异端邪说！,"You offer foul, festering heresy!",游戏简中,3.235,785397550,campaign_diplomacy,Play_kor_skarbrand_dip_nur_reject_01,diplomacy_Faction_Skarbrand_&_OtherFactionNurgle
+备选,斯卡布兰德,纳垢,拒绝,瘟疫小神也敢亵渎恐虐！,The Plague Godling disrespects Khorne!,游戏简中,3.3582,636328062,campaign_diplomacy,Play_kor_skarbrand_dip_nur_reject_02,diplomacy_Faction_Skarbrand_&_OtherFactionNurgle
+26,斯卡布兰德,纳垢,拒绝,纳垢又把恐虐惹毛了！,Nurgle incurs Khorne's fury once more!,游戏简中,4.2188,985462402,campaign_diplomacy,Play_kor_skarbrand_dip_nur_reject_03,diplomacy_Faction_Skarbrand_&_OtherFactionNurgle
+13,斯奎奇鼠王,纳垢,战役,你那点瘟疫，弱、弱得可怜！,Your plagues are petty-weak!,实听译文,3.9331,288187029,campaign_vo_conversational_2219137941,campaign_vo_cs_intimidated,
+备选,斯奎奇鼠王,纳垢,战役,鼠王会撕碎你那身腐肉！,Verminking will rend your rancid flesh!,实听译文,4.5775,594564114,campaign_vo_conversational_2219137941,campaign_vo_cs_intimidated,
+备选,斯奎奇鼠王,纳垢,战役,迟钝的东西。送上门的猎物。,Slothful creature. Easy prey.,实听译文,5.3863,887705861,campaign_vo_conversational_2219137941,campaign_vo_cs_intimidated,
+备选,斯奎奇鼠王,恐虐,战役,你那血神想要的东西，我会让它流个够！,I will spill what your Blood God seeks!,实听译文,4.7841,177875492,campaign_vo_conversational_905846671,campaign_vo_cs_intimidated,
+备选,斯奎奇鼠王,恐虐,战役,一队不入流的低等恶魔。,A parade of paltry lesser daemons.,实听译文,4.9663,190160283,campaign_vo_conversational_905846671,campaign_vo_cs_intimidated,
+备选,斯奎奇鼠王,恐虐,战役,你会倒在千爪之下！,You will fall to a thousand claws!,实听译文,4.7775,848454848,campaign_vo_conversational_905846671,campaign_vo_cs_intimidated,
+备选,库噶斯·瘟父,恐虐,战役,发起高烧，你就没力气撒野了。,Fever will curb your savagery.,实听译文,6.4779,793420474,campaign_vo_conversational_182399613,campaign_vo_cs_intimidated,
+备选,库噶斯·瘟父,恐虐,战役,没有哪个战士能战胜疾病。,No warrior can best disease.,实听译文,6.8967,793420475,campaign_vo_conversational_182399613,campaign_vo_cs_intimidated,
+备选,库噶斯·瘟父,恐虐,战役,这片土地归我，莽夫。,"This land is mine, thug.",实听译文,7.2133,793420476,campaign_vo_conversational_182399613,campaign_vo_cs_intimidated,
+备选,斯卡布兰德,纳垢,战役,迟缓、恶臭，毫无荣耀。,"Slow, stinking and dishonourable.",实听译文,3.5665,793418428,campaign_vo_conversational_182399613,campaign_vo_cs_intimidated,
+备选,斯卡布兰德,纳垢,战役,我要放干你那溃烂的血！,I'll spill your festering blood!,实听译文,3.4659,793418429,campaign_vo_conversational_182399613,campaign_vo_cs_intimidated,
+备选,斯卡布兰德,纳垢,战役,血父将吞噬纳垢！,The Blood Father will consume Nurgle!,实听译文,3.7581,793418430,campaign_vo_conversational_182399613,campaign_vo_cs_intimidated,
